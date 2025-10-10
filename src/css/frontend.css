@@ -1,0 +1,320 @@
+/**
+ * Syntax Highlight Nano - Frontend Styles
+ * モダンなデザインとダークモード対応
+ */
+
+/* ==================== カラー変数定義 ==================== */
+:root {
+  /* ライトモード */
+  --shn-bg-primary: #ffffff;
+  --shn-bg-code: #f8f9fa;
+  --shn-bg-header: #e9ecef;
+  --shn-text-primary: #212529;
+  --shn-text-secondary: #6c757d;
+  --shn-border-color: #dee2e6;
+  --shn-accent-color: #0d6efd;
+  --shn-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shn-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.15);
+
+  /* Prism.jsカスタムテーマカラー（Tomorrow Theme ベース） */
+  --shn-syntax-bg: #1e1e1e;
+  --shn-syntax-text: #d4d4d4;
+  --shn-syntax-comment: #6a9955;
+  --shn-syntax-keyword: #569cd6;
+  --shn-syntax-string: #ce9178;
+  --shn-syntax-function: #dcdcaa;
+  --shn-syntax-number: #b5cea8;
+  --shn-syntax-operator: #d4d4d4;
+  --shn-syntax-variable: #9cdcfe;
+  --shn-syntax-class: #4ec9b0;
+  --shn-syntax-attr: #9cdcfe;
+}
+
+/* ダークモード */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --shn-bg-primary: #1a1a1a;
+    --shn-bg-code: #0d1117;
+    --shn-bg-header: #161b22;
+    --shn-text-primary: #e6edf3;
+    --shn-text-secondary: #8b949e;
+    --shn-border-color: #30363d;
+    --shn-accent-color: #58a6ff;
+    --shn-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --shn-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* ==================== メインコンテナ ==================== */
+.syntax-highlight-nano-wrapper {
+  margin: 1.5rem 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--shn-bg-code);
+  border: 1px solid var(--shn-border-color);
+  box-shadow: var(--shn-shadow);
+  transition: all 0.3s ease;
+  font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Code",
+    "Droid Sans Mono", "Source Code Pro", monospace;
+}
+
+.syntax-highlight-nano-wrapper:hover {
+  box-shadow: var(--shn-shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* ==================== コードヘッダー ==================== */
+.syntax-highlight-nano-wrapper .code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  background: var(--shn-bg-header);
+  border-bottom: 1px solid var(--shn-border-color);
+  position: relative;
+}
+
+.syntax-highlight-nano-wrapper .code-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--shn-accent-color), transparent);
+}
+
+.syntax-highlight-nano-wrapper .code-language {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--shn-text-primary);
+  letter-spacing: 0.02em;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+}
+
+/* ==================== コードブロック ==================== */
+.syntax-highlight-nano-wrapper pre {
+  margin: 0 !important;
+  padding: 1.25rem !important;
+  background: var(--shn-syntax-bg) !important;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  tab-size: 4;
+}
+
+.syntax-highlight-nano-wrapper pre code {
+  display: block;
+  color: var(--shn-syntax-text) !important;
+  background: transparent !important;
+  padding: 0 !important;
+  font-family: inherit;
+  text-shadow: none !important;
+}
+
+/* ==================== 行番号スタイル ==================== */
+.syntax-highlight-nano-wrapper pre.line-numbers {
+  position: relative;
+  padding-left: 3.8rem !important;
+  counter-reset: linenumber;
+}
+
+.syntax-highlight-nano-wrapper pre.line-numbers > code {
+  position: relative;
+  white-space: inherit;
+}
+
+.syntax-highlight-nano-wrapper .line-numbers .line-numbers-rows {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  font-size: 100%;
+  left: -3.8rem;
+  width: 3rem;
+  letter-spacing: -1px;
+  border-right: 1px solid var(--shn-border-color);
+  user-select: none;
+  padding: 1.25rem 0.5rem 1.25rem 0;
+}
+
+.syntax-highlight-nano-wrapper .line-numbers-rows > span {
+  display: block;
+  counter-increment: linenumber;
+}
+
+.syntax-highlight-nano-wrapper .line-numbers-rows > span:before {
+  content: counter(linenumber);
+  color: var(--shn-text-secondary);
+  display: block;
+  text-align: right;
+  opacity: 0.7;
+}
+
+/* ==================== Prismカスタムテーマ ==================== */
+/* トークンカラー */
+.syntax-highlight-nano-wrapper .token.comment,
+.syntax-highlight-nano-wrapper .token.prolog,
+.syntax-highlight-nano-wrapper .token.doctype,
+.syntax-highlight-nano-wrapper .token.cdata {
+  color: var(--shn-syntax-comment);
+  font-style: italic;
+}
+
+.syntax-highlight-nano-wrapper .token.punctuation {
+  color: var(--shn-syntax-text);
+  opacity: 0.7;
+}
+
+.syntax-highlight-nano-wrapper .token.property,
+.syntax-highlight-nano-wrapper .token.tag,
+.syntax-highlight-nano-wrapper .token.boolean,
+.syntax-highlight-nano-wrapper .token.number,
+.syntax-highlight-nano-wrapper .token.constant,
+.syntax-highlight-nano-wrapper .token.symbol,
+.syntax-highlight-nano-wrapper .token.deleted {
+  color: var(--shn-syntax-number);
+}
+
+.syntax-highlight-nano-wrapper .token.selector,
+.syntax-highlight-nano-wrapper .token.attr-name,
+.syntax-highlight-nano-wrapper .token.string,
+.syntax-highlight-nano-wrapper .token.char,
+.syntax-highlight-nano-wrapper .token.builtin,
+.syntax-highlight-nano-wrapper .token.inserted {
+  color: var(--shn-syntax-string);
+}
+
+.syntax-highlight-nano-wrapper .token.operator,
+.syntax-highlight-nano-wrapper .token.entity,
+.syntax-highlight-nano-wrapper .token.url,
+.syntax-highlight-nano-wrapper .language-css .token.string,
+.syntax-highlight-nano-wrapper .style .token.string {
+  color: var(--shn-syntax-operator);
+}
+
+.syntax-highlight-nano-wrapper .token.atrule,
+.syntax-highlight-nano-wrapper .token.attr-value,
+.syntax-highlight-nano-wrapper .token.keyword {
+  color: var(--shn-syntax-keyword);
+  font-weight: 500;
+}
+
+.syntax-highlight-nano-wrapper .token.function,
+.syntax-highlight-nano-wrapper .token.class-name {
+  color: var(--shn-syntax-function);
+}
+
+.syntax-highlight-nano-wrapper .token.variable {
+  color: var(--shn-syntax-variable);
+}
+
+.syntax-highlight-nano-wrapper .token.regex,
+.syntax-highlight-nano-wrapper .token.important {
+  color: var(--shn-syntax-string);
+  font-weight: 600;
+}
+
+.syntax-highlight-nano-wrapper .token.important,
+.syntax-highlight-nano-wrapper .token.bold {
+  font-weight: bold;
+}
+
+.syntax-highlight-nano-wrapper .token.italic {
+  font-style: italic;
+}
+
+.syntax-highlight-nano-wrapper .token.entity {
+  cursor: help;
+}
+
+/* ==================== スクロールバーカスタマイズ ==================== */
+.syntax-highlight-nano-wrapper pre::-webkit-scrollbar {
+  height: 10px;
+}
+
+.syntax-highlight-nano-wrapper pre::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 0 0 8px 8px;
+}
+
+.syntax-highlight-nano-wrapper pre::-webkit-scrollbar-thumb {
+  background: var(--shn-border-color);
+  border-radius: 5px;
+}
+
+.syntax-highlight-nano-wrapper pre::-webkit-scrollbar-thumb:hover {
+  background: var(--shn-text-secondary);
+}
+
+/* Firefox */
+.syntax-highlight-nano-wrapper pre {
+  scrollbar-width: thin;
+  scrollbar-color: var(--shn-border-color) transparent;
+}
+
+/* ==================== レスポンシブ対応 ==================== */
+@media (max-width: 768px) {
+  .syntax-highlight-nano-wrapper {
+    margin: 1rem -1rem;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  .syntax-highlight-nano-wrapper pre {
+    padding: 1rem !important;
+    font-size: 0.85rem;
+  }
+
+  .syntax-highlight-nano-wrapper pre.line-numbers {
+    padding-left: 3.2rem !important;
+  }
+
+  .syntax-highlight-nano-wrapper .line-numbers .line-numbers-rows {
+    left: -3.2rem;
+    width: 2.5rem;
+  }
+
+  .syntax-highlight-nano-wrapper .code-header {
+    padding: 0.625rem 1rem;
+  }
+
+  .syntax-highlight-nano-wrapper .code-language {
+    font-size: 0.8125rem;
+  }
+}
+
+/* ==================== アクセシビリティ ==================== */
+@media (prefers-reduced-motion: reduce) {
+  .syntax-highlight-nano-wrapper {
+    transition: none;
+  }
+
+  .syntax-highlight-nano-wrapper:hover {
+    transform: none;
+  }
+}
+
+/* ==================== 印刷スタイル ==================== */
+@media print {
+  .syntax-highlight-nano-wrapper {
+    border: 1px solid #000;
+    box-shadow: none;
+  }
+
+  .syntax-highlight-nano-wrapper .code-header {
+    background: #f5f5f5;
+    border-bottom: 1px solid #000;
+  }
+
+  .syntax-highlight-nano-wrapper pre {
+    background: #fff !important;
+    overflow: visible;
+  }
+
+  .syntax-highlight-nano-wrapper pre code {
+    color: #000 !important;
+  }
+}

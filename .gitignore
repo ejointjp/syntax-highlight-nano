@@ -39,8 +39,9 @@ build/
 .env.production.local
 
 # Composer dependencies (if using PHP package manager)
+# Note: vendor/ and composer.lock are tracked for WordPress plugins
 vendor/
-composer.lock
+# composer.lock
 
 # Testing
 coverage/
@@ -89,10 +90,9 @@ languages/*.po
 languages/*.mo
 
 # Asset compilation
-assets/css/*.css
-assets/js/*.js
-!assets/css/style.css
-!assets/js/script.js
+# Keep source files but ignore built files
+dist/
+!dist/.gitkeep
 
 # Database dumps
 *.sql
