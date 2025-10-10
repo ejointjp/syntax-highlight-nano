@@ -1,0 +1,104 @@
+# Plugin specific ignores
+*.log
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# IDE and Editor files
+# .vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# Node.js dependencies (if using build tools)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Build artifacts
+dist/
+build/
+*.min.js
+*.min.css
+*.map
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Composer dependencies (if using PHP package manager)
+vendor/
+composer.lock
+
+# Testing
+coverage/
+.phpunit.result.cache
+/tests/_output/
+
+# Documentation build
+docs/_build/
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# WordPress specific
+wp-content/debug.log
+wp-content/uploads/
+wp-content/blogs.dir/
+wp-content/upgrade/
+wp-content/backup-db/
+wp-content/backups/
+wp-content/cache/
+wp-content/advanced-cache.php
+wp-content/wp-cache-config.php
+
+# Plugin development
+*.pot
+*.po
+*.mo
+languages/*.pot
+languages/*.po
+languages/*.mo
+
+# Asset compilation
+assets/css/*.css
+assets/js/*.js
+!assets/css/style.css
+!assets/js/script.js
+
+# Database dumps
+*.sql
+*.sql.gz
+
+# Archive files
+*.zip
+*.tar.gz
+*.rar
