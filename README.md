@@ -83,7 +83,26 @@ WordPress 標準の code ブロックにモダンなシンタックスハイラ�
 
 ### CSS カスタマイズ
 
-カラースキームやデザインをカスタマイズする場合は、以下の CSS 変数を上書きしてください：
+#### テーマの変更
+
+`src/css/frontend.css` で highlight.js のテーマを変更できます：
+
+```css
+/* GitHub Dark（デフォルト） */
+@import "highlight.js/styles/github-dark.css";
+
+/* 他のテーマ例 */
+/* @import "highlight.js/styles/atom-one-dark.css"; */
+/* @import "highlight.js/styles/nord.css"; */
+/* @import "highlight.js/styles/monokai.css"; */
+```
+
+利用可能なテーマは 240 以上！
+詳細: https://highlightjs.org/static/demo/
+
+#### カスタム変数
+
+カラースキームをさらにカスタマイズする場合：
 
 ```css
 :root {
@@ -99,7 +118,10 @@ WordPress 標準の code ブロックにモダンなシンタックスハイラ�
 
 ## 技術仕様
 
-- **Prism.js**: v1.29.0（CDN 経由）
+- **highlight.js**: v11.11.1（ローカルバンドル）
+- **highlight.php**: v9.18（PHP 用言語検出）
+- **ビルドツール**: Vite v5.4
+- **パッケージマネージャー**: pnpm
 - **対応 WordPress**: 6.0 以上
 - **対応 PHP**: 7.4 以上
 - **ライセンス**: GPL v2 or later
@@ -111,7 +133,7 @@ WordPress 標準の code ブロックにモダンなシンタックスハイラ�
 - PHP 7.4+
 - Composer
 - Node.js 18+ (開発時のみ)
-- npm または yarn
+- pnpm (推奨)
 
 ### セットアップ
 
@@ -120,13 +142,13 @@ WordPress 標準の code ブロックにモダンなシンタックスハイラ�
 composer install
 
 # Node.js依存関係のインストール
-npm install
+pnpm install
 
 # アセットのビルド
-npm run build
+pnpm run build
 
 # 開発モード（ウォッチモード）
-npm run dev
+pnpm run dev
 
 # コードスタイルチェック
 composer phpcs
@@ -171,5 +193,6 @@ GPL v2 or later
 
 ## クレジット
 
-- シンタックスハイライト: [Prism.js](https://prismjs.com/)
+- シンタックスハイライト: [highlight.js](https://highlightjs.org/)
+- PHP 言語検出: [highlight.php](https://github.com/scrivo/highlight.php)
 - 開発: Your Name

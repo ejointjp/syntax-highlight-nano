@@ -2,6 +2,7 @@
 <ruleset name="WordPress Coding Standards">
 	<rule ref="WordPress-Core">
 		<exclude name="WordPress.Files.FileName.InvalidClassFileName" />
+		<exclude name="WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned" />
 	</rule>
 	<arg name="extensions" value="php"/>
 	<file>.</file>

@@ -13,8 +13,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         editor: resolve(__dirname, "src/js/editor.jsx"),
+        "editor-preview": resolve(__dirname, "src/js/editor-preview.js"),
         frontend: resolve(__dirname, "src/js/frontend.js"),
-        "editor-style": resolve(__dirname, "src/css/editor.css"),
         "frontend-style": resolve(__dirname, "src/css/frontend.css"),
       },
       output: {
@@ -28,6 +28,8 @@ export default defineConfig({
           }
           return "assets/[name]-[hash][extname]";
         },
+        // ES形式で出力
+        format: "es",
       },
     },
     // マニフェストを生成

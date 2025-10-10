@@ -8,18 +8,18 @@
 # PHP依存関係
 composer install
 
-# Node.js依存関係
-npm install
+# Node.js依存関係（pnpm推奨）
+pnpm install
 ```
 
 ### 2. アセットのビルド
 
 ```bash
 # 本番用ビルド
-npm run build
+pnpm run build
 
 # 開発モード（ファイル監視）
-npm run dev
+pnpm run dev
 ```
 
 ## 開発ワークフロー
@@ -27,8 +27,8 @@ npm run dev
 ### アセットの編集
 
 1. `src/js/` または `src/css/` 内のファイルを編集
-2. `npm run dev` で自動ビルドを有効化（推奨）
-3. または編集後に `npm run build` を実行
+2. `pnpm run dev` で自動ビルドを有効化（推奨）
+3. または編集後に `pnpm run build` を実行
 
 ### PHP コードの編集
 
@@ -88,13 +88,13 @@ syntax-highlight-nano/
 
 ```bash
 # 開発ビルド（ウォッチモード）
-npm run dev
+pnpm run dev
 
 # 本番ビルド（最適化）
-npm run build
+pnpm run build
 
 # プレビュー
-npm run preview
+pnpm run preview
 ```
 
 ## コーディング規約
@@ -148,7 +148,7 @@ npm run preview
 2. アセットをビルド：
 
    ```bash
-   npm run build
+   pnpm run build
    ```
 
 3. コードスタイルをチェック：
@@ -172,8 +172,8 @@ npm run preview
 ```bash
 # キャッシュをクリア
 rm -rf node_modules dist
-npm install
-npm run build
+pnpm install
+pnpm run build
 ```
 
 ### PHP エラー

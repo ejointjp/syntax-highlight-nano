@@ -3,6 +3,9 @@
  * モダンなデザインとダークモード対応
  */
 
+/* highlight.js theme - GitHub Dark */
+@import "highlight.js/styles/github-dark.css";
+
 /* ==================== カラー変数定義 ==================== */
 :root {
   /* ライトモード */
@@ -85,7 +88,6 @@
 }
 
 .syntax-highlight-nano-wrapper .code-language {
-  font-size: 0.875rem;
   font-weight: 600;
   color: var(--shn-text-primary);
   letter-spacing: 0.02em;
@@ -100,7 +102,7 @@
   padding: 1.25rem !important;
   background: var(--shn-syntax-bg) !important;
   overflow-x: auto;
-  font-size: 0.9rem;
+
   line-height: 1.6;
   tab-size: 4;
 }
@@ -114,120 +116,81 @@
   text-shadow: none !important;
 }
 
-/* ==================== 行番号スタイル ==================== */
+/* ==================== 行番号スタイル (highlight.js) ==================== */
 .syntax-highlight-nano-wrapper pre.line-numbers {
   position: relative;
-  padding-left: 3.8rem !important;
-  counter-reset: linenumber;
 }
 
 .syntax-highlight-nano-wrapper pre.line-numbers > code {
   position: relative;
-  white-space: inherit;
+  white-space: pre;
 }
 
-.syntax-highlight-nano-wrapper .line-numbers .line-numbers-rows {
-  position: absolute;
-  pointer-events: none;
-  top: 0;
-  font-size: 100%;
-  left: -3.8rem;
-  width: 3rem;
-  letter-spacing: -1px;
-  border-right: 1px solid var(--shn-border-color);
-  user-select: none;
-  padding: 1.25rem 0.5rem 1.25rem 0;
+/* highlightjs-line-numbers.js のスタイル調整 */
+.syntax-highlight-nano-wrapper .hljs-ln {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 0;
+  padding: 0;
 }
 
-.syntax-highlight-nano-wrapper .line-numbers-rows > span {
-  display: block;
-  counter-increment: linenumber;
+.syntax-highlight-nano-wrapper .hljs-ln tbody {
+  display: table-row-group;
 }
 
-.syntax-highlight-nano-wrapper .line-numbers-rows > span:before {
-  content: counter(linenumber);
-  color: var(--shn-text-secondary);
-  display: block;
+.syntax-highlight-nano-wrapper .hljs-ln tr {
+  display: table-row;
+}
+
+.syntax-highlight-nano-wrapper .hljs-ln td {
+  padding: 0;
+  border: none;
+}
+
+.syntax-highlight-nano-wrapper .hljs-ln-numbers {
   text-align: right;
+  color: var(--shn-text-secondary);
+  border-right: 1px solid var(--shn-border-color);
+  vertical-align: top;
+  padding-right: 0.75rem !important;
+  padding-left: 0.5rem !important;
+  user-select: none;
+  opacity: 0.7;
+  min-width: 3rem;
+  width: 3rem;
+}
+
+.syntax-highlight-nano-wrapper .hljs-ln-n::before {
+  content: attr(data-line-number);
+}
+
+.syntax-highlight-nano-wrapper .hljs-ln-code {
+  padding-left: 1rem !important;
+  padding-right: 0 !important;
+  white-space: pre;
+}
+
+/* エディター内の行番号スタイル */
+.editor-styles-wrapper .syntax-highlight-nano-wrapper .hljs-ln-numbers {
+  color: var(--shn-text-secondary);
   opacity: 0.7;
 }
 
-/* ==================== Prismカスタムテーマ ==================== */
-/* トークンカラー */
-.syntax-highlight-nano-wrapper .token.comment,
-.syntax-highlight-nano-wrapper .token.prolog,
-.syntax-highlight-nano-wrapper .token.doctype,
-.syntax-highlight-nano-wrapper .token.cdata {
-  color: var(--shn-syntax-comment);
-  font-style: italic;
-}
-
-.syntax-highlight-nano-wrapper .token.punctuation {
+.editor-styles-wrapper .syntax-highlight-nano-wrapper .hljs-ln-code {
   color: var(--shn-syntax-text);
-  opacity: 0.7;
 }
 
-.syntax-highlight-nano-wrapper .token.property,
-.syntax-highlight-nano-wrapper .token.tag,
-.syntax-highlight-nano-wrapper .token.boolean,
-.syntax-highlight-nano-wrapper .token.number,
-.syntax-highlight-nano-wrapper .token.constant,
-.syntax-highlight-nano-wrapper .token.symbol,
-.syntax-highlight-nano-wrapper .token.deleted {
-  color: var(--shn-syntax-number);
+/* ==================== highlight.js カスタムテーマ調整 ==================== */
+/* Tokyo Night Dark テーマをベースに、ラッパー内に適用 */
+.syntax-highlight-nano-wrapper .hljs {
+  display: block;
+  overflow-x: auto;
+  background: var(--shn-syntax-bg);
+  color: var(--shn-syntax-text);
 }
 
-.syntax-highlight-nano-wrapper .token.selector,
-.syntax-highlight-nano-wrapper .token.attr-name,
-.syntax-highlight-nano-wrapper .token.string,
-.syntax-highlight-nano-wrapper .token.char,
-.syntax-highlight-nano-wrapper .token.builtin,
-.syntax-highlight-nano-wrapper .token.inserted {
-  color: var(--shn-syntax-string);
-}
-
-.syntax-highlight-nano-wrapper .token.operator,
-.syntax-highlight-nano-wrapper .token.entity,
-.syntax-highlight-nano-wrapper .token.url,
-.syntax-highlight-nano-wrapper .language-css .token.string,
-.syntax-highlight-nano-wrapper .style .token.string {
-  color: var(--shn-syntax-operator);
-}
-
-.syntax-highlight-nano-wrapper .token.atrule,
-.syntax-highlight-nano-wrapper .token.attr-value,
-.syntax-highlight-nano-wrapper .token.keyword {
-  color: var(--shn-syntax-keyword);
-  font-weight: 500;
-}
-
-.syntax-highlight-nano-wrapper .token.function,
-.syntax-highlight-nano-wrapper .token.class-name {
-  color: var(--shn-syntax-function);
-}
-
-.syntax-highlight-nano-wrapper .token.variable {
-  color: var(--shn-syntax-variable);
-}
-
-.syntax-highlight-nano-wrapper .token.regex,
-.syntax-highlight-nano-wrapper .token.important {
-  color: var(--shn-syntax-string);
-  font-weight: 600;
-}
-
-.syntax-highlight-nano-wrapper .token.important,
-.syntax-highlight-nano-wrapper .token.bold {
-  font-weight: bold;
-}
-
-.syntax-highlight-nano-wrapper .token.italic {
-  font-style: italic;
-}
-
-.syntax-highlight-nano-wrapper .token.entity {
-  cursor: help;
-}
+/* 追加のカスタマイズはhighlight.jsのテーマが提供 */
 
 /* ==================== スクロールバーカスタマイズ ==================== */
 .syntax-highlight-nano-wrapper pre::-webkit-scrollbar {
@@ -265,7 +228,6 @@
 
   .syntax-highlight-nano-wrapper pre {
     padding: 1rem !important;
-    font-size: 0.85rem;
   }
 
   .syntax-highlight-nano-wrapper pre.line-numbers {
@@ -282,7 +244,6 @@
   }
 
   .syntax-highlight-nano-wrapper .code-language {
-    font-size: 0.8125rem;
   }
 }
 
