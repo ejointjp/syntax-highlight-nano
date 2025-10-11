@@ -103,19 +103,11 @@ function highlightCode() {
     ".syntax-highlight-nano-wrapper code[class*='language-']"
   );
 
-  console.log("Syntax Highlight Nano: Found", codeBlocks.length, "code blocks");
-
   codeBlocks.forEach((block) => {
     // 既にハイライト済みの場合はスキップ
     if (block.classList.contains("hljs")) {
-      console.log("Syntax Highlight Nano: Block already highlighted, skipping");
       return;
     }
-
-    console.log(
-      "Syntax Highlight Nano: Highlighting block with language",
-      block.className
-    );
 
     // ハイライトを適用
     hljs.highlightElement(block);
@@ -146,11 +138,6 @@ function init() {
 }
 
 // DOMContentLoaded時に実行
-console.log(
-  "Syntax Highlight Nano: Script loaded, DOM state:",
-  document.readyState
-);
-
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", init);
 } else {

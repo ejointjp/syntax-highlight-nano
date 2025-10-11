@@ -6,102 +6,59 @@
 /* highlight.js theme - GitHub Dark */
 @import "highlight.js/styles/github-dark.css";
 
-/* ==================== カラー変数定義 ==================== */
 :root {
-  /* ライトモード */
-  --shn-bg-primary: #ffffff;
-  --shn-bg-code: #f8f9fa;
-  --shn-bg-header: #e9ecef;
-  --shn-text-primary: #212529;
-  --shn-text-secondary: #6c757d;
-  --shn-border-color: #dee2e6;
-  --shn-accent-color: #0d6efd;
-  --shn-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  --shn-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.15);
-
-  /* Prism.jsカスタムテーマカラー（Tomorrow Theme ベース） */
-  --shn-syntax-bg: #1e1e1e;
-  --shn-syntax-text: #d4d4d4;
-  --shn-syntax-comment: #6a9955;
-  --shn-syntax-keyword: #569cd6;
-  --shn-syntax-string: #ce9178;
-  --shn-syntax-function: #dcdcaa;
-  --shn-syntax-number: #b5cea8;
-  --shn-syntax-operator: #d4d4d4;
-  --shn-syntax-variable: #9cdcfe;
-  --shn-syntax-class: #4ec9b0;
-  --shn-syntax-attr: #9cdcfe;
-}
-
-/* ダークモード */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --shn-bg-primary: #1a1a1a;
-    --shn-bg-code: #0d1117;
-    --shn-bg-header: #161b22;
-    --shn-text-primary: #e6edf3;
-    --shn-text-secondary: #8b949e;
-    --shn-border-color: #30363d;
-    --shn-accent-color: #58a6ff;
-    --shn-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-    --shn-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.6);
-  }
+  /* コンテナカラー */
+  --shn-bg-color: #18181b; /* zinc-900 */
+  --shn-text-primary: #e4e4e7; /* zinc-200 */
+  --shn-text-secondary: #71717a; /* zinc-500 */
+  --shn-border-color: #3f3f46; /* zinc-700 */
 }
 
 /* ==================== メインコンテナ ==================== */
 .syntax-highlight-nano-wrapper {
-  margin: 1.5rem 0;
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--shn-bg-code);
-  border: 1px solid var(--shn-border-color);
-  box-shadow: var(--shn-shadow);
-  transition: all 0.3s ease;
-  font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Code",
-    "Droid Sans Mono", "Source Code Pro", monospace;
-}
+  position: relative;
 
-.syntax-highlight-nano-wrapper:hover {
-  box-shadow: var(--shn-shadow-hover);
-  transform: translateY(-2px);
+  margin: 2rem 0;
+  border: 1px solid var(--shn-border-color);
+  border-radius: 1rem;
+
+  font-family: "SF Mono", Monaco, Inconsolata, "Fira Code", "Droid Sans Mono",
+    "Source Code Pro", monospace;
+  color: var(--shn-text-primary);
+
+  background-color: var(--shn-bg-color);
 }
 
 /* ==================== コードヘッダー ==================== */
 .syntax-highlight-nano-wrapper .code-header {
+  position: absolute;
+  top: 0;
+  right: 0;
+
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0.75rem 1.25rem;
-  background: var(--shn-bg-header);
-  border-bottom: 1px solid var(--shn-border-color);
-  position: relative;
-}
+  justify-content: flex-end;
 
-.syntax-highlight-nano-wrapper .code-header::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background: linear-gradient(180deg, var(--shn-accent-color), transparent);
+  padding: 0.5rem 0.75rem;
+
+  font-size: 0.75rem;
 }
 
 .syntax-highlight-nano-wrapper .code-language {
-  font-weight: 600;
-  color: var(--shn-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   letter-spacing: 0.02em;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-    sans-serif;
 }
 
 /* ==================== コードブロック ==================== */
 .syntax-highlight-nano-wrapper pre {
-  margin: 0 !important;
-  padding: 1.25rem !important;
-  background: var(--shn-syntax-bg) !important;
+  /* Firefox スクロールバー */
+  scrollbar-color: var(--shn-border-color) transparent;
+  scrollbar-width: thin;
+
   overflow-x: auto;
+
+  margin: 0;
 
   line-height: 1.6;
   tab-size: 4;
@@ -109,30 +66,47 @@
 
 .syntax-highlight-nano-wrapper pre code {
   display: block;
-  color: var(--shn-syntax-text) !important;
-  background: transparent !important;
-  padding: 0 !important;
+
+  padding: 1.5rem 1rem;
+
   font-family: inherit;
+  color: var(--shn-text-primary) !important;
   text-shadow: none !important;
+
+  background: transparent !important;
 }
 
 /* ==================== 行番号スタイル (highlight.js) ==================== */
 .syntax-highlight-nano-wrapper pre.line-numbers {
   position: relative;
+
+  overflow-x: auto;
+
+  & .hljs-ln-line {
+    padding-inline: 1rem;
+  }
 }
 
 .syntax-highlight-nano-wrapper pre.line-numbers > code {
   position: relative;
+
+  overflow-x: visible;
+  display: block;
+
+  padding: 0;
+
   white-space: pre;
 }
 
 /* highlightjs-line-numbers.js のスタイル調整 */
 .syntax-highlight-nano-wrapper .hljs-ln {
-  width: 100%;
-  border-collapse: collapse;
+  display: table;
+  table-layout: fixed;
   border-spacing: 0;
-  margin: 0;
-  padding: 0;
+  border-collapse: collapse;
+
+  width: auto;
+  margin: 1rem 1rem 1rem 0;
 }
 
 .syntax-highlight-nano-wrapper .hljs-ln tbody {
@@ -149,16 +123,22 @@
 }
 
 .syntax-highlight-nano-wrapper .hljs-ln-numbers {
-  text-align: right;
-  color: var(--shn-text-secondary);
-  border-right: 1px solid var(--shn-border-color);
-  vertical-align: top;
-  padding-right: 0.75rem !important;
-  padding-left: 0.5rem !important;
   user-select: none;
-  opacity: 0.7;
-  min-width: 3rem;
-  width: 3rem;
+
+  /* 行番号を固定 */
+  position: sticky;
+  z-index: 1;
+  left: 0;
+
+  width: 1rem;
+  min-width: 1rem;
+  border-right: 1px solid var(--shn-border-color);
+
+  color: var(--shn-text-secondary);
+  text-align: right;
+  vertical-align: top;
+
+  background-color: var(--shn-bg-color);
 }
 
 .syntax-highlight-nano-wrapper .hljs-ln-n::before {
@@ -166,31 +146,33 @@
 }
 
 .syntax-highlight-nano-wrapper .hljs-ln-code {
+  width: 100%;
+  padding-right: 1rem !important;
   padding-left: 1rem !important;
-  padding-right: 0 !important;
+
   white-space: pre;
 }
 
 /* エディター内の行番号スタイル */
 .editor-styles-wrapper .syntax-highlight-nano-wrapper .hljs-ln-numbers {
+  /* エディターでも行番号を固定 */
+  position: sticky;
+  z-index: 1;
+  left: 0;
+
   color: var(--shn-text-secondary);
-  opacity: 0.7;
 }
 
 .editor-styles-wrapper .syntax-highlight-nano-wrapper .hljs-ln-code {
-  color: var(--shn-syntax-text);
+  color: var(--shn-text-primary);
 }
 
-/* ==================== highlight.js カスタムテーマ調整 ==================== */
-/* Tokyo Night Dark テーマをベースに、ラッパー内に適用 */
-.syntax-highlight-nano-wrapper .hljs {
-  display: block;
-  overflow-x: auto;
-  background: var(--shn-syntax-bg);
-  color: var(--shn-syntax-text);
-}
+/* ==================== highlight.js スタイル調整 ==================== */
 
-/* 追加のカスタマイズはhighlight.jsのテーマが提供 */
+/* ヘッダーがない場合 */
+.syntax-highlight-nano-wrapper:not(:has(.code-header)) .hljs {
+  border-radius: 8px;
+}
 
 /* ==================== スクロールバーカスタマイズ ==================== */
 .syntax-highlight-nano-wrapper pre::-webkit-scrollbar {
@@ -198,52 +180,46 @@
 }
 
 .syntax-highlight-nano-wrapper pre::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.1);
   border-radius: 0 0 8px 8px;
+
+  background: rgb(0 0 0 / 10%);
 }
 
 .syntax-highlight-nano-wrapper pre::-webkit-scrollbar-thumb {
-  background: var(--shn-border-color);
   border-radius: 5px;
+
+  background: var(--shn-border-color);
 }
 
 .syntax-highlight-nano-wrapper pre::-webkit-scrollbar-thumb:hover {
   background: var(--shn-text-secondary);
 }
 
-/* Firefox */
-.syntax-highlight-nano-wrapper pre {
-  scrollbar-width: thin;
-  scrollbar-color: var(--shn-border-color) transparent;
-}
-
 /* ==================== レスポンシブ対応 ==================== */
-@media (max-width: 768px) {
+@media (width <= 768px) {
   .syntax-highlight-nano-wrapper {
     margin: 1rem -1rem;
-    border-radius: 0;
-    border-left: none;
     border-right: none;
+    border-left: none;
+    border-radius: 0;
   }
 
   .syntax-highlight-nano-wrapper pre {
     padding: 1rem !important;
   }
 
-  .syntax-highlight-nano-wrapper pre.line-numbers {
-    padding-left: 3.2rem !important;
-  }
-
-  .syntax-highlight-nano-wrapper .line-numbers .line-numbers-rows {
-    left: -3.2rem;
-    width: 2.5rem;
-  }
-
   .syntax-highlight-nano-wrapper .code-header {
     padding: 0.625rem 1rem;
   }
 
-  .syntax-highlight-nano-wrapper .code-language {
+  /* 行番号のサイズを小さく */
+  .syntax-highlight-nano-wrapper .hljs-ln-numbers {
+    width: 2.5rem;
+    min-width: 2.5rem;
+    padding-right: 0.5rem !important;
+    padding-left: 0.25rem !important;
+
+    font-size: 0.875rem;
   }
 }
 
@@ -251,31 +227,5 @@
 @media (prefers-reduced-motion: reduce) {
   .syntax-highlight-nano-wrapper {
     transition: none;
-  }
-
-  .syntax-highlight-nano-wrapper:hover {
-    transform: none;
-  }
-}
-
-/* ==================== 印刷スタイル ==================== */
-@media print {
-  .syntax-highlight-nano-wrapper {
-    border: 1px solid #000;
-    box-shadow: none;
-  }
-
-  .syntax-highlight-nano-wrapper .code-header {
-    background: #f5f5f5;
-    border-bottom: 1px solid #000;
-  }
-
-  .syntax-highlight-nano-wrapper pre {
-    background: #fff !important;
-    overflow: visible;
-  }
-
-  .syntax-highlight-nano-wrapper pre code {
-    color: #000 !important;
   }
 }

@@ -3,7 +3,7 @@
  * Plugin Name: Syntax Highlight Nano
  * Plugin URI: https://example.com/syntax-highlight-nano
  * Description: モダンなシンタックスハイライト機能をWordPress標準のcodeブロックに追加します
- * Version: 1.0.0
+ * Version: 1.0.3
  * Author: Your Name
  * Author URI: https://example.com
  * License: GPL v2 or later
@@ -22,8 +22,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// プラグインのバージョンを取得
+if ( ! function_exists( 'get_file_data' ) ) {
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+}
+$plugin_data    = get_file_data( __FILE__, array( 'Version' => 'Version' ), 'plugin' );
+$plugin_version = $plugin_data['Version'];
+
 // Define plugin constants.
-define( 'SYNTAX_HIGHLIGHT_NANO_VERSION', '1.0.3-' . filemtime( __FILE__ ) );
+define( 'SYNTAX_HIGHLIGHT_NANO_VERSION', $plugin_version );
 define( 'SYNTAX_HIGHLIGHT_NANO_FILE', __FILE__ );
 define( 'SYNTAX_HIGHLIGHT_NANO_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SYNTAX_HIGHLIGHT_NANO_URL', plugin_dir_url( __FILE__ ) );
