@@ -17,7 +17,7 @@
 
 namespace SyntaxHighlightNano;
 
-// Exit if accessed directly.
+// 直接アクセスされた場合は終了
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -29,13 +29,13 @@ if ( ! function_exists( 'get_file_data' ) ) {
 $plugin_data    = get_file_data( __FILE__, array( 'Version' => 'Version' ), 'plugin' );
 $plugin_version = $plugin_data['Version'];
 
-// Define plugin constants.
+// プラグイン定数を定義
 define( 'SYNTAX_HIGHLIGHT_NANO_VERSION', $plugin_version );
 define( 'SYNTAX_HIGHLIGHT_NANO_FILE', __FILE__ );
 define( 'SYNTAX_HIGHLIGHT_NANO_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SYNTAX_HIGHLIGHT_NANO_URL', plugin_dir_url( __FILE__ ) );
 
-// Autoload classes.
+// クラスの自動読み込み
 require_once SYNTAX_HIGHLIGHT_NANO_PATH . 'vendor/autoload.php';
 
 /**
@@ -50,11 +50,15 @@ class Plugin {
 	private static $instance = null;
 
 	/**
-	 * Get plugin instance.
+	 * プラグインのインスタンスを取得する（シングルトンパターン）
 	 *
-	 * @return Plugin
+	 * このメソッドは、プラグイン全体で一つのインスタンスのみを保証します。
+	 * 初回呼び出し時に新しいインスタンスを作成し、以降は同じインスタンスを返します。
+	 *
+	 * @return Plugin プラグインのインスタンス
 	 */
 	public static function get_instance() {
+		// インスタンスがまだ作成されていない場合のみ新規作成
 		if ( null === self::$instance ) {
 			self::$instance = new self();
 		}
@@ -62,34 +66,46 @@ class Plugin {
 	}
 
 	/**
-	 * Constructor.
+	 * コンストラクタ（プライベート）
+	 *
+	 * シングルトンパターンのため、外部からの直接インスタンス化を防ぎます。
+	 * プラグインの初期化処理を実行します。
 	 */
 	private function __construct() {
 		$this->init();
 	}
 
 	/**
-	 * Initialize plugin.
+	 * プラグインの初期化処理
+	 *
+	 * WordPressのフックシステムを使用して、以下の処理を登録します：
+	 * - ブロックエディター用のアセット読み込み
+	 * - フロントエンド用のアセット読み込み
+	 * - コードブロックのレンダリング処理
+	 * - スクリプトタグにtype="module"属性を追加
 	 */
 	private function init() {
-		// Register block editor assets.
+		// ブロックエディター用のアセットを登録
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_assets' ) );
 
-		// Register frontend assets.
+		// フロントエンド用のアセットを登録
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ) );
 
-		// Filter code block rendering.
+		// コードブロックのレンダリング処理をフィルターに登録
 		add_filter( 'render_block', array( $this, 'render_code_block' ), 10, 2 );
 
-		// Add type="module" to script tags.
+		// スクリプトタグにtype="module"属性を追加するフィルターを登録
 		add_filter( 'script_loader_tag', array( $this, 'add_module_type_attribute' ), 10, 3 );
 	}
 
 	/**
-	 * Enqueue editor assets.
+	 * ブロックエディター用のアセットを読み込む
+	 *
+	 * WordPressのブロックエディター（Gutenberg）で使用するJavaScriptとCSSを読み込みます。
+	 * エディター内でのコードブロックのプレビュー表示とスタイリングを行います。
 	 */
 	public function enqueue_editor_assets() {
-		// Editor preview support (highlight.js for preview).
+		// エディタープレビュー用のスクリプト（highlight.jsを使用）
 		wp_enqueue_script(
 			'syntax-highlight-nano-editor-preview',
 			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/js/editor-preview.js',
@@ -98,7 +114,7 @@ class Plugin {
 			true
 		);
 
-		// Editor JavaScript.
+		// エディター用のメインJavaScript（ブロックエディターの依存関係を含む）
 		wp_enqueue_script(
 			'syntax-highlight-nano-editor',
 			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/js/editor.js',
@@ -107,8 +123,8 @@ class Plugin {
 			true
 		);
 
-		// Frontend styles for editor (WordPress標準の方法).
-		// エディター内でフロントエンドと同じスタイルを適用.
+		// エディター用のスタイル（フロントエンドと同じスタイルを適用）
+		// WordPressの標準的な方法でエディター内でフロントエンドと同じスタイルを適用
 		wp_enqueue_style(
 			'syntax-highlight-nano-editor',
 			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/css/frontend-style.css',
@@ -116,7 +132,7 @@ class Plugin {
 			SYNTAX_HIGHLIGHT_NANO_VERSION
 		);
 
-		// Add editor-specific styles wrapper.
+		// エディター専用のスタイルを追加（インラインCSS）
 		$custom_css = '
 			.editor-styles-wrapper .syntax-highlight-nano-wrapper {
 				margin: 1rem 0;
@@ -129,15 +145,19 @@ class Plugin {
 	}
 
 	/**
-	 * Enqueue frontend assets.
+	 * フロントエンド用のアセットを読み込む
+	 *
+	 * サイトの表示部分で使用するJavaScriptとCSSを読み込みます。
+	 * コードブロックが含まれている投稿でのみアセットを読み込むことで、
+	 * パフォーマンスを最適化しています。
 	 */
 	public function enqueue_frontend_assets() {
-		// Check if the current post has code blocks.
+		// 現在の投稿にコードブロックが含まれているかチェック
 		if ( ! $this->has_code_block() ) {
 			return;
 		}
 
-		// Frontend JavaScript (includes highlight.js and plugins).
+		// フロントエンド用のJavaScript（highlight.jsとプラグインを含む）
 		wp_enqueue_script(
 			'syntax-highlight-nano-frontend',
 			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/js/frontend.js',
@@ -146,7 +166,7 @@ class Plugin {
 			true
 		);
 
-		// Frontend styles (includes highlight.js styles and custom theme).
+		// フロントエンド用のスタイル（highlight.jsのスタイルとカスタムテーマを含む）
 		wp_enqueue_style(
 			'syntax-highlight-nano-frontend',
 			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/css/frontend-style.css',
@@ -156,74 +176,84 @@ class Plugin {
 	}
 
 	/**
-	 * Check if the current post has code blocks.
+	 * 現在の投稿にコードブロックが含まれているかチェックする
 	 *
-	 * @return bool
+	 * パフォーマンス最適化のため、コードブロックが含まれている投稿でのみ
+	 * フロントエンドのアセットを読み込みます。
+	 *
+	 * @return bool コードブロックが含まれている場合はtrue、そうでなければfalse
 	 */
 	private function has_code_block() {
+		// 単一の投稿ページでない場合はfalseを返す
 		if ( ! is_singular() ) {
 			return false;
 		}
 
+		// 現在の投稿オブジェクトを取得
 		$post = get_post();
 		if ( ! $post ) {
 			return false;
 		}
 
+		// WordPressのhas_block関数を使用してcore/codeブロックの存在をチェック
 		return has_block( 'core/code', $post );
 	}
 
 	/**
-	 * Render code block with syntax highlighting.
+	 * コードブロックをシンタックスハイライト付きでレンダリングする
 	 *
-	 * @param string $block_content Block content.
-	 * @param array  $block Block data.
-	 * @return string
+	 * WordPressのcore/codeブロックを検出し、シンタックスハイライト機能を追加します。
+	 * 言語の自動検出、行番号表示、ヘッダー表示などの機能を提供します。
+	 *
+	 * @param string $block_content ブロックのコンテンツ
+	 * @param array  $block ブロックのデータ（属性など）
+	 * @return string レンダリングされたHTML
 	 */
 	public function render_code_block( $block_content, $block ) {
-		// Only process core/code blocks.
+		// core/codeブロックのみを処理
 		if ( 'core/code' !== $block['blockName'] ) {
 			return $block_content;
 		}
 
-		// Get block attributes.
+		// ブロックの属性を取得
 		$attrs = $block['attrs'] ?? array();
 
-		// Get custom attributes.
-		$language    = $attrs['language'] ?? '';
-		$filename    = $attrs['filename'] ?? '';
-		$show_header = $attrs['showHeader'] ?? true;
-		$show_lines  = $attrs['showLineNumbers'] ?? true;
-		$auto_detect = $attrs['autoDetect'] ?? true;
+		// カスタム属性を取得（デフォルト値を設定）
+		$language    = $attrs['language'] ?? '';        // プログラミング言語
+		$filename    = $attrs['filename'] ?? '';        // ファイル名
+		$show_header = $attrs['showHeader'] ?? true;    // ヘッダー表示フラグ
+		$show_lines  = $attrs['showLineNumbers'] ?? true; // 行番号表示フラグ
+		$auto_detect = $attrs['autoDetect'] ?? true;     // 自動言語検出フラグ
 
-		// Extract code content.
+		// コードコンテンツを抽出（正規表現を使用）
 		preg_match( '/<code[^>]*>(.*?)<\/code>/s', $block_content, $matches );
 		if ( empty( $matches[1] ) ) {
 			return $block_content;
 		}
 
+		// HTMLエンティティをデコードしてコードを取得
 		$code = html_entity_decode( $matches[1], ENT_QUOTES | ENT_HTML5 );
 
-		// Auto-detect language if enabled and no language specified.
+		// 自動言語検出が有効で言語が指定されていない場合
 		if ( $auto_detect && empty( $language ) ) {
 			$language = $this->detect_language( $code );
 		}
 
-		// Use 'plaintext' if no language detected.
+		// 言語が検出されない場合は'plaintext'を使用
 		if ( empty( $language ) ) {
 			$language = 'plaintext';
 		}
 
-		// Prepare classes.
+		// CSSクラスを準備
 		$classes = array( 'syntax-highlight-nano' );
 		if ( $show_lines ) {
 			$classes[] = 'has-line-numbers';
 		}
 
-		// Build output.
+		// HTML出力を構築
 		$output = '<div class="' . esc_attr( implode( ' ', $classes ) ) . '">';
 
-		// Add header if enabled.
+		// ヘッダーが有効な場合は追加
 		if ( $show_header ) {
 			$header_text = ! empty( $filename ) ? $filename : $this->get_language_label( $language );
 			$output     .= '<div class="syntax-highlight-nano-header">';
@@ -231,7 +261,7 @@ class Plugin {
 			$output     .= '</div>';
 		}
 
-		// Add code block.
+		// コードブロックを追加
 		$output .= '<pre>';
 		$output .= '<code class="language-' . esc_attr( $language ) . '">';
 		$output .= esc_html( $code );
@@ -242,21 +272,21 @@ class Plugin {
 	}
 
 	/**
-	 * Detect programming language from code using highlight.php.
+	 * highlight.phpライブラリを使用してコードからプログラミング言語を検出する
 	 *
-	 * @param string $code Code content.
-	 * @return string
+	 * @param string $code 検出対象のコードコンテンツ
+	 * @return string 検出された言語コード（検出できない場合は'plaintext'）
 	 */
 	private function detect_language( $code ) {
-		// Use highlight.php for language detection.
+		// highlight.phpライブラリを使用して言語検出を実行
 		try {
 			$highlighter = new \Highlight\Highlighter();
 			$result      = $highlighter->highlightAuto( $code );
 
-			// Get detected language.
+			// 検出された言語を取得
 			$language = $result->language;
 
-			// Map highlight.php language names to our format.
+			// highlight.phpの言語名をプラグインの形式にマッピング
 			$language_map = array(
 				'html'       => 'html',
 				'xml'        => 'xml',
@@ -270,16 +300,21 @@ class Plugin {
 
 			return $language;
 		} catch ( \Exception $e ) {
-			// Fallback to manual detection if highlight.php fails.
+			// highlight.phpでエラーが発生した場合は手動検出にフォールバック
 			return $this->detect_language_fallback( $code );
 		}
 	}
 
 	/**
-	 * Fallback language detection (original method).
+	 * フォールバック用の手動言語検出機能（元の検出方法）
 	 *
-	 * @param string $code Code content.
-	 * @return string
+	 * highlight.phpライブラリが使用できない場合や、
+	 * 検出に失敗した場合に使用される手動の言語検出機能です。
+	 * 正規表現パターンマッチングとスコアリングシステムを使用して、
+	 * コードの特徴からプログラミング言語を判定します。
+	 *
+	 * @param string $code 検出対象のコードコンテンツ
+	 * @return string 検出された言語コード（検出できない場合は'plaintext'）
 	 */
 	private function detect_language_fallback( $code ) {
 		$code_trimmed = trim( $code );
@@ -505,12 +540,17 @@ class Plugin {
 	}
 
 	/**
-	 * Get language label for display.
+	 * 言語コードから表示用のラベルを取得する
 	 *
-	 * @param string $language Language code.
-	 * @return string
+	 * プログラミング言語のコード（例：'javascript'）を
+	 * ユーザーに表示するための読みやすいラベル（例：'JavaScript'）に変換します。
+	 * ヘッダー表示やUIでの言語名表示に使用されます。
+	 *
+	 * @param string $language 言語コード
+	 * @return string 表示用の言語ラベル
 	 */
 	private function get_language_label( $language ) {
+		// 言語コードと表示ラベルのマッピング配列
 		$labels = array(
 			'javascript' => 'JavaScript',
 			'typescript' => 'TypeScript',
@@ -543,28 +583,34 @@ class Plugin {
 			'plaintext'  => 'Plain Text',
 		);
 
+		// マッピングに存在する場合は対応するラベルを返し、
+		// 存在しない場合は言語コードの最初の文字を大文字にして返す
 		return $labels[ $language ] ?? ucfirst( $language );
 	}
 
 	/**
-	 * Add type="module" attribute to script tags.
+	 * スクリプトタグにtype="module"属性を追加する
 	 *
-	 * @param string $tag    Script tag HTML.
-	 * @param string $handle Script handle.
-	 * @param string $src    Script source URL.
-	 * @return string Modified script tag.
+	 * ES6モジュールとして動作するJavaScriptファイルに
+	 * type="module"属性を自動的に追加します。
+	 * これにより、モダンなJavaScriptのimport/export構文が使用できます。
+	 *
+	 * @param string $tag    スクリプトタグのHTML
+	 * @param string $handle スクリプトのハンドル名
+	 * @param string $src    スクリプトのソースURL
+	 * @return string 修正されたスクリプトタグ
 	 */
 	public function add_module_type_attribute( $tag, $handle, $src ) {
-		// List of script handles that should be loaded as modules.
+		// モジュールとして読み込むべきスクリプトハンドルのリスト
 		$module_handles = array(
 			'syntax-highlight-nano-frontend',
 			'syntax-highlight-nano-editor',
 			'syntax-highlight-nano-editor-preview',
 		);
 
-		// Check if this is one of our module scripts.
+		// このスクリプトがモジュールスクリプトかどうかをチェック
 		if ( in_array( $handle, $module_handles, true ) ) {
-			// Replace the script tag to include type="module".
+			// スクリプトタグにtype="module"属性を追加
 			$tag = str_replace( '<script ', '<script type="module" ', $tag );
 		}
 
@@ -572,5 +618,5 @@ class Plugin {
 	}
 }
 
-// Initialize plugin.
+// プラグインを初期化
 Plugin::get_instance();
