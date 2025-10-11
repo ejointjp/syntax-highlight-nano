@@ -100,7 +100,7 @@ function addLineNumbers(codeElement) {
 function highlightCode() {
   // すべてのコードブロックを取得
   const codeBlocks = document.querySelectorAll(
-    ".syntax-highlight-nano-wrapper code[class*='language-']"
+    ".syntax-highlight-nano code[class*='language-']"
   );
 
   codeBlocks.forEach((block) => {

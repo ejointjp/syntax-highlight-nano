@@ -215,7 +215,7 @@ class Plugin {
 		}
 
 		// Prepare classes.
-		$classes = array( 'syntax-highlight-nano-wrapper' );
+		$classes = array( 'syntax-highlight-nano' );
 		if ( $show_lines ) {
 			$classes[] = 'line-numbers';
 		}
