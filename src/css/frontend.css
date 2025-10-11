@@ -13,7 +13,7 @@
   --shn-border-color: #3f3f46; /* zinc-700 */
 }
 
-/* ==================== メインコンテナ ==================== */
+/* コンテナブロック */
 .syntax-highlight-nano {
   position: relative;
 
@@ -23,13 +23,14 @@
 
   font-family: "SF Mono", Monaco, Inconsolata, "Fira Code", "Droid Sans Mono",
     "Source Code Pro", monospace;
+  font-size: 1rem;
   color: var(--shn-text-primary);
 
   background-color: var(--shn-bg-color);
 }
 
-/* ==================== コードヘッダー ==================== */
-.syntax-highlight-nano .code-header {
+/* ヘッダー */
+.syntax-highlight-nano-header {
   position: absolute;
   top: 0;
   right: 0;
@@ -43,61 +44,53 @@
   font-size: 0.75rem;
 }
 
-.syntax-highlight-nano .code-language {
+/* ヘッダーの言語名やファイル名 */
+.syntax-highlight-nano-header-label {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
     Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   letter-spacing: 0.02em;
 }
 
-/* ==================== コードブロック ==================== */
 .syntax-highlight-nano pre {
-  /* Firefox スクロールバー */
+  margin: 0 !important;
+}
+
+.syntax-highlight-nano code {
   scrollbar-color: var(--shn-border-color) transparent;
   scrollbar-width: thin;
 
   overflow-x: auto;
-
-  margin: 0;
-
-  line-height: 1.6;
-  tab-size: 4;
-}
-
-.syntax-highlight-nano pre code {
   display: block;
 
-  padding: 1.5rem 1rem;
-
   font-family: inherit;
-  color: var(--shn-text-primary) !important;
-  text-shadow: none !important;
+  line-height: 1.6;
+  color: var(--shn-text-primary);
+  tab-size: 4;
 
   background: transparent !important;
 }
 
-/* ==================== 行番号スタイル (highlight.js) ==================== */
-.syntax-highlight-nano pre.line-numbers {
-  position: relative;
+/*
+ *
+ 行番号表示の場合 
+ *
+ */
 
-  overflow-x: auto;
+.syntax-highlight-nano.has-line-numbers {
+  & .hljs {
+    padding-left: 0;
+  }
 
-  & .hljs-ln-line {
+  & .hljs-ln-numbers {
     padding-inline: 1rem;
+  }
+
+  & .hljs-ln-code {
+    padding-inline: 0 important;
   }
 }
 
-.syntax-highlight-nano pre.line-numbers > code {
-  position: relative;
-
-  overflow-x: visible;
-  display: block;
-
-  padding: 0;
-
-  white-space: pre;
-}
-
-/* highlightjs-line-numbers.js のスタイル調整 */
+/* highlightjs-has-line-numbers.js のスタイル調整 */
 .syntax-highlight-nano .hljs-ln {
   display: table;
   table-layout: fixed;
@@ -105,7 +98,7 @@
   border-collapse: collapse;
 
   width: auto;
-  margin: 1rem 1rem 1rem 0;
+  margin: 0 0 1rem;
 }
 
 .syntax-highlight-nano .hljs-ln tbody {
@@ -129,8 +122,8 @@
   z-index: 1;
   left: 0;
 
-  width: 1rem;
-  min-width: 1rem;
+  width: 3rem;
+  min-width: 3rem;
   border-right: 1px solid var(--shn-border-color);
 
   color: var(--shn-text-secondary);
@@ -169,28 +162,28 @@
 /* ==================== highlight.js スタイル調整 ==================== */
 
 /* ヘッダーがない場合 */
-.syntax-highlight-nano:not(:has(.code-header)) .hljs {
+.syntax-highlight-nano:not(:has(.syntax-highlight-nano-header)) .hljs {
   border-radius: 8px;
 }
 
 /* ==================== スクロールバーカスタマイズ ==================== */
-.syntax-highlight-nano pre::-webkit-scrollbar {
+.syntax-highlight-nancode::-webkit-scrollbar {
   height: 10px;
 }
 
-.syntax-highlight-nano pre::-webkit-scrollbar-track {
+.syntax-highlight-nano code::-webkit-scrollbar-track {
   border-radius: 0 0 8px 8px;
 
   background: rgb(0 0 0 / 10%);
 }
 
-.syntax-highlight-nano pre::-webkit-scrollbar-thumb {
+.syntax-highlight-nano code::-webkit-scrollbar-thumb {
   border-radius: 5px;
 
   background: var(--shn-border-color);
 }
 
-.syntax-highlight-nano pre::-webkit-scrollbar-thumb:hover {
+.syntax-highlight-nano code::-webkit-scrollbar-thumb:hover {
   background: var(--shn-text-secondary);
 }
 
@@ -203,11 +196,11 @@
     border-radius: 0;
   }
 
-  .syntax-highlight-nano pre {
+  .syntax-highlight-nano code {
     padding: 1rem !important;
   }
 
-  .syntax-highlight-nano .code-header {
+  .syntax-highlight-nano .syntax-highlight-nano-header {
     padding: 0.625rem 1rem;
   }
 
@@ -215,16 +208,9 @@
   .syntax-highlight-nano .hljs-ln-numbers {
     width: 2.5rem;
     min-width: 2.5rem;
-    padding-right: 0.5rem !important;
+    padding-right: 0.25rem !important;
     padding-left: 0.25rem !important;
 
     font-size: 0.875rem;
-  }
-}
-
-/* ==================== アクセシビリティ ==================== */
-@media (prefers-reduced-motion: reduce) {
-  .syntax-highlight-nano {
-    transition: none;
   }
 }

@@ -26,7 +26,7 @@ export default {
       propertiesOrder, // 上記で定義したプロパティ順序
       {
         severity: "warning", // エラーではなく警告として表示
-        unspecified: "bottomAlphabetical", // 未定義プロパティは末尾にアルファベット順で配置
+        unspecified: "bottomAlphabetical", // 未定義プロパティは末尾にアルファベット順で配置,
       },
     ],
   },

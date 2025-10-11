@@ -217,7 +217,7 @@ class Plugin {
 		// Prepare classes.
 		$classes = array( 'syntax-highlight-nano' );
 		if ( $show_lines ) {
-			$classes[] = 'line-numbers';
+			$classes[] = 'has-line-numbers';
 		}
 
 		// Build output.
@@ -226,18 +226,13 @@ class Plugin {
 		// Add header if enabled.
 		if ( $show_header ) {
 			$header_text = ! empty( $filename ) ? $filename : $this->get_language_label( $language );
-			$output     .= '<div class="code-header">';
-			$output     .= '<span class="code-language">' . esc_html( $header_text ) . '</span>';
+			$output     .= '<div class="syntax-highlight-nano-header">';
+			$output     .= '<span class="syntax-highlight-nano-header-label">' . esc_html( $header_text ) . '</span>';
 			$output     .= '</div>';
 		}
 
 		// Add code block.
-		$pre_classes = array();
-		if ( $show_lines ) {
-			$pre_classes[] = 'line-numbers';
-		}
-
-		$output .= '<pre class="' . esc_attr( implode( ' ', $pre_classes ) ) . '">';
+		$output .= '<pre>';
 		$output .= '<code class="language-' . esc_attr( $language ) . '">';
 		$output .= esc_html( $code );
 		$output .= '</code></pre>';

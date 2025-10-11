@@ -179,7 +179,7 @@
 
       let className = props.className || "";
       if (showLineNumbers) {
-        className += " has-line-numbers";
+        className += " has-has-line-numbers";
       }
 
       return <BlockListBlock {...props} className={className} />;

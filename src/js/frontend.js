@@ -64,8 +64,8 @@ hljs.registerLanguage("tsx", typescript);
  * 行番号を追加
  */
 function addLineNumbers(codeElement) {
-  const pre = codeElement.parentElement;
-  if (!pre || !pre.classList.contains("line-numbers")) {
+  const wrapper = codeElement.closest(".syntax-highlight-nano");
+  if (!wrapper || !wrapper.classList.contains("has-line-numbers")) {
     return;
   }
 
