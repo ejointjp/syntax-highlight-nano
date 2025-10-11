@@ -38,14 +38,11 @@ define( 'SYNTAX_HIGHLIGHT_NANO_URL', plugin_dir_url( __FILE__ ) );
 // クラスの自動読み込み
 require_once SYNTAX_HIGHLIGHT_NANO_PATH . 'vendor/autoload.php';
 
-/**
- * Main plugin class.
- */
-class Plugin {
+class SyntaxHighlightNano {
 	/**
-	 * Plugin instance.
+	 * プラグインのインスタンス（シングルトンパターン用）
 	 *
-	 * @var Plugin
+	 * @var SyntaxHighlightNano
 	 */
 	private static $instance = null;
 
@@ -55,7 +52,7 @@ class Plugin {
 	 * このメソッドは、プラグイン全体で一つのインスタンスのみを保証します。
 	 * 初回呼び出し時に新しいインスタンスを作成し、以降は同じインスタンスを返します。
 	 *
-	 * @return Plugin プラグインのインスタンス
+	 * @return SyntaxHighlightNano プラグインのインスタンス
 	 */
 	public static function get_instance() {
 		// インスタンスがまだ作成されていない場合のみ新規作成
@@ -619,4 +616,4 @@ class Plugin {
 }
 
 // プラグインを初期化
-Plugin::get_instance();
+SyntaxHighlightNano::get_instance();
