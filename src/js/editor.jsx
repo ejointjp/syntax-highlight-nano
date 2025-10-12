@@ -191,4 +191,69 @@
     "syntax-highlight-nano/add-editor-class",
     addEditorClassName
   );
+
+  /**
+   * wp-block-codeを取得してconsole.logに出力
+   */
+  wp.domReady(() => {
+    console.log("=== wp-block-code Debug Start ===");
+
+    // エディタの選択変更を監視
+    if (wp.data && wp.data.subscribe) {
+      let previousBlockCount = 0;
+
+      wp.data.subscribe(() => {
+        const blocks = wp.data.select("core/block-editor").getBlocks();
+        const codeBlocks = blocks.filter((block) => block.name === "core/code");
+
+        if (codeBlocks.length !== previousBlockCount) {
+          previousBlockCount = codeBlocks.length;
+
+          console.group(
+            `📦 wp-block-code 検出: ${codeBlocks.length}個のコードブロック`
+          );
+
+          codeBlocks.forEach((block, index) => {
+            console.group(`Code Block [${index}]`);
+            console.log("Block Object:", block);
+            console.log("Client ID:", block.clientId);
+            console.log("Block Name:", block.name);
+            console.log("Attributes:", block.attributes);
+            console.log("Content:", block.attributes?.content || "");
+            console.log("Language:", block.attributes?.language || "auto");
+            console.log("Filename:", block.attributes?.filename || "");
+            console.log(
+              "Show Line Numbers:",
+              block.attributes?.showLineNumbers ?? true
+            );
+            console.groupEnd();
+          });
+
+          console.groupEnd();
+
+          // iframe内のDOM要素も探索
+          const iframes = document.querySelectorAll("iframe");
+          console.log(`🔍 Checking ${iframes.length} iframes for DOM elements`);
+
+          iframes.forEach((iframe, idx) => {
+            try {
+              const iframeDoc =
+                iframe.contentDocument || iframe.contentWindow.document;
+              const codeElements = iframeDoc.querySelectorAll(
+                ".wp-block-code, [data-type='core/code'], pre"
+              );
+              if (codeElements.length > 0) {
+                console.log(
+                  `✅ Found ${codeElements.length} code elements in iframe[${idx}]:`,
+                  codeElements
+                );
+              }
+            } catch (e) {
+              // Cross-origin iframeの場合はスキップ
+            }
+          });
+        }
+      });
+    }
+  });
 })(window.wp);
