@@ -134,20 +134,19 @@ class SyntaxHighlightNano {
 			true
 		);
 
+		wp_enqueue_style(
+			'syntax-highlight-nano-editor-extra',
+			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/editor.css',
+			array(),
+			SYNTAX_HIGHLIGHT_NANO_VERSION
+		);
+
 		// デフォルト設定をJavaScriptに渡す
 		$default_options = get_option( 'syntax_highlight_nano_options', $this->admin->get_default_options() );
 		wp_localize_script(
 			'syntax-highlight-nano-editor',
 			'syntaxHighlightNanoDefaults',
 			$default_options
-		);
-
-		// フロントエンドと同じスタイルをエディタにも適用
-		wp_enqueue_style(
-			'syntax-highlight-nano-editor',
-			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/syntax-highlight-nano.css',
-			array(),
-			SYNTAX_HIGHLIGHT_NANO_VERSION
 		);
 	}
 
@@ -167,7 +166,7 @@ class SyntaxHighlightNano {
 		// フロントエンド用のJavaScript（highlight.jsとプラグインを含む）
 		wp_enqueue_script(
 			'syntax-highlight-nano-frontend',
-			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/frontend.js',
+			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/frontend-app.js',
 			array(),
 			SYNTAX_HIGHLIGHT_NANO_VERSION,
 			true
@@ -176,7 +175,7 @@ class SyntaxHighlightNano {
 		// フロントエンド用のスタイル（highlight.jsのスタイルとカスタムテーマを含む）
 		wp_enqueue_style(
 			'syntax-highlight-nano-frontend',
-			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/syntax-highlight-nano.css',
+			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/frontend.css',
 			array(),
 			SYNTAX_HIGHLIGHT_NANO_VERSION
 		);

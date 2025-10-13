@@ -1,3 +1,5 @@
+import "../css/editor.css";
+
 (function (wp) {
   const { addFilter } = wp.hooks;
   const { Fragment } = wp.element;

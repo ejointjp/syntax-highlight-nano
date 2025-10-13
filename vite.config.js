@@ -15,12 +15,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         editor: resolve(__dirname, "src/js/editor.jsx"),
-        frontend: resolve(__dirname, "src/js/frontend.js"),
+        "frontend-app": resolve(__dirname, "src/js/frontend.js"),
         admin: resolve(__dirname, "src/js/admin.js"),
-        "syntax-highlight-nano": resolve(
-          __dirname,
-          "src/css/syntax-highlight-nano.css"
-        ),
+        frontend: resolve(__dirname, "src/css/frontend.css"),
       },
       output: {
         // エントリーポイントごとに個別のファイルを出力

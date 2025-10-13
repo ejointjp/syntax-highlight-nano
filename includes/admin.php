@@ -108,7 +108,7 @@ class Admin {
 		// 管理画面用のCSS
 		wp_enqueue_style(
 			'syntax-highlight-nano-admin',
-			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/syntax-highlight-nano.css',
+			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/frontend.css',
 			array(),
 			SYNTAX_HIGHLIGHT_NANO_VERSION
 		);
