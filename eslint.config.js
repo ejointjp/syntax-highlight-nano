@@ -15,10 +15,24 @@ export default [
         window: "readonly",
         document: "readonly",
         console: "readonly",
+        navigator: "readonly",
+        confirm: "readonly",
+        alert: "readonly",
+        setTimeout: "readonly",
+        clearTimeout: "readonly",
+        setInterval: "readonly",
+        clearInterval: "readonly",
+        fetch: "readonly",
+        FormData: "readonly",
         MutationObserver: "readonly",
         // WordPress環境
         wp: "readonly",
         jQuery: "readonly",
+        // プラグイン固有のグローバル変数
+        syntaxHighlightNanoAdmin: "readonly",
+        syntaxHighlightNanoLanguageLabels: "readonly",
+        syntaxHighlightNanoLanguages: "readonly",
+        syntaxHighlightNanoDefaults: "readonly",
       },
       parserOptions: {
         ecmaFeatures: {

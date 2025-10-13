@@ -48,8 +48,8 @@ document.addEventListener("DOMContentLoaded", function () {
           showNotice("error", syntaxHighlightNanoAdmin.strings.resetError);
         }
       })
-      .catch((error) => {
-        console.error("Error:", error);
+      .catch(() => {
+        // エラーが発生した場合の処理
         showNotice("error", syntaxHighlightNanoAdmin.strings.resetError);
       })
       .finally(() => {

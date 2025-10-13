@@ -156,8 +156,8 @@ function addCopyButton(preElement) {
         button.innerHTML = `${copyIcon}<span>Copy</span>`;
         button.classList.remove("copied");
       }, 2000);
-    } catch (err) {
-      console.error("Failed to copy:", err);
+    } catch {
+      // コピーに失敗した場合の処理
       button.innerHTML = `${copyIcon}<span>Failed</span>`;
       setTimeout(() => {
         button.innerHTML = `${copyIcon}<span>Copy</span>`;
