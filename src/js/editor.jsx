@@ -9,38 +9,9 @@ import "../css/editor.css";
   const { createHigherOrderComponent } = wp.compose;
   const { __ } = wp.i18n;
 
-  // 対応言語のリスト
-  const languages = [
+  // PHPから渡された言語リストを取得
+  const languages = window.syntaxHighlightNanoLanguages || [
     { label: __("Auto Detect", "syntax-highlight-nano"), value: "auto" },
-    { label: "Bash", value: "bash" },
-    { label: "C", value: "c" },
-    { label: "C#", value: "csharp" },
-    { label: "C++", value: "cpp" },
-    { label: "CSS", value: "css" },
-    { label: "Go", value: "go" },
-    { label: "HTML", value: "html" },
-    { label: "Java", value: "java" },
-    { label: "JavaScript", value: "javascript" },
-    { label: "JSON", value: "json" },
-    { label: "JSX", value: "jsx" },
-    { label: "Kotlin", value: "kotlin" },
-    { label: "Less", value: "less" },
-    { label: "Markdown", value: "markdown" },
-    { label: "PHP", value: "php" },
-    { label: "Plain Text", value: "plaintext" },
-    { label: "PowerShell", value: "powershell" },
-    { label: "Python", value: "python" },
-    { label: "Ruby", value: "ruby" },
-    { label: "Rust", value: "rust" },
-    { label: "Sass", value: "sass" },
-    { label: "SCSS", value: "scss" },
-    { label: "Shell", value: "shell" },
-    { label: "SQL", value: "sql" },
-    { label: "Swift", value: "swift" },
-    { label: "TSX", value: "tsx" },
-    { label: "TypeScript", value: "typescript" },
-    { label: "XML", value: "xml" },
-    { label: "YAML", value: "yaml" },
   ];
 
   /**
@@ -53,7 +24,6 @@ import "../css/editor.css";
 
     // PHPから渡されたデフォルト設定を取得
     const defaultOptions = window.syntaxHighlightNanoDefaults || {
-      default_theme: "default",
       default_language: "auto",
       default_show_header: true,
       default_show_line_numbers: false,
@@ -96,7 +66,7 @@ import "../css/editor.css";
         return <BlockEdit {...props} />;
       }
 
-      const { attributes, setAttributes, isSelected, clientId } = props;
+      const { attributes, setAttributes, clientId } = props;
       const {
         language = "",
         filename = "",
@@ -197,19 +167,6 @@ import "../css/editor.css";
 
       // カスタムクラスを追加
       const extraClasses = ["syntax-highlight-nano"];
-      // if (showLineNumbers) {
-      //   extraClasses.push("has-line-numbers");
-      // }
-      // if (showHeader) {
-      //   extraClasses.push("has-header");
-      // }
-      // if (language) {
-      //   extraClasses.push(`language-${language}`);
-      // }
-      // ファイル名がある場合はhas-filenameクラスを追加
-      // if (filename) {
-      //   extraClasses.push("has-filename");
-      // }
 
       const newClassName = `${props.className || ""} ${extraClasses.join(" ")}`;
 

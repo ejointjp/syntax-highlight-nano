@@ -166,6 +166,21 @@ class SyntaxHighlightNano {
 			'syntaxHighlightNanoLanguageLabels',
 			$language_labels
 		);
+
+		// 言語リストをJavaScriptに渡す（エディター用）
+		$available_languages = $this->admin->get_available_languages();
+		$language_options    = array();
+		foreach ( $available_languages as $value => $label ) {
+			$language_options[] = array(
+				'label' => $label,
+				'value' => $value,
+			);
+		}
+		wp_localize_script(
+			'syntax-highlight-nano-editor',
+			'syntaxHighlightNanoLanguages',
+			$language_options
+		);
 	}
 
 	/**
