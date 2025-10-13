@@ -16,7 +16,10 @@ export default defineConfig({
       input: {
         editor: resolve(__dirname, "src/js/editor.jsx"),
         frontend: resolve(__dirname, "src/js/frontend.js"),
-        "frontend-style": resolve(__dirname, "src/css/frontend.css"),
+        "syntax-highlight-nano": resolve(
+          __dirname,
+          "src/css/syntax-highlight-nano.css"
+        ),
       },
       output: {
         // エントリーポイントごとに個別のファイルを出力

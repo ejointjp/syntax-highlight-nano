@@ -111,16 +111,13 @@ class SyntaxHighlightNano {
 			true
 		);
 
-		// エディター専用のスタイル
+		// フロントエンドと同じスタイルをエディタにも適用
 		wp_enqueue_style(
 			'syntax-highlight-nano-editor',
-			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/editor.css',
+			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/syntax-highlight-nano.css',
 			array(),
 			SYNTAX_HIGHLIGHT_NANO_VERSION
 		);
-
-		// add_editor_style()でフロントエンドと同じスタイルを適用
-		add_editor_style( SYNTAX_HIGHLIGHT_NANO_URL . 'dist/frontend-style.css' );
 	}
 
 	/**
@@ -148,7 +145,7 @@ class SyntaxHighlightNano {
 		// フロントエンド用のスタイル（highlight.jsのスタイルとカスタムテーマを含む）
 		wp_enqueue_style(
 			'syntax-highlight-nano-frontend',
-			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/frontend-style.css',
+			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/syntax-highlight-nano.css',
 			array(),
 			SYNTAX_HIGHLIGHT_NANO_VERSION
 		);
