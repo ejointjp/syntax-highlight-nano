@@ -317,14 +317,6 @@ class Admin {
 		// 行番号表示の検証（チェックボックスがチェックされていない場合はfalse）
 		$validated['default_show_line_numbers'] = isset( $input['default_show_line_numbers'] ) && '1' === $input['default_show_line_numbers'];
 
-		// 設定保存成功メッセージを追加
-		add_settings_error(
-			'syntax_highlight_nano_settings',
-			'settings_updated',
-			__( 'Settings saved successfully.', 'syntax-highlight-nano' ),
-			'updated'
-		);
-
 		return $validated;
 	}
 
