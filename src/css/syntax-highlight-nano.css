@@ -1,21 +1,4 @@
-/**
- * Syntax Highlight Nano - Frontend Styles
- * モダンなデザインとダークモード対応
- */
-
-/* highlight.js theme - GitHub Dark */
-@import "highlight.js/styles/github-dark.css";
-
-:root {
-  --shn-bg-color: #18181b; /* zinc-900 */
-  --shn-text-primary: #e4e4e7; /* zinc-200 */
-  --shn-text-header: #9f9fa9; /* zinc-400 */
-  --shn-text-line-numbers: #71717b /* zinc-500 */;
-  --shn-border-color: #3f3f46; /* zinc-700 */
-}
-
-/* コードブロック（preタグ） */
-.wp-block-code {
+.syntax-highlight-nano {
   position: relative;
 
   overflow: hidden;
@@ -26,83 +9,74 @@
   font-family: "SF Mono", Monaco, Inconsolata, "Fira Code", "Droid Sans Mono",
     "Source Code Pro", monospace;
   font-size: 1rem;
-  color: var(--shn-text-primary);
+}
 
-  background-color: var(--shn-bg-color);
+.syntax-highlight-nano code {
+  scrollbar-color: rgb(255 255 255 / 30%) transparent;
 
-  /* テーマとの干渉防止 */
-  & code {
-    scrollbar-color: var(--shn-border-color) transparent;
-    scrollbar-width: thin;
+  /* スクロールバーのスタイリング */
+  scrollbar-width: thin;
 
-    overflow-x: auto;
-    display: block;
+  overflow-x: auto;
+  display: block;
 
-    margin: 0;
-    padding: 1rem;
+  margin: 0;
+  padding: 1rem;
+  border-radius: 0.75rem;
 
-    font-family: inherit;
-    line-height: 1.5;
-    color: var(--shn-text-primary);
-    tab-size: 4;
+  font-family: inherit;
+  line-height: 1.5;
+  tab-size: 4;
+  white-space: pre;
+}
 
-    background: transparent !important;
-  }
+/* Webkit系ブラウザのスクロールバー */
+.syntax-highlight-nano code::-webkit-scrollbar {
+  height: 8px;
+}
 
-  /* 行番号のテーブル */
-  & .hljs-ln {
-    display: table;
-    table-layout: fixed;
-    border-spacing: 0;
-    border-collapse: collapse;
+.syntax-highlight-nano code::-webkit-scrollbar-track {
+  background: transparent;
+}
 
-    width: auto;
-  }
+.syntax-highlight-nano code::-webkit-scrollbar-thumb {
+  border-radius: 4px;
 
-  & td {
-    padding: 0;
-  }
+  background: rgb(255 255 255 / 30%);
+}
 
-  /* 行番号のtd */
-  & .hljs-ln-numbers {
-    user-select: none;
+.syntax-highlight-nano code::-webkit-scrollbar-thumb:hover {
+  background: rgb(255 255 255 / 50%);
+}
 
-    /* 行番号を固定 */
-    position: sticky;
-    z-index: 1;
-    left: 0;
+/* 行番号の td */
+.syntax-highlight-nano .hljs-ln-numbers {
+  user-select: none;
 
-    width: 1rem;
-    min-width: 1rem;
-    padding-right: 0.9375rem;
-    padding-left: 1rem;
+  /* 行番号を固定 */
+  position: sticky;
+  z-index: 1;
+  left: 0;
 
-    /* border-right: 1px solid var(--shn-border-color); */
+  padding-right: 0.9375rem;
+  padding-left: 0.75rem;
 
-    font-size: 0.875rem;
-    color: var(--shn-text-line-numbers);
-    text-align: right;
-    vertical-align: top;
+  font-size: 0.875rem;
+  color: #9f9fa9;
+  text-align: right;
+  vertical-align: middle;
 
-    background-color: var(--shn-bg-color);
-  }
+  /* 背景色はJavaScriptで動的に設定 */
+}
 
-  /* 行番号の数字 */
-
-  /* & .hljs-ln-line {
-  } */
-
-  /* コードのtd */
-  & .hljs-ln-code {
-    width: 100%;
-    padding-right: 1rem !important;
-
-    white-space: pre;
-  }
+/* コードの td */
+.syntax-highlight-nano .hljs-ln-code {
+  width: 100%;
+  padding-right: 1rem !important;
 }
 
 /* ヘッダーあり（:before疑似要素で表示） */
-.wp-block-code.has-header::before {
+.syntax-highlight-nano.has-header::before {
   content: attr(data-header);
 
   position: absolute;
@@ -114,22 +88,16 @@
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
     Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   font-size: 0.75rem;
+  color: #9f9fa9;
   letter-spacing: 0.02em;
 }
 
-.wp-block-code.has-header {
-  padding-top: 1.5rem;
-
-  color: var(--shn-text-header);
+.syntax-highlight-nano.has-header code {
+  padding-top: 1.75rem;
 }
 
-/*
- * 行番号表示の場合
- */
-.wp-block-code.has-line-numbers {
-  & .hljs {
-    padding-inline: 0;
-  }
+.syntax-highlight-nano.has-line-numbers code {
+  padding-inline: 0;
 }
 
 /* ==================== コピーボタン ==================== */
@@ -146,29 +114,33 @@
   align-items: center;
 
   padding: 0.375rem 0.75rem;
-  border: none;
+  border: 1px solid transparent;
   border-radius: 0.375rem;
 
   font-size: 0.75rem;
   line-height: 1;
-  color: var(--shn-text-primary);
 
+  appearance: none;
   opacity: 0;
-  background-color: #3f3f46;
+  background-color: transparent;
 
   transition: 0.2s ease;
+
+  /* 色はJavaScriptで動的に設定 */
 
   & svg {
     flex-shrink: 0;
   }
 }
 
-pre.syntax-highlight-nano:hover .syntax-highlight-nano-copy-button {
+.syntax-highlight-nano:hover .syntax-highlight-nano-copy-button {
   opacity: 1;
 }
 
 .syntax-highlight-nano-copy-button:hover {
   transform: scale(1.05);
+
+  background-color: var(--hover-bg-color, rgb(255 255 255 / 10%));
 }
 
 .syntax-highlight-nano-copy-button.copied {
@@ -177,7 +149,7 @@ pre.syntax-highlight-nano:hover .syntax-highlight-nano-copy-button {
 
 /* ==================== レスポンシブ対応 ==================== */
 @media (width <= 768px) {
-  pre.syntax-highlight-nano {
+  .syntax-highlight-nano {
     font-size: 0.875rem;
   }
 

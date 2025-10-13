@@ -41,6 +41,34 @@
     { label: "YAML", value: "yaml" },
   ];
 
+  // テーマオプション
+  const themes = [
+    { label: __("GitHub Dark", "syntax-highlight-nano"), value: "github-dark" },
+    { label: __("GitHub", "syntax-highlight-nano"), value: "github" },
+    { label: __("VS Code Dark", "syntax-highlight-nano"), value: "vs2015" },
+    { label: __("Monokai", "syntax-highlight-nano"), value: "monokai" },
+    {
+      label: __("Solarized Dark", "syntax-highlight-nano"),
+      value: "solarized-dark",
+    },
+    {
+      label: __("Solarized Light", "syntax-highlight-nano"),
+      value: "solarized-light",
+    },
+    { label: __("Atom Dark", "syntax-highlight-nano"), value: "atom-one-dark" },
+    {
+      label: __("Atom Light", "syntax-highlight-nano"),
+      value: "atom-one-light",
+    },
+    { label: __("Dracula", "syntax-highlight-nano"), value: "dracula" },
+    {
+      label: __("Tomorrow Night", "syntax-highlight-nano"),
+      value: "tomorrow-night",
+    },
+    { label: __("Tomorrow", "syntax-highlight-nano"), value: "tomorrow" },
+    { label: __("Agate", "syntax-highlight-nano"), value: "agate" },
+  ];
+
   /**
    * カスタム属性を追加
    */
@@ -69,9 +97,9 @@
           type: "boolean",
           default: true,
         },
-        autoDetect: {
-          type: "boolean",
-          default: true,
+        theme: {
+          type: "string",
+          default: "github-dark",
         },
       },
     };
@@ -98,7 +126,7 @@
         filename = "",
         showHeader = true,
         showLineNumbers = true,
-        autoDetect = true,
+        theme = "github-dark",
       } = attributes;
 
       return (
@@ -143,12 +171,13 @@
                 checked={showLineNumbers}
                 onChange={(value) => setAttributes({ showLineNumbers: value })}
               />
-              <ToggleControl
-                label={__("自動言語検出", "syntax-highlight-nano")}
-                checked={autoDetect}
-                onChange={(value) => setAttributes({ autoDetect: value })}
+              <SelectControl
+                label={__("テーマ", "syntax-highlight-nano")}
+                value={theme}
+                options={themes}
+                onChange={(value) => setAttributes({ theme: value })}
                 help={__(
-                  "言語が指定されていない場合、コンテンツから自動的に検出します。",
+                  "シンタックスハイライトのテーマを選択します。",
                   "syntax-highlight-nano"
                 )}
               />
@@ -192,6 +221,10 @@
       // }
       // if (language) {
       //   extraClasses.push(`language-${language}`);
+      // }
+      // ファイル名がある場合はhas-filenameクラスを追加
+      // if (filename) {
+      //   extraClasses.push("has-filename");
       // }
 
       const newClassName = `${props.className || ""} ${extraClasses.join(" ")}`;

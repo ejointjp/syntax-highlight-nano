@@ -1,6 +1,8 @@
 /**
  * Syntax Highlight Nano - Frontend JavaScript
- * Using highlight.js
+ * Using highlight.js (BSD 3-Clause License)
+ * Copyright (c) 2006, Ivan Sagalaev
+ * https://github.com/highlightjs/highlight.js
  */
 import hljs from "highlight.js/lib/core";
 
@@ -167,6 +169,183 @@ function addCopyButton(preElement) {
 }
 
 /**
+ * テーマを動的に読み込む
+ * @param {string} themeName テーマ名
+ */
+function loadTheme(themeName) {
+  // 既に同じテーマが読み込まれている場合はスキップ
+  const existingLink = document.querySelector(
+    `link[data-theme="${themeName}"]`
+  );
+  if (existingLink) {
+    return Promise.resolve();
+  }
+
+  return new Promise((resolve, reject) => {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = `https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/${themeName}.min.css`;
+    link.setAttribute("data-theme", themeName);
+
+    link.onload = () => resolve();
+    link.onerror = () =>
+      reject(new Error(`Failed to load theme: ${themeName}`));
+
+    document.head.appendChild(link);
+  });
+}
+
+/**
+ * コードブロックのテーマを適用
+ * @param {Element} preElement pre要素
+ */
+async function applyTheme(preElement) {
+  const theme = preElement.getAttribute("data-theme");
+  if (!theme) return;
+
+  try {
+    await loadTheme(theme);
+    // テーマが読み込まれた後、ハイライトを再実行
+    const codeElement = preElement.querySelector("code");
+    if (codeElement && codeElement.classList.contains("hljs")) {
+      // 既にハイライト済みの場合は、テーマのスタイルを適用するためクラスを再設定
+      codeElement.classList.remove("hljs");
+      codeElement.classList.add("hljs");
+    }
+
+    // 行番号の背景色をhljsの背景色に合わせる
+    updateLineNumbersBackground(preElement);
+  } catch (error) {
+    console.warn(`Failed to load theme ${theme}:`, error);
+  }
+}
+
+/**
+ * RGB値を明度に変換
+ * @param {number} r 赤
+ * @param {number} g 緑
+ * @param {number} b 青
+ * @returns {number} 明度 (0-255)
+ */
+function getLuminance(r, g, b) {
+  // 相対輝度の計算 (WCAG 2.1)
+  const [rs, gs, bs] = [r, g, b].map((c) => {
+    c = c / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;
+}
+
+/**
+ * RGB文字列をパース
+ * @param {string} rgbString "rgb(255, 255, 255)" 形式の文字列
+ * @returns {Array<number>} [r, g, b] の配列
+ */
+function parseRgb(rgbString) {
+  const match = rgbString.match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/);
+  if (!match) return [0, 0, 0];
+  return [parseInt(match[1]), parseInt(match[2]), parseInt(match[3])];
+}
+
+/**
+ * 背景色に応じてテキスト色を決定
+ * @param {string} backgroundColor RGB文字列
+ * @returns {string} テキスト色
+ */
+function getContrastTextColor(backgroundColor) {
+  const [r, g, b] = parseRgb(backgroundColor);
+  const luminance = getLuminance(r, g, b);
+
+  // 明度が0.5より高い場合は暗いテキスト、低い場合は明るいテキスト
+  return luminance > 0.5 ? "#333333" : "#dddddd";
+}
+
+/**
+ * 行番号の背景色をhljsの背景色に合わせる
+ * @param {Element} preElement pre要素
+ */
+function updateLineNumbersBackground(preElement) {
+  const codeElement = preElement.querySelector("code");
+  if (!codeElement) return;
+
+  // hljsの背景色を取得
+  const computedStyle = window.getComputedStyle(codeElement);
+  const backgroundColor = computedStyle.backgroundColor;
+
+  // 行番号の要素に背景色を適用
+  const lineNumbers = preElement.querySelectorAll(".hljs-ln-numbers");
+  lineNumbers.forEach((lineNumber) => {
+    lineNumber.style.backgroundColor = backgroundColor;
+  });
+
+  // コピーボタンの色も更新
+  updateCopyButtonColors(preElement, backgroundColor);
+}
+
+/**
+ * コピーボタンの色を背景色に応じて調整
+ * @param {Element} preElement pre要素
+ * @param {string} backgroundColor 背景色
+ */
+function updateCopyButtonColors(preElement, backgroundColor) {
+  const copyButton = preElement.querySelector(
+    ".syntax-highlight-nano-copy-button"
+  );
+  if (!copyButton) return;
+
+  const textColor = getContrastTextColor(backgroundColor);
+
+  // コピーボタンの色を設定
+  copyButton.style.color = textColor;
+  copyButton.style.borderColor = textColor + "20"; // 40%透明度
+}
+
+/**
+ * 言語コードから表示用のラベルを取得
+ * @param {string} language 言語コード
+ * @returns {string} 表示用の言語ラベル
+ */
+function getLanguageLabel(language) {
+  // 特殊な表記が必要な言語のマッピング
+  const labels = {
+    bash: "Bash",
+    c: "C",
+    cpp: "C++",
+    csharp: "C#",
+    css: "CSS",
+    go: "Go",
+    html: "HTML",
+    java: "Java",
+    javascript: "JavaScript",
+    json: "JSON",
+    jsx: "JSX",
+    kotlin: "Kotlin",
+    less: "Less",
+    markdown: "Markdown",
+    php: "PHP",
+    plaintext: "Plain Text",
+    powershell: "PowerShell",
+    python: "Python",
+    ruby: "Ruby",
+    rust: "Rust",
+    sass: "Sass",
+    scss: "SCSS",
+    shell: "Shell",
+    sql: "SQL",
+    swift: "Swift",
+    tsx: "TSX",
+    typescript: "TypeScript",
+    xml: "XML",
+    yaml: "YAML",
+  };
+
+  // マッピングにあればそれを返す、なければ最初の文字を大文字に変換
+  return (
+    labels[language] || language.charAt(0).toUpperCase() + language.slice(1)
+  );
+}
+
+/**
  * コードブロックをハイライト
  */
 function highlightCode() {
@@ -181,8 +360,26 @@ function highlightCode() {
       return;
     }
 
-    // ハイライトを適用
-    hljs.highlightElement(block);
+    // 言語が''の場合は自動検出を使用
+    if (block.classList.contains("language-auto")) {
+      const result = hljs.highlightAuto(block.textContent);
+      block.innerHTML = result.value;
+      block.classList.add("hljs", `language-${result.language}`);
+
+      // ヘッダーの言語表示を更新
+      const preElement = block.closest("pre.syntax-highlight-nano");
+      if (preElement && preElement.classList.contains("has-header")) {
+        const currentHeader = preElement.getAttribute("data-header");
+        // ヘッダーが空の場合のみ、検出された言語名に更新
+        if (currentHeader === "") {
+          const languageLabel = getLanguageLabel(result.language);
+          preElement.setAttribute("data-header", languageLabel);
+        }
+      }
+    } else {
+      // 指定された言語でハイライトを適用
+      hljs.highlightElement(block);
+    }
 
     // 行番号を追加
     addLineNumbers(block);
@@ -191,6 +388,10 @@ function highlightCode() {
     const preElement = block.closest("pre.syntax-highlight-nano");
     if (preElement) {
       addCopyButton(preElement);
+      // テーマを適用
+      applyTheme(preElement);
+      // 行番号の背景色を更新
+      updateLineNumbersBackground(preElement);
     }
   });
 }
@@ -211,6 +412,30 @@ function init() {
     observer.observe(document.body, {
       childList: true,
       subtree: true,
+    });
+  }
+
+  // テーマ変更の監視
+  if (window.MutationObserver) {
+    const themeObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (
+          mutation.type === "attributes" &&
+          mutation.attributeName === "data-theme"
+        ) {
+          const preElement = mutation.target;
+          // テーマが変更されたら行番号の背景色を更新
+          setTimeout(() => updateLineNumbersBackground(preElement), 100);
+        }
+      });
+    });
+
+    // すべてのコードブロックのdata-theme属性を監視
+    document.querySelectorAll("pre.syntax-highlight-nano").forEach((block) => {
+      themeObserver.observe(block, {
+        attributes: true,
+        attributeFilter: ["data-theme"],
+      });
     });
   }
 }

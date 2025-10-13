@@ -1,7 +1,4 @@
 {
-  "require": {
-    "scrivo/highlight.php": "^9.18"
-  },
   "require-dev": {
     "squizlabs/php_codesniffer": "^3.9",
     "wp-coding-standards/wpcs": "^3.0"
