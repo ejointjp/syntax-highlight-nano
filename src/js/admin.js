@@ -168,39 +168,10 @@ document.addEventListener("DOMContentLoaded", function () {
    * 言語コードから表示用ラベルを取得
    */
   function getLanguageLabel(language) {
-    const labels = {
-      auto: "自動検出",
-      bash: "Bash",
-      c: "C",
-      cpp: "C++",
-      csharp: "C#",
-      css: "CSS",
-      go: "Go",
-      html: "HTML",
-      java: "Java",
-      javascript: "JavaScript",
-      json: "JSON",
-      jsx: "JSX",
-      kotlin: "Kotlin",
-      less: "Less",
-      markdown: "Markdown",
-      php: "PHP",
-      plaintext: "Plain Text",
-      powershell: "PowerShell",
-      python: "Python",
-      ruby: "Ruby",
-      rust: "Rust",
-      sass: "Sass",
-      scss: "SCSS",
-      shell: "Shell",
-      sql: "SQL",
-      swift: "Swift",
-      tsx: "TSX",
-      typescript: "TypeScript",
-      xml: "XML",
-      yaml: "YAML",
-    };
+    // PHPから渡された言語ラベル配列を使用
+    const labels = window.syntaxHighlightNanoLanguageLabels || {};
 
+    // マッピングにあればそれを返す、なければそのまま返す
     return labels[language] || language;
   }
 });

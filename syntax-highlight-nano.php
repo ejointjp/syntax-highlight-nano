@@ -158,6 +158,14 @@ class SyntaxHighlightNano {
 			'syntaxHighlightNanoDefaults',
 			$default_options
 		);
+
+		// 言語ラベルをJavaScriptに渡す
+		$language_labels = $this->admin->get_language_labels_array();
+		wp_localize_script(
+			'syntax-highlight-nano-editor',
+			'syntaxHighlightNanoLanguageLabels',
+			$language_labels
+		);
 	}
 
 	/**
@@ -199,6 +207,14 @@ class SyntaxHighlightNano {
 			"https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/{$theme}.min.css",
 			array( 'syntax-highlight-nano-frontend' ),
 			SYNTAX_HIGHLIGHT_NANO_VERSION
+		);
+
+		// 言語ラベルをJavaScriptに渡す
+		$language_labels = $this->admin->get_language_labels_array();
+		wp_localize_script(
+			'syntax-highlight-nano-frontend',
+			'syntaxHighlightNanoLanguageLabels',
+			$language_labels
 		);
 	}
 

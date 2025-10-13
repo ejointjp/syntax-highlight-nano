@@ -510,41 +510,33 @@ class Admin {
 	 * @return string 表示用の言語ラベル
 	 */
 	public function get_language_label( $language ) {
-		// 言語コードと表示ラベルのマッピング配列
-		$labels = array(
-			'auto'       => '', // 自動検出の場合はフロントエンドで更新される
-			'bash'       => 'Bash',
-			'c'          => 'C',
-			'cpp'        => 'C++',
-			'csharp'     => 'C#',
-			'css'        => 'CSS',
-			'go'         => 'Go',
-			'html'       => 'HTML',
-			'java'       => 'Java',
-			'javascript' => 'JavaScript',
-			'json'       => 'JSON',
-			'jsx'        => 'JSX',
-			'kotlin'     => 'Kotlin',
-			'less'       => 'Less',
-			'markdown'   => 'Markdown',
-			'php'        => 'PHP',
-			'plaintext'  => 'Plain Text',
-			'powershell' => 'PowerShell',
-			'python'     => 'Python',
-			'ruby'       => 'Ruby',
-			'rust'       => 'Rust',
-			'sass'       => 'Sass',
-			'scss'       => 'SCSS',
-			'shell'      => 'Shell',
-			'sql'        => 'SQL',
-			'swift'      => 'Swift',
-			'tsx'        => 'TSX',
-			'typescript' => 'TypeScript',
-			'xml'        => 'XML',
-			'yaml'       => 'YAML',
-		);
+		// 利用可能な言語リストから取得
+		$labels = $this->get_available_languages();
+
+		// autoの場合は空文字を返す（自動検出の場合はフロントエンドで更新される）
+		if ( 'auto' === $language ) {
+			return '';
+		}
 
 		// マッピングにあればそれを返す、なければ最初の文字を大文字に変換
 		return isset( $labels[ $language ] ) ? $labels[ $language ] : ucfirst( $language );
+	}
+
+	/**
+	 * 言語ラベル配列を取得する（JavaScript用）
+	 *
+	 * JavaScriptに渡すための言語ラベル配列を返します。
+	 * これにより、PHPとJavaScriptで言語ラベルを統一できます。
+	 *
+	 * @return array 言語ラベル配列（言語コード => 表示ラベル）
+	 */
+	public function get_language_labels_array() {
+		// 利用可能な言語リストから取得
+		$labels = $this->get_available_languages();
+
+		// autoの場合は空文字に変更（JavaScript用）
+		$labels['auto'] = '';
+
+		return $labels;
 	}
 }

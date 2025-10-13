@@ -260,38 +260,8 @@ function updateCopyButtonColors(preElement, backgroundColor) {
  * @returns {string} 表示用の言語ラベル
  */
 function getLanguageLabel(language) {
-  // 特殊な表記が必要な言語のマッピング
-  const labels = {
-    bash: "Bash",
-    c: "C",
-    cpp: "C++",
-    csharp: "C#",
-    css: "CSS",
-    go: "Go",
-    html: "HTML",
-    java: "Java",
-    javascript: "JavaScript",
-    json: "JSON",
-    jsx: "JSX",
-    kotlin: "Kotlin",
-    less: "Less",
-    markdown: "Markdown",
-    php: "PHP",
-    plaintext: "Plain Text",
-    powershell: "PowerShell",
-    python: "Python",
-    ruby: "Ruby",
-    rust: "Rust",
-    sass: "Sass",
-    scss: "SCSS",
-    shell: "Shell",
-    sql: "SQL",
-    swift: "Swift",
-    tsx: "TSX",
-    typescript: "TypeScript",
-    xml: "XML",
-    yaml: "YAML",
-  };
+  // PHPから渡された言語ラベル配列を使用
+  const labels = window.syntaxHighlightNanoLanguageLabels || {};
 
   // マッピングにあればそれを返す、なければ最初の文字を大文字に変換
   return (
