@@ -317,6 +317,9 @@ class Admin {
 		// 行番号表示の検証（チェックボックスがチェックされていない場合はfalse）
 		$validated['default_show_line_numbers'] = isset( $input['default_show_line_numbers'] ) && '1' === $input['default_show_line_numbers'];
 
+		// 設定保存時にキャッシュをクリア
+		$this->clear_cache();
+
 		return $validated;
 	}
 
@@ -340,6 +343,9 @@ class Admin {
 		// 設定をデフォルト値にリセット
 		$default_options = $this->get_default_options();
 		update_option( 'syntax_highlight_nano_options', $default_options );
+
+		// キャッシュをクリア
+		$this->clear_cache();
 
 		// 成功レスポンスを返す
 		wp_send_json_success(
@@ -374,86 +380,95 @@ class Admin {
 	 * @return array テーマの配列（値 => ラベル）
 	 */
 	private function get_available_themes() {
+		// キャッシュキー
+		$cache_key = 'syntax_highlight_nano_themes_' . get_locale();
+
+		// キャッシュから取得を試行
+		$cached_themes = get_transient( $cache_key );
+		if ( false !== $cached_themes ) {
+			return $cached_themes;
+		}
+
 		// 人気の高いテーマ（メインカテゴリ）
 		$popular_themes = array(
-			'default' => __( 'Default', 'syntax-highlight-nano' ),
-			'github' => __( 'GitHub', 'syntax-highlight-nano' ),
-			'github-dark' => __( 'GitHub Dark', 'syntax-highlight-nano' ),
-			'monokai' => __( 'Monokai', 'syntax-highlight-nano' ),
-			'darcula' => __( 'Darcula', 'syntax-highlight-nano' ),
-			'atom-one-dark' => __( 'Atom One Dark', 'syntax-highlight-nano' ),
-			'atom-one-light' => __( 'Atom One Light', 'syntax-highlight-nano' ),
-			'vs' => __( 'Visual Studio', 'syntax-highlight-nano' ),
-			'vs2015' => __( 'Visual Studio 2015', 'syntax-highlight-nano' ),
-			'xcode' => __( 'Xcode', 'syntax-highlight-nano' ),
-			'nord' => __( 'Nord', 'syntax-highlight-nano' ),
-			'night-owl' => __( 'Night Owl', 'syntax-highlight-nano' ),
-			'tokyo-night-dark' => __( 'Tokyo Night Dark', 'syntax-highlight-nano' ),
-			'tokyo-night-light' => __( 'Tokyo Night Light', 'syntax-highlight-nano' ),
+			'default' => 'Default',
+			'github' => 'GitHub',
+			'github-dark' => 'GitHub Dark',
+			'monokai' => 'Monokai',
+			'darcula' => 'Darcula',
+			'atom-one-dark' => 'Atom One Dark',
+			'atom-one-light' => 'Atom One Light',
+			'vs' => 'Visual Studio',
+			'vs2015' => 'Visual Studio 2015',
+			'xcode' => 'Xcode',
+			'nord' => 'Nord',
+			'night-owl' => 'Night Owl',
+			'tokyo-night-dark' => 'Tokyo Night Dark',
+			'tokyo-night-light' => 'Tokyo Night Light',
 		);
 
 		// その他のテーマ（その他カテゴリ）
 		$other_themes = array(
-			'dark' => __( 'Dark', 'syntax-highlight-nano' ),
-			'github-dark-dimmed' => __( 'GitHub Dark Dimmed', 'syntax-highlight-nano' ),
-			'a11y-dark' => __( 'A11y Dark', 'syntax-highlight-nano' ),
-			'a11y-light' => __( 'A11y Light', 'syntax-highlight-nano' ),
-			'agate' => __( 'Agate', 'syntax-highlight-nano' ),
-			'an-old-hope' => __( 'An Old Hope', 'syntax-highlight-nano' ),
-			'androidstudio' => __( 'Android Studio', 'syntax-highlight-nano' ),
-			'arduino-light' => __( 'Arduino Light', 'syntax-highlight-nano' ),
-			'arta' => __( 'Arta', 'syntax-highlight-nano' ),
-			'ascetic' => __( 'Ascetic', 'syntax-highlight-nano' ),
-			'brown-paper' => __( 'Brown Paper', 'syntax-highlight-nano' ),
-			'codepen-embed' => __( 'CodePen Embed', 'syntax-highlight-nano' ),
-			'color-brewer' => __( 'Color Brewer', 'syntax-highlight-nano' ),
-			'docco' => __( 'Docco', 'syntax-highlight-nano' ),
-			'far' => __( 'Far', 'syntax-highlight-nano' ),
-			'felipec' => __( 'Felipec', 'syntax-highlight-nano' ),
-			'foundation' => __( 'Foundation', 'syntax-highlight-nano' ),
-			'gml' => __( 'GML', 'syntax-highlight-nano' ),
-			'googlecode' => __( 'Google Code', 'syntax-highlight-nano' ),
-			'gradient-dark' => __( 'Gradient Dark', 'syntax-highlight-nano' ),
-			'gradient-light' => __( 'Gradient Light', 'syntax-highlight-nano' ),
-			'grayscale' => __( 'Grayscale', 'syntax-highlight-nano' ),
-			'hybrid' => __( 'Hybrid', 'syntax-highlight-nano' ),
-			'idea' => __( 'IntelliJ IDEA', 'syntax-highlight-nano' ),
-			'intellij-light' => __( 'IntelliJ Light', 'syntax-highlight-nano' ),
-			'ir-black' => __( 'IR Black', 'syntax-highlight-nano' ),
-			'isbl-editor-dark' => __( 'ISBL Editor Dark', 'syntax-highlight-nano' ),
-			'isbl-editor-light' => __( 'ISBL Editor Light', 'syntax-highlight-nano' ),
-			'kimbie-dark' => __( 'Kimbie Dark', 'syntax-highlight-nano' ),
-			'kimbie-light' => __( 'Kimbie Light', 'syntax-highlight-nano' ),
-			'lioshi' => __( 'Lioshi', 'syntax-highlight-nano' ),
-			'magula' => __( 'Magula', 'syntax-highlight-nano' ),
-			'mono-blue' => __( 'Mono Blue', 'syntax-highlight-nano' ),
-			'monokai-sublime' => __( 'Monokai Sublime', 'syntax-highlight-nano' ),
-			'nnfx-dark' => __( 'NNFX Dark', 'syntax-highlight-nano' ),
-			'nnfx-light' => __( 'NNFX Light', 'syntax-highlight-nano' ),
-			'obsidian' => __( 'Obsidian', 'syntax-highlight-nano' ),
-			'panda-syntax-dark' => __( 'Panda Syntax Dark', 'syntax-highlight-nano' ),
-			'panda-syntax-light' => __( 'Panda Syntax Light', 'syntax-highlight-nano' ),
-			'paraiso-dark' => __( 'Paraiso Dark', 'syntax-highlight-nano' ),
-			'paraiso-light' => __( 'Paraiso Light', 'syntax-highlight-nano' ),
-			'pojoaque' => __( 'Pojoaque', 'syntax-highlight-nano' ),
-			'purebasic' => __( 'PureBasic', 'syntax-highlight-nano' ),
-			'qtcreator-dark' => __( 'Qt Creator Dark', 'syntax-highlight-nano' ),
-			'qtcreator-light' => __( 'Qt Creator Light', 'syntax-highlight-nano' ),
-			'rainbow' => __( 'Rainbow', 'syntax-highlight-nano' ),
-			'routeros' => __( 'RouterOS', 'syntax-highlight-nano' ),
-			'school-book' => __( 'School Book', 'syntax-highlight-nano' ),
-			'shades-of-purple' => __( 'Shades of Purple', 'syntax-highlight-nano' ),
-			'srcery' => __( 'Srcery', 'syntax-highlight-nano' ),
-			'stackoverflow-dark' => __( 'Stack Overflow Dark', 'syntax-highlight-nano' ),
-			'stackoverflow-light' => __( 'Stack Overflow Light', 'syntax-highlight-nano' ),
-			'sunburst' => __( 'Sunburst', 'syntax-highlight-nano' ),
-			'tomorrow-night-blue' => __( 'Tomorrow Night Blue', 'syntax-highlight-nano' ),
-			'tomorrow-night-bright' => __( 'Tomorrow Night Bright', 'syntax-highlight-nano' ),
-			'xt256' => __( 'XT256', 'syntax-highlight-nano' ),
+			'dark' => 'Dark',
+			'github-dark-dimmed' => 'GitHub Dark Dimmed',
+			'a11y-dark' => 'A11y Dark',
+			'a11y-light' => 'A11y Light',
+			'agate' => 'Agate',
+			'an-old-hope' => 'An Old Hope',
+			'androidstudio' => 'Android Studio',
+			'arduino-light' => 'Arduino Light',
+			'arta' => 'Arta',
+			'ascetic' => 'Ascetic',
+			'brown-paper' => 'Brown Paper',
+			'codepen-embed' => 'CodePen Embed',
+			'color-brewer' => 'Color Brewer',
+			'docco' => 'Docco',
+			'far' => 'Far',
+			'felipec' => 'Felipec',
+			'foundation' => 'Foundation',
+			'gml' => 'GML',
+			'googlecode' => 'Google Code',
+			'gradient-dark' => 'Gradient Dark',
+			'gradient-light' => 'Gradient Light',
+			'grayscale' => 'Grayscale',
+			'hybrid' => 'Hybrid',
+			'idea' => 'IntelliJ IDEA',
+			'intellij-light' => 'IntelliJ Light',
+			'ir-black' => 'IR Black',
+			'isbl-editor-dark' => 'ISBL Editor Dark',
+			'isbl-editor-light' => 'ISBL Editor Light',
+			'kimbie-dark' => 'Kimbie Dark',
+			'kimbie-light' => 'Kimbie Light',
+			'lioshi' => 'Lioshi',
+			'magula' => 'Magula',
+			'mono-blue' => 'Mono Blue',
+			'monokai-sublime' => 'Monokai Sublime',
+			'nnfx-dark' => 'NNFX Dark',
+			'nnfx-light' => 'NNFX Light',
+			'obsidian' => 'Obsidian',
+			'panda-syntax-dark' => 'Panda Syntax Dark',
+			'panda-syntax-light' => 'Panda Syntax Light',
+			'paraiso-dark' => 'Paraiso Dark',
+			'paraiso-light' => 'Paraiso Light',
+			'pojoaque' => 'Pojoaque',
+			'purebasic' => 'PureBasic',
+			'qtcreator-dark' => 'Qt Creator Dark',
+			'qtcreator-light' => 'Qt Creator Light',
+			'rainbow' => 'Rainbow',
+			'routeros' => 'RouterOS',
+			'school-book' => 'School Book',
+			'shades-of-purple' => 'Shades of Purple',
+			'srcery' => 'Srcery',
+			'stackoverflow-dark' => 'Stack Overflow Dark',
+			'stackoverflow-light' => 'Stack Overflow Light',
+			'sunburst' => 'Sunburst',
+			'tomorrow-night-blue' => 'Tomorrow Night Blue',
+			'tomorrow-night-bright' => 'Tomorrow Night Bright',
+			'xt256' => 'XT256',
 		);
 
 		// optgroup用の構造でテーマを返す
-		return array(
+		$themes = array(
 			'popular' => array(
 				'label' => __( 'Popular Themes', 'syntax-highlight-nano' ),
 				'options' => $popular_themes,
@@ -463,6 +478,11 @@ class Admin {
 				'options' => $other_themes,
 			),
 		);
+
+		// キャッシュに保存（24時間）
+		set_transient( $cache_key, $themes, DAY_IN_SECONDS );
+
+		return $themes;
 	}
 
 	/**
@@ -472,8 +492,17 @@ class Admin {
 	 *
 	 * @return array プログラミング言語の配列（値 => ラベル）
 	 */
-	private function get_available_languages() {
-		return array(
+	public function get_available_languages() {
+		// キャッシュキー
+		$cache_key = 'syntax_highlight_nano_languages_' . get_locale();
+
+		// キャッシュから取得を試行
+		$cached_languages = get_transient( $cache_key );
+		if ( false !== $cached_languages ) {
+			return $cached_languages;
+		}
+
+		$languages = array(
 			'auto'       => __( 'Auto Detect', 'syntax-highlight-nano' ),
 			'bash'       => 'Bash',
 			'c'          => 'C',
@@ -505,6 +534,31 @@ class Admin {
 			'xml'        => 'XML',
 			'yaml'       => 'YAML',
 		);
+
+		// キャッシュに保存（24時間）
+		set_transient( $cache_key, $languages, DAY_IN_SECONDS );
+
+		return $languages;
+	}
+
+	/**
+	 * キャッシュをクリアする
+	 *
+	 * テーマと言語リストのキャッシュを削除します。
+	 * プラグインの更新時や設定変更時に呼び出されます。
+	 */
+	public function clear_cache() {
+		$locales = array( get_locale() );
+
+		// マルチサイトの場合、すべての言語をクリア
+		if ( is_multisite() ) {
+			$locales = array_unique( array_merge( $locales, get_available_languages() ) );
+		}
+
+		foreach ( $locales as $locale ) {
+			delete_transient( 'syntax_highlight_nano_themes_' . $locale );
+			delete_transient( 'syntax_highlight_nano_languages_' . $locale );
+		}
 	}
 
 	/**
