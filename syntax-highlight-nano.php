@@ -180,6 +180,17 @@ class SyntaxHighlightNano {
 			array(),
 			SYNTAX_HIGHLIGHT_NANO_VERSION
 		);
+
+		// 設定されたテーマのCSSを読み込み
+		$default_options = get_option( 'syntax_highlight_nano_options', $this->admin->get_default_options() );
+		$theme           = $default_options['default_theme'];
+
+		wp_enqueue_style(
+			'syntax-highlight-nano-theme',
+			"https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/{$theme}.min.css",
+			array( 'syntax-highlight-nano-frontend' ),
+			SYNTAX_HIGHLIGHT_NANO_VERSION
+		);
 	}
 
 	/**
@@ -228,12 +239,17 @@ class SyntaxHighlightNano {
 		// デフォルト設定を取得
 		$default_options = get_option( 'syntax_highlight_nano_options', $this->admin->get_default_options() );
 
-		// カスタム属性を取得（デフォルト値を設定）
-		$language    = $attrs['language'] ?? $default_options['default_language'];        // プログラミング言語
-		$filename    = $attrs['filename'] ?? '';        // ファイル名
-		$show_header = isset( $attrs['showHeader'] ) ? $attrs['showHeader'] : $default_options['default_show_header'];    // ヘッダー表示フラグ
-		$show_lines  = isset( $attrs['showLineNumbers'] ) ? $attrs['showLineNumbers'] : $default_options['default_show_line_numbers']; // 行番号表示フラグ
-		$theme       = $attrs['theme'] ?? $default_options['default_theme']; // テーマ
+		// カスタム属性を取得
+		$language = $attrs['language'] ?? $default_options['default_language']; // プログラミング言語
+		$filename = $attrs['filename'] ?? ''; // ファイル名
+
+		// 重要: デフォルトは「新規作成時の初期値」のみ。
+		// 既存ブロックではグローバル設定に引っ張られないよう、
+		// 属性が存在しない場合は false を用いる（表示しない）。
+		$show_header = array_key_exists( 'showHeader', $attrs ) ? (bool) $attrs['showHeader'] : false;
+		$show_lines  = array_key_exists( 'showLineNumbers', $attrs ) ? (bool) $attrs['showLineNumbers'] : false;
+
+		$theme = $default_options['default_theme']; // テーマ（設定画面の値のみ使用）
 
 		// コードコンテンツを抽出（正規表現を使用）
 		preg_match( '/<code[^>]*>(.*?)<\/code>/s', $block_content, $matches );

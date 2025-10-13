@@ -169,59 +169,6 @@ function addCopyButton(preElement) {
 }
 
 /**
- * テーマを動的に読み込む
- * @param {string} themeName テーマ名
- */
-function loadTheme(themeName) {
-  // 既に同じテーマが読み込まれている場合はスキップ
-  const existingLink = document.querySelector(
-    `link[data-theme="${themeName}"]`
-  );
-  if (existingLink) {
-    return Promise.resolve();
-  }
-
-  return new Promise((resolve, reject) => {
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    // CDNからテーマを読み込み
-    link.href = `https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/${themeName}.min.css`;
-    link.setAttribute("data-theme", themeName);
-
-    link.onload = () => resolve();
-    link.onerror = () =>
-      reject(new Error(`Failed to load theme: ${themeName}`));
-
-    document.head.appendChild(link);
-  });
-}
-
-/**
- * コードブロックのテーマを適用
- * @param {Element} preElement pre要素
- */
-async function applyTheme(preElement) {
-  const theme = preElement.getAttribute("data-theme");
-  if (!theme) return;
-
-  try {
-    await loadTheme(theme);
-    // テーマが読み込まれた後、ハイライトを再実行
-    const codeElement = preElement.querySelector("code");
-    if (codeElement && codeElement.classList.contains("hljs")) {
-      // 既にハイライト済みの場合は、テーマのスタイルを適用するためクラスを再設定
-      codeElement.classList.remove("hljs");
-      codeElement.classList.add("hljs");
-    }
-
-    // 行番号の背景色をhljsの背景色に合わせる
-    updateLineNumbersBackground(preElement);
-  } catch (error) {
-    console.warn(`Failed to load theme ${theme}:`, error);
-  }
-}
-
-/**
  * RGB値を明度に変換
  * @param {number} r 赤
  * @param {number} g 緑
@@ -401,8 +348,6 @@ function highlightCode() {
     const preElement = block.closest("pre.syntax-highlight-nano");
     if (preElement) {
       addCopyButton(preElement);
-      // テーマを適用
-      applyTheme(preElement);
       // 行番号の背景色を更新
       updateLineNumbersBackground(preElement);
     }
@@ -425,30 +370,6 @@ function init() {
     observer.observe(document.body, {
       childList: true,
       subtree: true,
-    });
-  }
-
-  // テーマ変更の監視
-  if (window.MutationObserver) {
-    const themeObserver = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        if (
-          mutation.type === "attributes" &&
-          mutation.attributeName === "data-theme"
-        ) {
-          const preElement = mutation.target;
-          // テーマが変更されたら行番号の背景色を更新
-          setTimeout(() => updateLineNumbersBackground(preElement), 100);
-        }
-      });
-    });
-
-    // すべてのコードブロックのdata-theme属性を監視
-    document.querySelectorAll("pre.syntax-highlight-nano").forEach((block) => {
-      themeObserver.observe(block, {
-        attributes: true,
-        attributeFilter: ["data-theme"],
-      });
     });
   }
 }

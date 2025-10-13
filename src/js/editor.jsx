@@ -41,34 +41,6 @@
     { label: "YAML", value: "yaml" },
   ];
 
-  // テーマオプション
-  const themes = [
-    { label: __("GitHub Dark", "syntax-highlight-nano"), value: "github-dark" },
-    { label: __("GitHub", "syntax-highlight-nano"), value: "github" },
-    { label: __("VS Code Dark", "syntax-highlight-nano"), value: "vs2015" },
-    { label: __("Monokai", "syntax-highlight-nano"), value: "monokai" },
-    {
-      label: __("Solarized Dark", "syntax-highlight-nano"),
-      value: "solarized-dark",
-    },
-    {
-      label: __("Solarized Light", "syntax-highlight-nano"),
-      value: "solarized-light",
-    },
-    { label: __("Atom Dark", "syntax-highlight-nano"), value: "atom-one-dark" },
-    {
-      label: __("Atom Light", "syntax-highlight-nano"),
-      value: "atom-one-light",
-    },
-    { label: __("Dracula", "syntax-highlight-nano"), value: "dracula" },
-    {
-      label: __("Tomorrow Night", "syntax-highlight-nano"),
-      value: "tomorrow-night",
-    },
-    { label: __("Tomorrow", "syntax-highlight-nano"), value: "tomorrow" },
-    { label: __("Agate", "syntax-highlight-nano"), value: "agate" },
-  ];
-
   /**
    * カスタム属性を追加
    */
@@ -99,15 +71,9 @@
         },
         showHeader: {
           type: "boolean",
-          default: defaultOptions.default_show_header === true,
         },
         showLineNumbers: {
           type: "boolean",
-          default: defaultOptions.default_show_line_numbers === true,
-        },
-        theme: {
-          type: "string",
-          default: defaultOptions.default_theme || "github-dark",
         },
       },
     };
@@ -128,14 +94,32 @@
         return <BlockEdit {...props} />;
       }
 
-      const { attributes, setAttributes } = props;
+      const { attributes, setAttributes, isSelected, clientId } = props;
       const {
         language = "",
         filename = "",
-        showHeader = true,
-        showLineNumbers = false,
-        theme = "github-dark",
+        showHeader,
+        showLineNumbers,
       } = attributes;
+
+      // 初回のみ属性を初期化（未定義の場合のみ）
+      wp.element.useEffect(() => {
+        const defaults = window.syntaxHighlightNanoDefaults || {
+          default_language: "auto",
+          default_show_header: true,
+          default_show_line_numbers: false,
+        };
+        const updates = {};
+        if (!("showHeader" in attributes)) {
+          updates.showHeader = !!defaults.default_show_header;
+        }
+        if (!("showLineNumbers" in attributes)) {
+          updates.showLineNumbers = !!defaults.default_show_line_numbers;
+        }
+        if (Object.keys(updates).length) {
+          setAttributes(updates);
+        }
+      }, [clientId]);
 
       return (
         <Fragment>
@@ -167,7 +151,7 @@
               />
               <ToggleControl
                 label={__("ヘッダーを表示", "syntax-highlight-nano")}
-                checked={showHeader}
+                checked={!!showHeader}
                 onChange={(value) => setAttributes({ showHeader: value })}
                 help={__(
                   "ファイル名または言語名を表示します。",
@@ -176,18 +160,8 @@
               />
               <ToggleControl
                 label={__("行番号を表示", "syntax-highlight-nano")}
-                checked={showLineNumbers}
+                checked={!!showLineNumbers}
                 onChange={(value) => setAttributes({ showLineNumbers: value })}
-              />
-              <SelectControl
-                label={__("テーマ", "syntax-highlight-nano")}
-                value={theme}
-                options={themes}
-                onChange={(value) => setAttributes({ theme: value })}
-                help={__(
-                  "シンタックスハイライトのテーマを選択します。",
-                  "syntax-highlight-nano"
-                )}
               />
             </PanelBody>
           </InspectorControls>
@@ -215,8 +189,8 @@
       const {
         language = "",
         filename = "",
-        showHeader = true,
-        showLineNumbers = false,
+        showHeader,
+        showLineNumbers,
       } = attributes;
 
       // カスタムクラスを追加
@@ -242,8 +216,8 @@
         ...props.wrapperProps,
         "data-language": language,
         "data-filename": filename,
-        "data-show-header": showHeader,
-        "data-show-line-numbers": showLineNumbers,
+        "data-show-header": !!showHeader,
+        "data-show-line-numbers": !!showLineNumbers,
       };
 
       return (

@@ -80,7 +80,7 @@
   content: attr(data-header);
 
   position: absolute;
-  top: 0.5rem;
+  top: 0.75rem;
   left: 1rem;
 
   display: block;
@@ -93,7 +93,7 @@
 }
 
 .syntax-highlight-nano.has-header code {
-  padding-top: 1.75rem;
+  padding-top: 2.5rem;
 }
 
 .syntax-highlight-nano.has-line-numbers code {
@@ -145,6 +145,10 @@
 
 .syntax-highlight-nano-copy-button.copied {
   color: #10b981; /* green-500 */
+}
+
+.syntax-highlight-nano[data-theme="github"] {
+  border: 1px solid #e4e4e7;
 }
 
 /* ==================== レスポンシブ対応 ==================== */

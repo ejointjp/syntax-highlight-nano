@@ -136,6 +136,41 @@ class Admin {
 				),
 			)
 		);
+
+		// テーマ変更時のプレビュー更新用JavaScript
+		wp_add_inline_script(
+			'syntax-highlight-nano-admin',
+			'
+			document.addEventListener("DOMContentLoaded", function() {
+				const themeSelect = document.getElementById("default_theme");
+				if (themeSelect) {
+					themeSelect.addEventListener("change", function() {
+						updatePreviewTheme(this.value);
+					});
+				}
+			});
+
+			function updatePreviewTheme(themeName) {
+				const previewPre = document.querySelector(".preview-container pre");
+				if (previewPre) {
+					previewPre.setAttribute("data-theme", themeName);
+					
+					// 既存のテーマCSSを削除
+					const existingThemeLink = document.querySelector("link[data-preview-theme]");
+					if (existingThemeLink) {
+						existingThemeLink.remove();
+					}
+					
+					// 新しいテーマCSSを読み込み
+					const link = document.createElement("link");
+					link.rel = "stylesheet";
+					link.href = "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/" + themeName + ".min.css";
+					link.setAttribute("data-preview-theme", themeName);
+					document.head.appendChild(link);
+				}
+			}
+			'
+		);
 	}
 
 	/**
@@ -155,9 +190,9 @@ class Admin {
 			
 			<div class="syntax-highlight-nano-admin">
 				<div class="admin-header">
-					<h2><?php _e( 'デフォルト設定', 'syntax-highlight-nano' ); ?></h2>
+					<h2><?php	_e( 'デフォルト設定', 'syntax-highlight-nano' ); ?></h2>
 					<p class="description">
-						<?php _e( '新しいコードブロックを作成する際のデフォルト設定を変更できます。各ブロックでは個別に設定を上書きすることも可能です。', 'syntax-highlight-nano' ); ?>
+						<?php _e( '新しいコードブロックを作成する際のデフォルト設定を変更できます。テーマは設定画面でのみ管理され、個別ブロックでは変更できません。', 'syntax-highlight-nano' ); ?>
 					</p>
 				</div>
 
@@ -174,10 +209,13 @@ class Admin {
 					<p class="description">
 						<?php _e( 'すべての設定をデフォルト値に戻します。この操作は取り消せません。', 'syntax-highlight-nano' ); ?>
 					</p>
-					<button type="button" id="reset-settings" class="button button-secondary">
-						<?php _e( '設定を初期化', 'syntax-highlight-nano' ); ?>
-					</button>
+					<p>
+						<button type="button" id="reset-settings" class="button button-secondary">
+							<?php _e( '設定を初期化', 'syntax-highlight-nano' ); ?>
+						</button>
+					</p>
 				</div>
+
 
 				<div class="admin-debug">
 					<h3><?php _e( '現在の設定値（デバッグ用）', 'syntax-highlight-nano' ); ?></h3>
@@ -185,6 +223,7 @@ class Admin {
 						<?php _e( '現在保存されている設定値を確認できます。', 'syntax-highlight-nano' ); ?>
 					</p>
 					<pre style="background: #f1f1f1; padding: 10px; border-radius: 4px; font-size: 12px;"><?php echo esc_html( print_r( $options, true ) ); ?></pre>
+				
 				</div>
 			</div>
 		</div>
@@ -215,7 +254,7 @@ class Admin {
 			echo '<option value="' . esc_attr( $value ) . '"' . $selected . '>' . esc_html( $label ) . '</option>';
 		}
 		echo '</select>';
-		echo '<p class="description">' . __( 'シンタックスハイライトのデフォルトテーマを選択します。', 'syntax-highlight-nano' ) . '</p>';
+		echo '<p class="description">' . __( 'すべてのコードブロックに適用されるシンタックスハイライトのテーマを選択します。個別ブロックでは変更できません。', 'syntax-highlight-nano' ) . '</p>';
 	}
 
 	/**
@@ -359,18 +398,76 @@ class Admin {
 	 */
 	private function get_available_themes() {
 		return array(
-			'github-dark'     => __( 'GitHub Dark', 'syntax-highlight-nano' ),
-			'github'          => __( 'GitHub', 'syntax-highlight-nano' ),
-			'vs2015'          => __( 'VS Code Dark', 'syntax-highlight-nano' ),
-			'monokai'         => __( 'Monokai', 'syntax-highlight-nano' ),
-			'solarized-dark'  => __( 'Solarized Dark', 'syntax-highlight-nano' ),
-			'solarized-light' => __( 'Solarized Light', 'syntax-highlight-nano' ),
-			'atom-one-dark'   => __( 'Atom Dark', 'syntax-highlight-nano' ),
-			'atom-one-light'  => __( 'Atom Light', 'syntax-highlight-nano' ),
-			'dracula'         => __( 'Dracula', 'syntax-highlight-nano' ),
-			'tomorrow-night'  => __( 'Tomorrow Night', 'syntax-highlight-nano' ),
-			'tomorrow'        => __( 'Tomorrow', 'syntax-highlight-nano' ),
-			'agate'           => __( 'Agate', 'syntax-highlight-nano' ),
+			'default' => __( 'Default', 'syntax-highlight-nano' ),
+			'dark' => __( 'Dark', 'syntax-highlight-nano' ),
+			'github' => __( 'GitHub', 'syntax-highlight-nano' ),
+			'github-dark' => __( 'GitHub Dark', 'syntax-highlight-nano' ),
+			'github-dark-dimmed' => __( 'GitHub Dark Dimmed', 'syntax-highlight-nano' ),
+			'a11y-dark' => __( 'A11y Dark', 'syntax-highlight-nano' ),
+			'a11y-light' => __( 'A11y Light', 'syntax-highlight-nano' ),
+			'agate' => __( 'Agate', 'syntax-highlight-nano' ),
+			'an-old-hope' => __( 'An Old Hope', 'syntax-highlight-nano' ),
+			'androidstudio' => __( 'Android Studio', 'syntax-highlight-nano' ),
+			'arduino-light' => __( 'Arduino Light', 'syntax-highlight-nano' ),
+			'arta' => __( 'Arta', 'syntax-highlight-nano' ),
+			'ascetic' => __( 'Ascetic', 'syntax-highlight-nano' ),
+			'atom-one-dark' => __( 'Atom One Dark', 'syntax-highlight-nano' ),
+			'atom-one-light' => __( 'Atom One Light', 'syntax-highlight-nano' ),
+			'brown-paper' => __( 'Brown Paper', 'syntax-highlight-nano' ),
+			'codepen-embed' => __( 'CodePen Embed', 'syntax-highlight-nano' ),
+			'color-brewer' => __( 'Color Brewer', 'syntax-highlight-nano' ),
+			'darcula' => __( 'Darcula', 'syntax-highlight-nano' ),
+			'docco' => __( 'Docco', 'syntax-highlight-nano' ),
+			'far' => __( 'Far', 'syntax-highlight-nano' ),
+			'felipec' => __( 'Felipec', 'syntax-highlight-nano' ),
+			'foundation' => __( 'Foundation', 'syntax-highlight-nano' ),
+			'gml' => __( 'GML', 'syntax-highlight-nano' ),
+			'googlecode' => __( 'Google Code', 'syntax-highlight-nano' ),
+			'gradient-dark' => __( 'Gradient Dark', 'syntax-highlight-nano' ),
+			'gradient-light' => __( 'Gradient Light', 'syntax-highlight-nano' ),
+			'grayscale' => __( 'Grayscale', 'syntax-highlight-nano' ),
+			'hybrid' => __( 'Hybrid', 'syntax-highlight-nano' ),
+			'idea' => __( 'IntelliJ IDEA', 'syntax-highlight-nano' ),
+			'intellij-light' => __( 'IntelliJ Light', 'syntax-highlight-nano' ),
+			'ir-black' => __( 'IR Black', 'syntax-highlight-nano' ),
+			'isbl-editor-dark' => __( 'ISBL Editor Dark', 'syntax-highlight-nano' ),
+			'isbl-editor-light' => __( 'ISBL Editor Light', 'syntax-highlight-nano' ),
+			'kimbie-dark' => __( 'Kimbie Dark', 'syntax-highlight-nano' ),
+			'kimbie-light' => __( 'Kimbie Light', 'syntax-highlight-nano' ),
+			'lioshi' => __( 'Lioshi', 'syntax-highlight-nano' ),
+			'magula' => __( 'Magula', 'syntax-highlight-nano' ),
+			'mono-blue' => __( 'Mono Blue', 'syntax-highlight-nano' ),
+			'monokai' => __( 'Monokai', 'syntax-highlight-nano' ),
+			'monokai-sublime' => __( 'Monokai Sublime', 'syntax-highlight-nano' ),
+			'night-owl' => __( 'Night Owl', 'syntax-highlight-nano' ),
+			'nnfx-dark' => __( 'NNFX Dark', 'syntax-highlight-nano' ),
+			'nnfx-light' => __( 'NNFX Light', 'syntax-highlight-nano' ),
+			'nord' => __( 'Nord', 'syntax-highlight-nano' ),
+			'obsidian' => __( 'Obsidian', 'syntax-highlight-nano' ),
+			'panda-syntax-dark' => __( 'Panda Syntax Dark', 'syntax-highlight-nano' ),
+			'panda-syntax-light' => __( 'Panda Syntax Light', 'syntax-highlight-nano' ),
+			'paraiso-dark' => __( 'Paraiso Dark', 'syntax-highlight-nano' ),
+			'paraiso-light' => __( 'Paraiso Light', 'syntax-highlight-nano' ),
+			'pojoaque' => __( 'Pojoaque', 'syntax-highlight-nano' ),
+			'purebasic' => __( 'PureBasic', 'syntax-highlight-nano' ),
+			'qtcreator-dark' => __( 'Qt Creator Dark', 'syntax-highlight-nano' ),
+			'qtcreator-light' => __( 'Qt Creator Light', 'syntax-highlight-nano' ),
+			'rainbow' => __( 'Rainbow', 'syntax-highlight-nano' ),
+			'routeros' => __( 'RouterOS', 'syntax-highlight-nano' ),
+			'school-book' => __( 'School Book', 'syntax-highlight-nano' ),
+			'shades-of-purple' => __( 'Shades of Purple', 'syntax-highlight-nano' ),
+			'srcery' => __( 'Srcery', 'syntax-highlight-nano' ),
+			'stackoverflow-dark' => __( 'Stack Overflow Dark', 'syntax-highlight-nano' ),
+			'stackoverflow-light' => __( 'Stack Overflow Light', 'syntax-highlight-nano' ),
+			'sunburst' => __( 'Sunburst', 'syntax-highlight-nano' ),
+			'tokyo-night-dark' => __( 'Tokyo Night Dark', 'syntax-highlight-nano' ),
+			'tokyo-night-light' => __( 'Tokyo Night Light', 'syntax-highlight-nano' ),
+			'tomorrow-night-blue' => __( 'Tomorrow Night Blue', 'syntax-highlight-nano' ),
+			'tomorrow-night-bright' => __( 'Tomorrow Night Bright', 'syntax-highlight-nano' ),
+			'vs' => __( 'Visual Studio', 'syntax-highlight-nano' ),
+			'vs2015' => __( 'Visual Studio 2015', 'syntax-highlight-nano' ),
+			'xcode' => __( 'Xcode', 'syntax-highlight-nano' ),
+			'xt256' => __( 'XT256', 'syntax-highlight-nano' ),
 		);
 	}
 
@@ -399,7 +496,7 @@ class Admin {
 			'less'       => 'Less',
 			'markdown'   => 'Markdown',
 			'php'        => 'PHP',
-			'plaintext'  => __( 'Plain Text', 'syntax-highlight-nano' ),
+			'plaintext'  => 'Plain Text',
 			'powershell' => 'PowerShell',
 			'python'     => 'Python',
 			'ruby'       => 'Ruby',
