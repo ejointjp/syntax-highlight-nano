@@ -9,7 +9,7 @@
 
   // 対応言語のリスト
   const languages = [
-    { label: __("自動検出", "syntax-highlight-nano"), value: "" },
+    { label: __("自動検出", "syntax-highlight-nano"), value: "auto" },
     { label: "Bash", value: "bash" },
     { label: "C", value: "c" },
     { label: "C#", value: "csharp" },
@@ -143,7 +143,7 @@
                 options={languages}
                 onChange={(value) => setAttributes({ language: value })}
                 help={__(
-                  "コードの言語を選択します。空の場合は自動検出されます。",
+                  "コードの言語を選択します。autoの場合は自動検出されます。",
                   "syntax-highlight-nano"
                 )}
               />

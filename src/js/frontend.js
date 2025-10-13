@@ -184,7 +184,8 @@ function loadTheme(themeName) {
   return new Promise((resolve, reject) => {
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = `https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/${themeName}.min.css`;
+    // CDNからテーマを読み込み
+    link.href = `https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/${themeName}.min.css`;
     link.setAttribute("data-theme", themeName);
 
     link.onload = () => resolve();
@@ -263,14 +264,20 @@ function getContrastTextColor(backgroundColor) {
 /**
  * 行番号の背景色をhljsの背景色に合わせる
  * @param {Element} preElement pre要素
+ * @param {string} customBackgroundColor カスタム背景色（オプション）
  */
-function updateLineNumbersBackground(preElement) {
+function updateLineNumbersBackground(preElement, customBackgroundColor = null) {
   const codeElement = preElement.querySelector("code");
   if (!codeElement) return;
 
-  // hljsの背景色を取得
-  const computedStyle = window.getComputedStyle(codeElement);
-  const backgroundColor = computedStyle.backgroundColor;
+  // カスタム背景色が指定されている場合はそれを使用
+  let backgroundColor = customBackgroundColor;
+
+  if (!backgroundColor) {
+    // hljsの背景色を取得
+    const computedStyle = window.getComputedStyle(codeElement);
+    backgroundColor = computedStyle.backgroundColor;
+  }
 
   // 行番号の要素に背景色を適用
   const lineNumbers = preElement.querySelectorAll(".hljs-ln-numbers");
@@ -360,8 +367,14 @@ function highlightCode() {
       return;
     }
 
-    // 言語が''の場合は自動検出を使用
-    if (block.classList.contains("language-auto")) {
+    // 言語が'plaintext'の場合はhljsクラスのみ追加（ハイライトなし）
+    if (block.classList.contains("language-plaintext")) {
+      // hljsクラスを追加してテーマのスタイルを適用
+      block.classList.add("hljs");
+      // ハイライトは適用しないが、テーマのスタイルは適用される
+    }
+    // language-autoの場合は自動検出を有効にする
+    else if (block.classList.contains("language-auto")) {
       const result = hljs.highlightAuto(block.textContent);
       block.innerHTML = result.value;
       block.classList.add("hljs", `language-${result.language}`);

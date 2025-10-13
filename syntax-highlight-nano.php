@@ -203,7 +203,7 @@ class SyntaxHighlightNano {
 		$filename    = $attrs['filename'] ?? '';        // ファイル名
 		$show_header = $attrs['showHeader'] ?? true;    // ヘッダー表示フラグ
 		$show_lines  = $attrs['showLineNumbers'] ?? true; // 行番号表示フラグ
-		$theme       = $attrs['theme'] ?? 'github-dark'; // テーマ
+		$theme       = $attrs['theme'] ?? 'github'; // テーマ
 
 		// コードコンテンツを抽出（正規表現を使用）
 		preg_match( '/<code[^>]*>(.*?)<\/code>/s', $block_content, $matches );
