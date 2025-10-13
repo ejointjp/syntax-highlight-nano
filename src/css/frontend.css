@@ -123,6 +123,7 @@
   appearance: none;
   opacity: 0;
   background-color: transparent;
+  backdrop-filter: blur(3px);
 
   transition: 0.2s ease;
 
