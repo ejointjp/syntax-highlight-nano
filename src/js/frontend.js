@@ -4,6 +4,7 @@
  * Copyright (c) 2006, Ivan Sagalaev
  * https://github.com/highlightjs/highlight.js
  */
+import { __ } from "@wordpress/i18n";
 import hljs from "highlight.js/lib/core";
 
 // 主要な言語をインポート
@@ -123,8 +124,8 @@ function addCopyButton(preElement) {
   // コピーボタンを作成
   const button = document.createElement("button");
   button.className = "syntax-highlight-nano-copy-button";
-  button.innerHTML = `${copyIcon}<span>Copy</span>`;
-  button.setAttribute("aria-label", "Copy code to clipboard");
+  button.innerHTML = `${copyIcon}<span>${__("Copy", "syntax-highlight-nano")}</span>`;
+  button.setAttribute("aria-label", __("Copy code to clipboard", "syntax-highlight-nano"));
 
   // クリックイベント
   button.addEventListener("click", async () => {
@@ -148,19 +149,19 @@ function addCopyButton(preElement) {
       await navigator.clipboard.writeText(code);
 
       // 成功フィードバック
-      button.innerHTML = `${checkIcon}<span>Copied!</span>`;
+      button.innerHTML = `${checkIcon}<span>${__("Copied!", "syntax-highlight-nano")}</span>`;
       button.classList.add("copied");
 
       // 2秒後に元に戻す
       setTimeout(() => {
-        button.innerHTML = `${copyIcon}<span>Copy</span>`;
+        button.innerHTML = `${copyIcon}<span>${__("Copy", "syntax-highlight-nano")}</span>`;
         button.classList.remove("copied");
       }, 2000);
     } catch {
       // コピーに失敗した場合の処理
-      button.innerHTML = `${copyIcon}<span>Failed</span>`;
+      button.innerHTML = `${copyIcon}<span>${__("Failed", "syntax-highlight-nano")}</span>`;
       setTimeout(() => {
-        button.innerHTML = `${copyIcon}<span>Copy</span>`;
+        button.innerHTML = `${copyIcon}<span>${__("Copy", "syntax-highlight-nano")}</span>`;
       }, 2000);
     }
   });

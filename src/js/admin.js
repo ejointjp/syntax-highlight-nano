@@ -2,6 +2,8 @@
  * Syntax Highlight Nano 管理画面用JavaScript
  */
 
+import { __ } from "@wordpress/i18n";
+
 document.addEventListener("DOMContentLoaded", function () {
   const resetButton = document.getElementById("reset-settings");
 
@@ -19,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // ボタンを無効化
     resetButton.disabled = true;
-    resetButton.textContent = "初期化中...";
+    resetButton.textContent = __("Resetting...", "syntax-highlight-nano");
 
     // AJAXリクエストを送信
     const formData = new FormData();
@@ -55,7 +57,7 @@ document.addEventListener("DOMContentLoaded", function () {
       .finally(() => {
         // ボタンを有効化
         resetButton.disabled = false;
-        resetButton.textContent = "設定を初期化";
+        resetButton.textContent = __("Reset Settings", "syntax-highlight-nano");
       });
   });
 
@@ -75,7 +77,7 @@ document.addEventListener("DOMContentLoaded", function () {
     notice.innerHTML = `
             <p>${message}</p>
             <button type="button" class="notice-dismiss">
-                <span class="screen-reader-text">この通知を非表示にする</span>
+                <span class="screen-reader-text">${__("Dismiss this notice", "syntax-highlight-nano")}</span>
             </button>
         `;
 

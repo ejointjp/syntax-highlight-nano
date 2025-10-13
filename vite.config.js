@@ -19,6 +19,7 @@ export default defineConfig({
         admin: resolve(__dirname, "src/js/admin.js"),
         frontend: resolve(__dirname, "src/css/frontend.css"),
       },
+      external: ["@wordpress/i18n"],
       output: {
         // エントリーポイントごとに個別のファイルを出力
         entryFileNames: "[name].js",
@@ -26,6 +27,9 @@ export default defineConfig({
         assetFileNames: "[name][extname]",
         // ES形式で出力
         format: "es",
+        globals: {
+          "@wordpress/i18n": "wp.i18n",
+        },
       },
     },
     // マニフェストを生成

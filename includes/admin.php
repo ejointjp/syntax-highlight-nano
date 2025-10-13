@@ -114,6 +114,13 @@ class Admin {
 			true
 		);
 
+		// JavaScriptの翻訳を設定
+		wp_set_script_translations(
+			'syntax-highlight-nano-admin',
+			'syntax-highlight-nano',
+			SYNTAX_HIGHLIGHT_NANO_PATH . 'languages'
+		);
+
 		// AJAX用の設定をJavaScriptに渡す
 		wp_localize_script(
 			'syntax-highlight-nano-admin',

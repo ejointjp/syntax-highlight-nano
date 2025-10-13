@@ -144,6 +144,13 @@ class SyntaxHighlightNano {
 			true
 		);
 
+		// JavaScriptの翻訳を設定
+		wp_set_script_translations(
+			'syntax-highlight-nano-editor',
+			'syntax-highlight-nano',
+			SYNTAX_HIGHLIGHT_NANO_PATH . 'languages'
+		);
+
 		wp_enqueue_style(
 			'syntax-highlight-nano-editor-extra',
 			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/editor.css',
@@ -203,6 +210,13 @@ class SyntaxHighlightNano {
 			array(),
 			SYNTAX_HIGHLIGHT_NANO_VERSION,
 			true
+		);
+
+		// JavaScriptの翻訳を設定
+		wp_set_script_translations(
+			'syntax-highlight-nano-frontend',
+			'syntax-highlight-nano',
+			SYNTAX_HIGHLIGHT_NANO_PATH . 'languages'
 		);
 
 		// フロントエンド用のスタイル（highlight.jsのスタイルとカスタムテーマを含む）
