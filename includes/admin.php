@@ -304,7 +304,7 @@ class Admin {
 		$themes                     = array_keys( $this->get_available_themes() );
 		$validated['default_theme'] = isset( $input['default_theme'] ) && in_array( $input['default_theme'], $themes, true )
 			? sanitize_text_field( $input['default_theme'] )
-			: 'github-dark';
+			: 'default';
 
 		// プログラミング言語の検証
 		$languages                     = array_keys( $this->get_available_languages() );
@@ -368,7 +368,7 @@ class Admin {
 	 */
 	public function get_default_options() {
 		return array(
-			'default_theme'             => 'github-dark',
+			'default_theme'             => 'default',
 			'default_language'          => 'auto',
 			'default_show_header'       => true,
 			'default_show_line_numbers' => false,
