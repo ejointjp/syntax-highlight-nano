@@ -64,8 +64,8 @@ hljs.registerLanguage("tsx", typescript);
  * 行番号を追加
  */
 function addLineNumbers(codeElement) {
-  const wrapper = codeElement.closest(".syntax-highlight-nano");
-  if (!wrapper || !wrapper.classList.contains("has-line-numbers")) {
+  const preElement = codeElement.closest("pre.syntax-highlight-nano");
+  if (!preElement || !preElement.classList.contains("has-line-numbers")) {
     return;
   }
 
@@ -100,7 +100,7 @@ function addLineNumbers(codeElement) {
 function highlightCode() {
   // すべてのコードブロックを取得
   const codeBlocks = document.querySelectorAll(
-    ".syntax-highlight-nano code[class*='language-']"
+    "pre.syntax-highlight-nano code[class*='language-']"
   );
 
   codeBlocks.forEach((block) => {

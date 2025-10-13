@@ -1,3 +1,5 @@
+import "../css/editor.css";
+
 (function (wp) {
   const { addFilter } = wp.hooks;
   const { Fragment } = wp.element;
@@ -166,94 +168,58 @@
   );
 
   /**
-   * エディター内でのプレビュー表示をカスタマイズ
+   * ブロックに追加のクラス名を設定
    */
-  const addEditorClassName = createHigherOrderComponent((BlockListBlock) => {
+  const withExtraClassName = createHigherOrderComponent((BlockListBlock) => {
     return (props) => {
       if (props.name !== "core/code") {
         return <BlockListBlock {...props} />;
       }
 
       const { attributes } = props;
-      const { showLineNumbers } = attributes;
+      const {
+        language = "",
+        filename = "",
+        showHeader = true,
+        showLineNumbers = true,
+      } = attributes;
 
-      let className = props.className || "";
-      if (showLineNumbers) {
-        className += " has-has-line-numbers";
-      }
+      // カスタムクラスを追加
+      const extraClasses = ["syntax-highlight-nano"];
+      // if (showLineNumbers) {
+      //   extraClasses.push("has-line-numbers");
+      // }
+      // if (showHeader) {
+      //   extraClasses.push("has-header");
+      // }
+      // if (language) {
+      //   extraClasses.push(`language-${language}`);
+      // }
 
-      return <BlockListBlock {...props} className={className} />;
+      const newClassName = `${props.className || ""} ${extraClasses.join(" ")}`;
+
+      // data属性でメタ情報を追加
+      const wrapperProps = {
+        ...props.wrapperProps,
+        "data-language": language,
+        "data-filename": filename,
+        "data-show-header": showHeader,
+        "data-show-line-numbers": showLineNumbers,
+      };
+
+      return (
+        <BlockListBlock
+          {...props}
+          className={newClassName}
+          wrapperProps={wrapperProps}
+        />
+      );
     };
-  }, "addEditorClassName");
+  }, "withExtraClassName");
 
   addFilter(
     "editor.BlockListBlock",
-    "syntax-highlight-nano/add-editor-class",
-    addEditorClassName
+    "syntax-highlight-nano/with-extra-classname",
+    withExtraClassName
   );
-
-  /**
-   * wp-block-codeを取得してconsole.logに出力
-   */
-  wp.domReady(() => {
-    console.log("=== wp-block-code Debug Start ===");
-
-    // エディタの選択変更を監視
-    if (wp.data && wp.data.subscribe) {
-      let previousBlockCount = 0;
-
-      wp.data.subscribe(() => {
-        const blocks = wp.data.select("core/block-editor").getBlocks();
-        const codeBlocks = blocks.filter((block) => block.name === "core/code");
-
-        if (codeBlocks.length !== previousBlockCount) {
-          previousBlockCount = codeBlocks.length;
-
-          console.group(
-            `📦 wp-block-code 検出: ${codeBlocks.length}個のコードブロック`
-          );
-
-          codeBlocks.forEach((block, index) => {
-            console.group(`Code Block [${index}]`);
-            console.log("Block Object:", block);
-            console.log("Client ID:", block.clientId);
-            console.log("Block Name:", block.name);
-            console.log("Attributes:", block.attributes);
-            console.log("Content:", block.attributes?.content || "");
-            console.log("Language:", block.attributes?.language || "auto");
-            console.log("Filename:", block.attributes?.filename || "");
-            console.log(
-              "Show Line Numbers:",
-              block.attributes?.showLineNumbers ?? true
-            );
-            console.groupEnd();
-          });
-
-          console.groupEnd();
-
-          // iframe内のDOM要素も探索
-          const iframes = document.querySelectorAll("iframe");
-          console.log(`🔍 Checking ${iframes.length} iframes for DOM elements`);
-
-          iframes.forEach((iframe, idx) => {
-            try {
-              const iframeDoc =
-                iframe.contentDocument || iframe.contentWindow.document;
-              const codeElements = iframeDoc.querySelectorAll(
-                ".wp-block-code, [data-type='core/code'], pre"
-              );
-              if (codeElements.length > 0) {
-                console.log(
-                  `✅ Found ${codeElements.length} code elements in iframe[${idx}]:`,
-                  codeElements
-                );
-              }
-            } catch (e) {
-              // Cross-origin iframeの場合はスキップ
-            }
-          });
-        }
-      });
-    }
-  });
 })(window.wp);

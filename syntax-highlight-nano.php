@@ -102,43 +102,25 @@ class SyntaxHighlightNano {
 	 * エディター内でのコードブロックのプレビュー表示とスタイリングを行います。
 	 */
 	public function enqueue_editor_assets() {
-		// エディタープレビュー用のスクリプト（highlight.jsを使用）
-		wp_enqueue_script(
-			'syntax-highlight-nano-editor-preview',
-			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/js/editor-preview.js',
-			array(),
-			SYNTAX_HIGHLIGHT_NANO_VERSION,
-			true
-		);
-
 		// エディター用のメインJavaScript（ブロックエディターの依存関係を含む）
 		wp_enqueue_script(
 			'syntax-highlight-nano-editor',
-			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/js/editor.js',
-			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-hooks', 'syntax-highlight-nano-editor-preview' ),
+			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/editor.js',
+			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-hooks' ),
 			SYNTAX_HIGHLIGHT_NANO_VERSION,
 			true
 		);
 
-		// エディター用のスタイル（フロントエンドと同じスタイルを適用）
-		// WordPressの標準的な方法でエディター内でフロントエンドと同じスタイルを適用
+		// エディター専用のスタイル
 		wp_enqueue_style(
 			'syntax-highlight-nano-editor',
-			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/css/frontend-style.css',
-			array( 'wp-edit-blocks' ),
+			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/editor.css',
+			array(),
 			SYNTAX_HIGHLIGHT_NANO_VERSION
 		);
 
-		// エディター専用のスタイルを追加（インラインCSS）
-		$custom_css = '
-			.editor-styles-wrapper .syntax-highlight-nano-wrapper {
-				margin: 1rem 0;
-			}
-			.editor-styles-wrapper .wp-block-code {
-				font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Code", "Droid Sans Mono", "Source Code Pro", monospace;
-			}
-		';
-		wp_add_inline_style( 'syntax-highlight-nano-editor', $custom_css );
+		// add_editor_style()でフロントエンドと同じスタイルを適用
+		add_editor_style( SYNTAX_HIGHLIGHT_NANO_URL . 'dist/frontend-style.css' );
 	}
 
 	/**
@@ -157,7 +139,7 @@ class SyntaxHighlightNano {
 		// フロントエンド用のJavaScript（highlight.jsとプラグインを含む）
 		wp_enqueue_script(
 			'syntax-highlight-nano-frontend',
-			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/js/frontend.js',
+			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/frontend.js',
 			array(),
 			SYNTAX_HIGHLIGHT_NANO_VERSION,
 			true
@@ -166,7 +148,7 @@ class SyntaxHighlightNano {
 		// フロントエンド用のスタイル（highlight.jsのスタイルとカスタムテーマを含む）
 		wp_enqueue_style(
 			'syntax-highlight-nano-frontend',
-			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/css/frontend-style.css',
+			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/frontend-style.css',
 			array(),
 			SYNTAX_HIGHLIGHT_NANO_VERSION
 		);
@@ -242,28 +224,30 @@ class SyntaxHighlightNano {
 		}
 
 		// CSSクラスを準備
-		$classes = array( 'syntax-highlight-nano' );
+		$classes = array( 'wp-block-code', 'syntax-highlight-nano' );
 		if ( $show_lines ) {
 			$classes[] = 'has-line-numbers';
 		}
-
-		// HTML出力を構築
-		$output = '<div class="' . esc_attr( implode( ' ', $classes ) ) . '">';
-
-		// ヘッダーが有効な場合は追加
 		if ( $show_header ) {
-			$header_text = ! empty( $filename ) ? $filename : $this->get_language_label( $language );
-			$output     .= '<div class="syntax-highlight-nano-header">';
-			$output     .= '<span class="syntax-highlight-nano-header-label">' . esc_html( $header_text ) . '</span>';
-			$output     .= '</div>';
+			$classes[] = 'has-header';
 		}
 
-		// コードブロックを追加
-		$output .= '<pre>';
+		// data属性を準備（:before疑似要素で使用）
+		$data_attrs = array();
+		if ( $show_header ) {
+			$header_text  = ! empty( $filename ) ? $filename : $this->get_language_label( $language );
+			$data_attrs[] = 'data-header="' . esc_attr( $header_text ) . '"';
+		}
+
+		// HTML出力を構築（preタグに直接クラスを付与）
+		$output = '<pre class="' . esc_attr( implode( ' ', $classes ) ) . '"';
+		if ( ! empty( $data_attrs ) ) {
+			$output .= ' ' . implode( ' ', $data_attrs );
+		}
+		$output .= '>';
 		$output .= '<code class="language-' . esc_attr( $language ) . '">';
 		$output .= esc_html( $code );
 		$output .= '</code></pre>';
-		$output .= '</div>';
 
 		return $output;
 	}
@@ -602,7 +586,6 @@ class SyntaxHighlightNano {
 		$module_handles = array(
 			'syntax-highlight-nano-frontend',
 			'syntax-highlight-nano-editor',
-			'syntax-highlight-nano-editor-preview',
 		);
 
 		// このスクリプトがモジュールスクリプトかどうかをチェック

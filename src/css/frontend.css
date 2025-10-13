@@ -9,13 +9,16 @@
 :root {
   --shn-bg-color: #18181b; /* zinc-900 */
   --shn-text-primary: #e4e4e7; /* zinc-200 */
-  --shn-text-secondary: #71717a; /* zinc-500 */
+  --shn-text-header: #9f9fa9; /* zinc-400 */
+  --shn-text-line-numbers: #71717b /* zinc-500 */;
   --shn-border-color: #3f3f46; /* zinc-700 */
 }
 
-/* コンテナブロック */
-.syntax-highlight-nano {
+/* コードブロック（preタグ） */
+.wp-block-code {
   position: relative;
+
+  overflow: hidden;
 
   margin: 2rem 0;
   border-radius: 0.75rem;
@@ -28,20 +31,6 @@
   background-color: var(--shn-bg-color);
 
   /* テーマとの干渉防止 */
-  & pre,
-  & code,
-  & .hljs-ln {
-    margin: 0;
-  }
-
-  & td {
-    padding: 0;
-  }
-
-  & pre {
-    margin: 0 !important;
-  }
-
   & code {
     scrollbar-color: var(--shn-border-color) transparent;
     scrollbar-width: thin;
@@ -49,14 +38,17 @@
     overflow-x: auto;
     display: block;
 
+    margin: 0;
+
     font-family: inherit;
-    line-height: 1.35;
+    line-height: 1.5;
     color: var(--shn-text-primary);
     tab-size: 4;
 
     background: transparent !important;
   }
 
+  /* 行番号のテーブル */
   & .hljs-ln {
     display: table;
     table-layout: fixed;
@@ -64,6 +56,10 @@
     border-collapse: collapse;
 
     width: auto;
+  }
+
+  & td {
+    padding: 0;
   }
 
   /* 行番号のtd */
@@ -77,59 +73,62 @@
 
     width: 1rem;
     min-width: 1rem;
-    padding-inline: 1rem;
-    border-right: 1px solid var(--shn-border-color);
+    padding-right: 0.9375rem;
+    padding-left: 1rem;
 
-    color: var(--shn-text-secondary);
+    /* border-right: 1px solid var(--shn-border-color); */
+
+    font-size: 0.875rem;
+    color: var(--shn-text-line-numbers);
     text-align: right;
     vertical-align: top;
 
     background-color: var(--shn-bg-color);
   }
 
+  /* 行番号の数字 */
+
+  /* & .hljs-ln-line {
+  } */
+
   /* コードのtd */
   & .hljs-ln-code {
     width: 100%;
     padding-right: 1rem !important;
-    padding-left: 1rem !important;
 
     white-space: pre;
   }
-
-  &:has(.syntax-highlight-nano-header) {
-    padding-top: 1rem;
-  }
 }
 
-/* ヘッダー */
-.syntax-highlight-nano-header {
+/* ヘッダーあり（:before疑似要素で表示） */
+.wp-block-code.has-header::before {
+  content: attr(data-header);
+
   position: absolute;
-  top: 0;
-  right: 0;
+  top: 0.5rem;
 
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  /* right: 0;
+   */
+  left: 1rem;
 
-  padding: 0.5rem 0.75rem;
+  display: block;
 
-  font-size: 0.75rem;
-}
-
-/* ヘッダーの言語名やファイル名 */
-.syntax-highlight-nano-header-label {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
     Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
 }
 
-/*
- *
- 行番号表示の場合 
- *
- */
+.wp-block-code.has-header {
+  padding-top: 1.5rem;
 
-.syntax-highlight-nano.has-line-numbers {
+  color: var(--shn-text-header);
+}
+
+/*
+ * 行番号表示の場合
+ */
+.wp-block-code.has-line-numbers {
   & .hljs {
     padding-inline: 0;
   }
@@ -137,7 +136,7 @@
 
 /* ==================== レスポンシブ対応 ==================== */
 @media (width <= 768px) {
-  .syntax-highlight-nano {
+  pre.syntax-highlight-nano {
     font-size: 0.875rem;
   }
 }
