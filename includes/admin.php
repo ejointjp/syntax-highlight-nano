@@ -105,14 +105,6 @@ class Admin {
 			return;
 		}
 
-		// 管理画面用のCSS
-		wp_enqueue_style(
-			'syntax-highlight-nano-admin',
-			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/frontend.css',
-			array(),
-			SYNTAX_HIGHLIGHT_NANO_VERSION
-		);
-
 		// 管理画面用のJavaScript
 		wp_enqueue_script(
 			'syntax-highlight-nano-admin',
