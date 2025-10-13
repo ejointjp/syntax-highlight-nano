@@ -11,7 +11,7 @@ import "../css/editor.css";
 
   // 対応言語のリスト
   const languages = [
-    { label: __("自動検出", "syntax-highlight-nano"), value: "auto" },
+    { label: __("Auto Detect", "syntax-highlight-nano"), value: "auto" },
     { label: "Bash", value: "bash" },
     { label: "C", value: "c" },
     { label: "C#", value: "csharp" },
@@ -53,7 +53,7 @@ import "../css/editor.css";
 
     // PHPから渡されたデフォルト設定を取得
     const defaultOptions = window.syntaxHighlightNanoDefaults || {
-      default_theme: "github-dark",
+      default_theme: "default",
       default_language: "auto",
       default_show_header: true,
       default_show_line_numbers: false,
@@ -128,40 +128,40 @@ import "../css/editor.css";
           <BlockEdit {...props} />
           <InspectorControls>
             <PanelBody
-              title={__("シンタックスハイライト設定", "syntax-highlight-nano")}
+              title={__("Syntax Highlight Settings", "syntax-highlight-nano")}
               initialOpen={true}
             >
               <SelectControl
-                label={__("プログラミング言語", "syntax-highlight-nano")}
+                label={__("Language", "syntax-highlight-nano")}
                 value={language}
                 options={languages}
                 onChange={(value) => setAttributes({ language: value })}
                 help={__(
-                  "コードの言語を選択します。autoの場合は自動検出されます。",
+                  "Select the language of your code. Auto will detect automatically.",
                   "syntax-highlight-nano"
                 )}
               />
               <TextControl
-                label={__("ファイル名", "syntax-highlight-nano")}
+                label={__("Filename", "syntax-highlight-nano")}
                 value={filename}
                 onChange={(value) => setAttributes({ filename: value })}
                 help={__(
-                  "ファイル名を入力すると、コードブロックのヘッダーに表示されます。",
+                  "If set, the filename will be shown in the header.",
                   "syntax-highlight-nano"
                 )}
-                placeholder="例: example.js"
+                placeholder="e.g. example.js"
               />
               <ToggleControl
-                label={__("ヘッダーを表示", "syntax-highlight-nano")}
+                label={__("Show Header", "syntax-highlight-nano")}
                 checked={!!showHeader}
                 onChange={(value) => setAttributes({ showHeader: value })}
                 help={__(
-                  "ファイル名または言語名を表示します。",
+                  "Display filename or language name.",
                   "syntax-highlight-nano"
                 )}
               />
               <ToggleControl
-                label={__("行番号を表示", "syntax-highlight-nano")}
+                label={__("Show Line Numbers", "syntax-highlight-nano")}
                 checked={!!showLineNumbers}
                 onChange={(value) => setAttributes({ showLineNumbers: value })}
               />

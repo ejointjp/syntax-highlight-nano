@@ -24,8 +24,8 @@ class Admin {
 	 */
 	public function add_admin_menu() {
 		add_options_page(
-			__( 'Syntax Highlight Nano 設定', 'syntax-highlight-nano' ),
-			__( 'Syntax Highlight Nano', 'syntax-highlight-nano' ),
+			'Syntax Highlight Nano',
+			'Syntax Highlight Nano',
 			'manage_options',
 			'syntax-highlight-nano-settings',
 			array( $this, 'admin_page' )
@@ -49,7 +49,7 @@ class Admin {
 		// 設定セクションを追加
 		add_settings_section(
 			'syntax_highlight_nano_defaults',
-			__( 'デフォルト設定', 'syntax-highlight-nano' ),
+			__( 'Default Settings', 'syntax-highlight-nano' ),
 			array( $this, 'settings_section_callback' ),
 			'syntax-highlight-nano-settings'
 		);
@@ -57,7 +57,7 @@ class Admin {
 		// テーマ設定フィールド
 		add_settings_field(
 			'default_theme',
-			__( 'デフォルトテーマ', 'syntax-highlight-nano' ),
+			__( 'Theme', 'syntax-highlight-nano' ),
 			array( $this, 'theme_field_callback' ),
 			'syntax-highlight-nano-settings',
 			'syntax_highlight_nano_defaults'
@@ -66,7 +66,7 @@ class Admin {
 		// プログラミング言語設定フィールド
 		add_settings_field(
 			'default_language',
-			__( 'デフォルトプログラミング言語', 'syntax-highlight-nano' ),
+			__( 'Default Language', 'syntax-highlight-nano' ),
 			array( $this, 'language_field_callback' ),
 			'syntax-highlight-nano-settings',
 			'syntax_highlight_nano_defaults'
@@ -75,7 +75,7 @@ class Admin {
 		// ヘッダー表示設定フィールド
 		add_settings_field(
 			'default_show_header',
-			__( 'デフォルトヘッダー表示', 'syntax-highlight-nano' ),
+			__( 'Header Settings', 'syntax-highlight-nano' ),
 			array( $this, 'show_header_field_callback' ),
 			'syntax-highlight-nano-settings',
 			'syntax_highlight_nano_defaults'
@@ -84,7 +84,7 @@ class Admin {
 		// 行番号表示設定フィールド
 		add_settings_field(
 			'default_show_line_numbers',
-			__( 'デフォルト行番号表示', 'syntax-highlight-nano' ),
+			__( 'Line Numbers Settings', 'syntax-highlight-nano' ),
 			array( $this, 'show_line_numbers_field_callback' ),
 			'syntax-highlight-nano-settings',
 			'syntax_highlight_nano_defaults'
@@ -130,9 +130,9 @@ class Admin {
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'reset_syntax_highlight_nano_settings' ),
 				'strings' => array(
-					'confirmReset' => __( 'すべての設定をデフォルト値に戻します。この操作は取り消せません。続行しますか？', 'syntax-highlight-nano' ),
-					'resetSuccess' => __( '設定が正常に初期化されました。', 'syntax-highlight-nano' ),
-					'resetError'   => __( '設定の初期化に失敗しました。', 'syntax-highlight-nano' ),
+					'confirmReset' => __( 'This will reset all settings to defaults. This action cannot be undone. Continue?', 'syntax-highlight-nano' ),
+					'resetSuccess' => __( 'Settings have been reset successfully.', 'syntax-highlight-nano' ),
+					'resetError'   => __( 'Failed to reset settings.', 'syntax-highlight-nano' ),
 				),
 			)
 		);
@@ -189,12 +189,7 @@ class Admin {
 			<?php settings_errors( 'syntax_highlight_nano_settings' ); ?>
 			
 			<div class="syntax-highlight-nano-admin">
-				<div class="admin-header">
-					<h2><?php	_e( 'デフォルト設定', 'syntax-highlight-nano' ); ?></h2>
-					<p class="description">
-						<?php _e( '新しいコードブロックを作成する際のデフォルト設定を変更できます。テーマは設定画面でのみ管理され、個別ブロックでは変更できません。', 'syntax-highlight-nano' ); ?>
-					</p>
-				</div>
+
 
 				<form method="post" action="options.php">
 					<?php
@@ -205,26 +200,17 @@ class Admin {
 				</form>
 
 				<div class="admin-reset">
-					<h3><?php _e( '設定の初期化', 'syntax-highlight-nano' ); ?></h3>
+					<h3><?php _e( 'Reset Settings', 'syntax-highlight-nano' ); ?></h3>
 					<p class="description">
-						<?php _e( 'すべての設定をデフォルト値に戻します。この操作は取り消せません。', 'syntax-highlight-nano' ); ?>
+						<?php _e( 'Reset all settings to default values. This action cannot be undone.', 'syntax-highlight-nano' ); ?>
 					</p>
 					<p>
 						<button type="button" id="reset-settings" class="button button-secondary">
-							<?php _e( '設定を初期化', 'syntax-highlight-nano' ); ?>
+							<?php _e( 'Reset Settings', 'syntax-highlight-nano' ); ?>
 						</button>
 					</p>
 				</div>
 
-
-				<div class="admin-debug">
-					<h3><?php _e( '現在の設定値（デバッグ用）', 'syntax-highlight-nano' ); ?></h3>
-					<p class="description">
-						<?php _e( '現在保存されている設定値を確認できます。', 'syntax-highlight-nano' ); ?>
-					</p>
-					<pre style="background: #f1f1f1; padding: 10px; border-radius: 4px; font-size: 12px;"><?php echo esc_html( print_r( $options, true ) ); ?></pre>
-				
-				</div>
 			</div>
 		</div>
 		<?php
@@ -236,7 +222,7 @@ class Admin {
 	 * 設定セクションの説明文を表示します。
 	 */
 	public function settings_section_callback() {
-		echo '<p>' . __( '新しいコードブロックを作成する際に使用されるデフォルト設定を管理します。', 'syntax-highlight-nano' ) . '</p>';
+		echo '<p>' . __( 'Manage the default options used when creating new code blocks.', 'syntax-highlight-nano' ) . '</p>';
 	}
 
 	/**
@@ -254,7 +240,7 @@ class Admin {
 			echo '<option value="' . esc_attr( $value ) . '"' . $selected . '>' . esc_html( $label ) . '</option>';
 		}
 		echo '</select>';
-		echo '<p class="description">' . __( 'すべてのコードブロックに適用されるシンタックスハイライトのテーマを選択します。個別ブロックでは変更できません。', 'syntax-highlight-nano' ) . '</p>';
+		echo '<p class="description">' . __( 'Select the syntax highlighting theme applied to all code blocks. This cannot be changed per block.', 'syntax-highlight-nano' ) . '</p>';
 	}
 
 	/**
@@ -272,7 +258,7 @@ class Admin {
 			echo '<option value="' . esc_attr( $value ) . '"' . $selected . '>' . esc_html( $label ) . '</option>';
 		}
 		echo '</select>';
-		echo '<p class="description">' . __( '新しいコードブロックのデフォルトプログラミング言語を選択します。「自動検出」を選択すると、コードの内容から自動的に言語を判定します。', 'syntax-highlight-nano' ) . '</p>';
+		echo '<p class="description">' . __( 'Select the default programming language for new code blocks. Choose "Auto Detect" to detect language from code automatically.', 'syntax-highlight-nano' ) . '</p>';
 	}
 
 	/**
@@ -285,8 +271,8 @@ class Admin {
 		$checked = checked( $options['default_show_header'], true, false );
 
 		echo '<input type="checkbox" name="syntax_highlight_nano_options[default_show_header]" id="default_show_header" value="1"' . $checked . ' />';
-		echo '<label for="default_show_header">' . __( 'ヘッダーを表示する', 'syntax-highlight-nano' ) . '</label>';
-		echo '<p class="description">' . __( 'ファイル名または言語名をコードブロックの上部に表示します。', 'syntax-highlight-nano' ) . '</p>';
+		echo '<label for="default_show_header">' . __( 'Show header by Default', 'syntax-highlight-nano' ) . '</label>';
+		echo '<p class="description">' . __( 'Display the filename or language name above the code block.', 'syntax-highlight-nano' ) . '</p>';
 	}
 
 	/**
@@ -299,8 +285,8 @@ class Admin {
 		$checked = checked( $options['default_show_line_numbers'], true, false );
 
 		echo '<input type="checkbox" name="syntax_highlight_nano_options[default_show_line_numbers]" id="default_show_line_numbers" value="1"' . $checked . ' />';
-		echo '<label for="default_show_line_numbers">' . __( '行番号を表示する', 'syntax-highlight-nano' ) . '</label>';
-		echo '<p class="description">' . __( 'コードブロックの左側に行番号を表示します。', 'syntax-highlight-nano' ) . '</p>';
+		echo '<label for="default_show_line_numbers">' . __( 'Show line numbers by Default', 'syntax-highlight-nano' ) . '</label>';
+		echo '<p class="description">' . __( 'Display line numbers on the left side of the code block.', 'syntax-highlight-nano' ) . '</p>';
 	}
 
 	/**
@@ -336,7 +322,7 @@ class Admin {
 		add_settings_error(
 			'syntax_highlight_nano_settings',
 			'settings_updated',
-			__( '設定が正常に保存されました。', 'syntax-highlight-nano' ),
+			__( 'Settings saved successfully.', 'syntax-highlight-nano' ),
 			'updated'
 		);
 
@@ -352,12 +338,12 @@ class Admin {
 	public function ajax_reset_settings() {
 		// 管理者権限をチェック
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( '権限がありません。', 'syntax-highlight-nano' ) );
+			wp_die( __( 'You do not have permission.', 'syntax-highlight-nano' ) );
 		}
 
-		// 非ceトークンをチェック
+		// Verify nonce
 		if ( ! wp_verify_nonce( $_POST['nonce'] ?? '', 'reset_syntax_highlight_nano_settings' ) ) {
-			wp_die( __( 'セキュリティチェックに失敗しました。', 'syntax-highlight-nano' ) );
+			wp_die( __( 'Security check failed.', 'syntax-highlight-nano' ) );
 		}
 
 		// 設定をデフォルト値にリセット
@@ -367,7 +353,7 @@ class Admin {
 		// 成功レスポンスを返す
 		wp_send_json_success(
 			array(
-				'message' => __( '設定が正常に初期化されました。', 'syntax-highlight-nano' ),
+				'message' => __( 'Settings have been reset successfully.', 'syntax-highlight-nano' ),
 				'options'  => $default_options,
 			)
 		);
@@ -480,7 +466,7 @@ class Admin {
 	 */
 	private function get_available_languages() {
 		return array(
-			'auto'       => __( '自動検出', 'syntax-highlight-nano' ),
+			'auto'       => __( 'Auto Detect', 'syntax-highlight-nano' ),
 			'bash'       => 'Bash',
 			'c'          => 'C',
 			'cpp'        => 'C++',

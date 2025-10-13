@@ -2,13 +2,14 @@
 /**
  * Plugin Name: Syntax Highlight Nano
  * Plugin URI: https://wordpress.org/plugins/syntax-highlight-nano
- * Description: モダンなシンタックスハイライト機能をWordPress標準のcodeブロックに追加します
+ * Description: Adds modern syntax highlighting to the core/code block with highlight.js
  * Version: 1.0.0
  * Author: Takashi Fujisaki
  * Author URI: https://yuiami.jp
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: syntax-highlight-nano
+ * Domain Path: /languages
  * Requires at least: 6.0
  * Requires PHP: 7.4
  *
@@ -99,6 +100,8 @@ class SyntaxHighlightNano {
 	 * - 管理画面の設定ページ
 	 */
 	private function init() {
+		// 国際化: 翻訳ファイルを読み込む
+		add_action( 'plugins_loaded', array( $this, 'load_textdomain' ) );
 		// ブロックエディター用のアセットを登録
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_assets' ) );
 
@@ -116,6 +119,13 @@ class SyntaxHighlightNano {
 		add_action( 'admin_init', array( $this->admin, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $this->admin, 'enqueue_admin_assets' ) );
 		add_action( 'wp_ajax_reset_syntax_highlight_nano_settings', array( $this->admin, 'ajax_reset_settings' ) );
+	}
+
+	/**
+	 * 翻訳ファイルを読み込む
+	 */
+	public function load_textdomain() {
+		load_plugin_textdomain( 'syntax-highlight-nano', false, dirname( plugin_basename( SYNTAX_HIGHLIGHT_NANO_FILE ) ) . '/languages' );
 	}
 
 	/**
