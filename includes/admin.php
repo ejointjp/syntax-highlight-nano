@@ -227,10 +227,17 @@ class Admin {
 		$themes  = $this->get_available_themes();
 
 		echo '<select name="syntax_highlight_nano_options[default_theme]" id="default_theme">';
-		foreach ( $themes as $value => $label ) {
-			$selected = selected( $options['default_theme'], $value, false );
-			echo '<option value="' . esc_attr( $value ) . '"' . $selected . '>' . esc_html( $label ) . '</option>';
+
+		// optgroupを使ってカテゴリ分け
+		foreach ( $themes as $group_key => $group_data ) {
+			echo '<optgroup label="' . esc_attr( $group_data['label'] ) . '">';
+			foreach ( $group_data['options'] as $value => $label ) {
+				$selected = selected( $options['default_theme'], $value, false );
+				echo '<option value="' . esc_attr( $value ) . '"' . $selected . '>' . esc_html( $label ) . '</option>';
+			}
+			echo '</optgroup>';
 		}
+
 		echo '</select>';
 		echo '<p class="description">' . __( 'Select the syntax highlighting theme applied to all code blocks. This cannot be changed per block.', 'syntax-highlight-nano' ) . '</p>';
 	}
@@ -375,11 +382,27 @@ class Admin {
 	 * @return array テーマの配列（値 => ラベル）
 	 */
 	private function get_available_themes() {
-		return array(
+		// 人気の高いテーマ（メインカテゴリ）
+		$popular_themes = array(
 			'default' => __( 'Default', 'syntax-highlight-nano' ),
-			'dark' => __( 'Dark', 'syntax-highlight-nano' ),
 			'github' => __( 'GitHub', 'syntax-highlight-nano' ),
 			'github-dark' => __( 'GitHub Dark', 'syntax-highlight-nano' ),
+			'monokai' => __( 'Monokai', 'syntax-highlight-nano' ),
+			'darcula' => __( 'Darcula', 'syntax-highlight-nano' ),
+			'atom-one-dark' => __( 'Atom One Dark', 'syntax-highlight-nano' ),
+			'atom-one-light' => __( 'Atom One Light', 'syntax-highlight-nano' ),
+			'vs' => __( 'Visual Studio', 'syntax-highlight-nano' ),
+			'vs2015' => __( 'Visual Studio 2015', 'syntax-highlight-nano' ),
+			'xcode' => __( 'Xcode', 'syntax-highlight-nano' ),
+			'nord' => __( 'Nord', 'syntax-highlight-nano' ),
+			'night-owl' => __( 'Night Owl', 'syntax-highlight-nano' ),
+			'tokyo-night-dark' => __( 'Tokyo Night Dark', 'syntax-highlight-nano' ),
+			'tokyo-night-light' => __( 'Tokyo Night Light', 'syntax-highlight-nano' ),
+		);
+
+		// その他のテーマ（その他カテゴリ）
+		$other_themes = array(
+			'dark' => __( 'Dark', 'syntax-highlight-nano' ),
 			'github-dark-dimmed' => __( 'GitHub Dark Dimmed', 'syntax-highlight-nano' ),
 			'a11y-dark' => __( 'A11y Dark', 'syntax-highlight-nano' ),
 			'a11y-light' => __( 'A11y Light', 'syntax-highlight-nano' ),
@@ -389,12 +412,9 @@ class Admin {
 			'arduino-light' => __( 'Arduino Light', 'syntax-highlight-nano' ),
 			'arta' => __( 'Arta', 'syntax-highlight-nano' ),
 			'ascetic' => __( 'Ascetic', 'syntax-highlight-nano' ),
-			'atom-one-dark' => __( 'Atom One Dark', 'syntax-highlight-nano' ),
-			'atom-one-light' => __( 'Atom One Light', 'syntax-highlight-nano' ),
 			'brown-paper' => __( 'Brown Paper', 'syntax-highlight-nano' ),
 			'codepen-embed' => __( 'CodePen Embed', 'syntax-highlight-nano' ),
 			'color-brewer' => __( 'Color Brewer', 'syntax-highlight-nano' ),
-			'darcula' => __( 'Darcula', 'syntax-highlight-nano' ),
 			'docco' => __( 'Docco', 'syntax-highlight-nano' ),
 			'far' => __( 'Far', 'syntax-highlight-nano' ),
 			'felipec' => __( 'Felipec', 'syntax-highlight-nano' ),
@@ -415,12 +435,9 @@ class Admin {
 			'lioshi' => __( 'Lioshi', 'syntax-highlight-nano' ),
 			'magula' => __( 'Magula', 'syntax-highlight-nano' ),
 			'mono-blue' => __( 'Mono Blue', 'syntax-highlight-nano' ),
-			'monokai' => __( 'Monokai', 'syntax-highlight-nano' ),
 			'monokai-sublime' => __( 'Monokai Sublime', 'syntax-highlight-nano' ),
-			'night-owl' => __( 'Night Owl', 'syntax-highlight-nano' ),
 			'nnfx-dark' => __( 'NNFX Dark', 'syntax-highlight-nano' ),
 			'nnfx-light' => __( 'NNFX Light', 'syntax-highlight-nano' ),
-			'nord' => __( 'Nord', 'syntax-highlight-nano' ),
 			'obsidian' => __( 'Obsidian', 'syntax-highlight-nano' ),
 			'panda-syntax-dark' => __( 'Panda Syntax Dark', 'syntax-highlight-nano' ),
 			'panda-syntax-light' => __( 'Panda Syntax Light', 'syntax-highlight-nano' ),
@@ -438,14 +455,21 @@ class Admin {
 			'stackoverflow-dark' => __( 'Stack Overflow Dark', 'syntax-highlight-nano' ),
 			'stackoverflow-light' => __( 'Stack Overflow Light', 'syntax-highlight-nano' ),
 			'sunburst' => __( 'Sunburst', 'syntax-highlight-nano' ),
-			'tokyo-night-dark' => __( 'Tokyo Night Dark', 'syntax-highlight-nano' ),
-			'tokyo-night-light' => __( 'Tokyo Night Light', 'syntax-highlight-nano' ),
 			'tomorrow-night-blue' => __( 'Tomorrow Night Blue', 'syntax-highlight-nano' ),
 			'tomorrow-night-bright' => __( 'Tomorrow Night Bright', 'syntax-highlight-nano' ),
-			'vs' => __( 'Visual Studio', 'syntax-highlight-nano' ),
-			'vs2015' => __( 'Visual Studio 2015', 'syntax-highlight-nano' ),
-			'xcode' => __( 'Xcode', 'syntax-highlight-nano' ),
 			'xt256' => __( 'XT256', 'syntax-highlight-nano' ),
+		);
+
+		// optgroup用の構造でテーマを返す
+		return array(
+			'popular' => array(
+				'label' => __( 'Popular Themes', 'syntax-highlight-nano' ),
+				'options' => $popular_themes,
+			),
+			'others' => array(
+				'label' => __( 'Other Themes', 'syntax-highlight-nano' ),
+				'options' => $other_themes,
+			),
 		);
 	}
 
