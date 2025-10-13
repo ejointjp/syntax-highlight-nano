@@ -95,6 +95,78 @@ function addLineNumbers(codeElement) {
 }
 
 /**
+ * コピーボタンを追加
+ */
+function addCopyButton(preElement) {
+  // 既にボタンが追加されている場合はスキップ
+  if (preElement.querySelector(".syntax-highlight-nano-copy-button")) {
+    return;
+  }
+
+  // コピーアイコンSVG
+  const copyIcon = `
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+    </svg>
+  `;
+
+  // チェックマークアイコンSVG
+  const checkIcon = `
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+  `;
+
+  // コピーボタンを作成
+  const button = document.createElement("button");
+  button.className = "syntax-highlight-nano-copy-button";
+  button.innerHTML = `${copyIcon}<span>Copy</span>`;
+  button.setAttribute("aria-label", "Copy code to clipboard");
+
+  // クリックイベント
+  button.addEventListener("click", async () => {
+    const codeElement = preElement.querySelector("code");
+    if (!codeElement) return;
+
+    try {
+      // コードのテキストを取得（行番号を除く）
+      let code;
+      if (preElement.classList.contains("has-line-numbers")) {
+        // 行番号がある場合、.hljs-ln-codeからテキストを取得
+        const codeLines = preElement.querySelectorAll(".hljs-ln-code");
+        code = Array.from(codeLines)
+          .map((line) => line.textContent)
+          .join("\n");
+      } else {
+        code = codeElement.textContent;
+      }
+
+      // クリップボードにコピー
+      await navigator.clipboard.writeText(code);
+
+      // 成功フィードバック
+      button.innerHTML = `${checkIcon}<span>Copied!</span>`;
+      button.classList.add("copied");
+
+      // 2秒後に元に戻す
+      setTimeout(() => {
+        button.innerHTML = `${copyIcon}<span>Copy</span>`;
+        button.classList.remove("copied");
+      }, 2000);
+    } catch (err) {
+      console.error("Failed to copy:", err);
+      button.innerHTML = `${copyIcon}<span>Failed</span>`;
+      setTimeout(() => {
+        button.innerHTML = `${copyIcon}<span>Copy</span>`;
+      }, 2000);
+    }
+  });
+
+  preElement.appendChild(button);
+}
+
+/**
  * コードブロックをハイライト
  */
 function highlightCode() {
@@ -114,6 +186,12 @@ function highlightCode() {
 
     // 行番号を追加
     addLineNumbers(block);
+
+    // コピーボタンを追加
+    const preElement = block.closest("pre.syntax-highlight-nano");
+    if (preElement) {
+      addCopyButton(preElement);
+    }
   });
 }
 
