@@ -77,13 +77,21 @@
       return settings;
     }
 
+    // PHPから渡されたデフォルト設定を取得
+    const defaultOptions = window.syntaxHighlightNanoDefaults || {
+      default_theme: "github-dark",
+      default_language: "auto",
+      default_show_header: true,
+      default_show_line_numbers: false,
+    };
+
     return {
       ...settings,
       attributes: {
         ...settings.attributes,
         language: {
           type: "string",
-          default: "",
+          default: defaultOptions.default_language || "auto",
         },
         filename: {
           type: "string",
@@ -91,15 +99,15 @@
         },
         showHeader: {
           type: "boolean",
-          default: true,
+          default: defaultOptions.default_show_header === true,
         },
         showLineNumbers: {
           type: "boolean",
-          default: true,
+          default: defaultOptions.default_show_line_numbers === true,
         },
         theme: {
           type: "string",
-          default: "github-dark",
+          default: defaultOptions.default_theme || "github-dark",
         },
       },
     };
@@ -125,7 +133,7 @@
         language = "",
         filename = "",
         showHeader = true,
-        showLineNumbers = true,
+        showLineNumbers = false,
         theme = "github-dark",
       } = attributes;
 
@@ -208,7 +216,7 @@
         language = "",
         filename = "",
         showHeader = true,
-        showLineNumbers = true,
+        showLineNumbers = false,
       } = attributes;
 
       // カスタムクラスを追加

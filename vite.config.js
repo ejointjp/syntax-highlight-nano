@@ -16,6 +16,7 @@ export default defineConfig({
       input: {
         editor: resolve(__dirname, "src/js/editor.jsx"),
         frontend: resolve(__dirname, "src/js/frontend.js"),
+        admin: resolve(__dirname, "src/js/admin.js"),
         "syntax-highlight-nano": resolve(
           __dirname,
           "src/css/syntax-highlight-nano.css"
