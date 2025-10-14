@@ -306,9 +306,13 @@ class Admin {
 	public function validate_settings( $input ) {
 		$validated = array();
 
-		// テーマの検証
-		$themes                     = array_keys( $this->get_available_themes() );
-		$validated['default_theme'] = isset( $input['default_theme'] ) && in_array( $input['default_theme'], $themes, true )
+		// テーマの検証 - ネストされた配列から全テーマキーを取得
+		$themes_grouped = $this->get_available_themes();
+		$all_themes     = array();
+		foreach ( $themes_grouped as $group ) {
+			$all_themes = array_merge( $all_themes, array_keys( $group['options'] ) );
+		}
+		$validated['default_theme'] = isset( $input['default_theme'] ) && in_array( $input['default_theme'], $all_themes, true )
 			? sanitize_text_field( $input['default_theme'] )
 			: 'default';
 

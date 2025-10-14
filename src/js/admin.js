@@ -2,7 +2,8 @@
  * Syntax Highlight Nano 管理画面用JavaScript
  */
 
-import { __ } from "@wordpress/i18n";
+// WordPress i18n グローバル変数を使用
+const { __ } = wp.i18n;
 
 document.addEventListener("DOMContentLoaded", function () {
   const resetButton = document.getElementById("reset-settings");
