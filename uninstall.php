@@ -48,8 +48,8 @@ if ( is_multisite() ) {
 	// マルチサイトの場合、すべてのサイトでデータを削除
 	global $wpdb;
 
-	// すべてのブログIDを取得
-	$blog_ids = $wpdb->get_col( "SELECT blog_id FROM {$wpdb->blogs}" );
+	// すべてのブログIDを取得（WordPressの標準関数を使用）
+	$blog_ids = get_sites( array( 'fields' => 'ids' ) );
 
 	foreach ( $blog_ids as $blog_id ) {
 		switch_to_blog( $blog_id );

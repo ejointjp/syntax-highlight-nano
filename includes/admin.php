@@ -199,13 +199,13 @@ class Admin {
 				</form>
 
 				<div class="admin-reset">
-					<h3><?php _e( 'Reset Settings', 'syntax-highlight-nano' ); ?></h3>
+					<h3><?php esc_html_e( 'Reset Settings', 'syntax-highlight-nano' ); ?></h3>
 					<p class="description">
-						<?php _e( 'Reset all settings to default values. This action cannot be undone.', 'syntax-highlight-nano' ); ?>
+						<?php esc_html_e( 'Reset all settings to default values. This action cannot be undone.', 'syntax-highlight-nano' ); ?>
 					</p>
 					<p>
 						<button type="button" id="reset-settings" class="button button-secondary">
-							<?php _e( 'Reset Settings', 'syntax-highlight-nano' ); ?>
+							<?php esc_html_e( 'Reset Settings', 'syntax-highlight-nano' ); ?>
 						</button>
 					</p>
 				</div>
@@ -221,7 +221,7 @@ class Admin {
 	 * 設定セクションの説明文を表示します。
 	 */
 	public function settings_section_callback() {
-		echo '<p>' . __( 'Manage the default options used when creating new code blocks.', 'syntax-highlight-nano' ) . '</p>';
+		echo '<p>' . esc_html( __( 'Manage the default options used when creating new code blocks.', 'syntax-highlight-nano' ) ) . '</p>';
 	}
 
 	/**
@@ -240,13 +240,13 @@ class Admin {
 			echo '<optgroup label="' . esc_attr( $group_data['label'] ) . '">';
 			foreach ( $group_data['options'] as $value => $label ) {
 				$selected = selected( $options['default_theme'], $value, false );
-				echo '<option value="' . esc_attr( $value ) . '"' . $selected . '>' . esc_html( $label ) . '</option>';
+				echo '<option value="' . esc_attr( $value ) . '"' . esc_attr( $selected ) . '>' . esc_html( $label ) . '</option>';
 			}
 			echo '</optgroup>';
 		}
 
 		echo '</select>';
-		echo '<p class="description">' . __( 'Select the syntax highlighting theme applied to all code blocks. This cannot be changed per block.', 'syntax-highlight-nano' ) . '</p>';
+		echo '<p class="description">' . esc_html( __( 'Select the syntax highlighting theme applied to all code blocks. This cannot be changed per block.', 'syntax-highlight-nano' ) ) . '</p>';
 	}
 
 	/**
@@ -261,10 +261,10 @@ class Admin {
 		echo '<select name="syntax_highlight_nano_options[default_language]" id="default_language">';
 		foreach ( $languages as $value => $label ) {
 			$selected = selected( $options['default_language'], $value, false );
-			echo '<option value="' . esc_attr( $value ) . '"' . $selected . '>' . esc_html( $label ) . '</option>';
+			echo '<option value="' . esc_attr( $value ) . '"' . esc_attr( $selected ) . '>' . esc_html( $label ) . '</option>';
 		}
 		echo '</select>';
-		echo '<p class="description">' . __( 'Select the default programming language for new code blocks. Choose "Auto Detect" to detect language from code automatically.', 'syntax-highlight-nano' ) . '</p>';
+		echo '<p class="description">' . esc_html( __( 'Select the default programming language for new code blocks. Choose "Auto Detect" to detect language from code automatically.', 'syntax-highlight-nano' ) ) . '</p>';
 	}
 
 	/**
@@ -276,9 +276,9 @@ class Admin {
 		$options = get_option( 'syntax_highlight_nano_options', $this->get_default_options() );
 		$checked = checked( $options['default_show_header'], true, false );
 
-		echo '<input type="checkbox" name="syntax_highlight_nano_options[default_show_header]" id="default_show_header" value="1"' . $checked . ' />';
-		echo '<label for="default_show_header">' . __( 'Show header by Default', 'syntax-highlight-nano' ) . '</label>';
-		echo '<p class="description">' . __( 'Display the filename or language name above the code block.', 'syntax-highlight-nano' ) . '</p>';
+		echo '<input type="checkbox" name="syntax_highlight_nano_options[default_show_header]" id="default_show_header" value="1"' . esc_attr( $checked ) . ' />';
+		echo '<label for="default_show_header">' . esc_html( __( 'Show header by Default', 'syntax-highlight-nano' ) ) . '</label>';
+		echo '<p class="description">' . esc_html( __( 'Display the filename or language name above the code block.', 'syntax-highlight-nano' ) ) . '</p>';
 	}
 
 	/**
@@ -290,9 +290,9 @@ class Admin {
 		$options = get_option( 'syntax_highlight_nano_options', $this->get_default_options() );
 		$checked = checked( $options['default_show_line_numbers'], true, false );
 
-		echo '<input type="checkbox" name="syntax_highlight_nano_options[default_show_line_numbers]" id="default_show_line_numbers" value="1"' . $checked . ' />';
-		echo '<label for="default_show_line_numbers">' . __( 'Show line numbers by Default', 'syntax-highlight-nano' ) . '</label>';
-		echo '<p class="description">' . __( 'Display line numbers on the left side of the code block.', 'syntax-highlight-nano' ) . '</p>';
+		echo '<input type="checkbox" name="syntax_highlight_nano_options[default_show_line_numbers]" id="default_show_line_numbers" value="1"' . esc_attr( $checked ) . ' />';
+		echo '<label for="default_show_line_numbers">' . esc_html( __( 'Show line numbers by Default', 'syntax-highlight-nano' ) ) . '</label>';
+		echo '<p class="description">' . esc_html( __( 'Display line numbers on the left side of the code block.', 'syntax-highlight-nano' ) ) . '</p>';
 	}
 
 	/**
@@ -343,12 +343,13 @@ class Admin {
 	public function ajax_reset_settings() {
 		// 管理者権限をチェック
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have permission.', 'syntax-highlight-nano' ) );
+			wp_die( esc_html( __( 'You do not have permission.', 'syntax-highlight-nano' ) ) );
 		}
 
 		// Verify nonce
-		if ( ! wp_verify_nonce( $_POST['nonce'] ?? '', 'reset_syntax_highlight_nano_settings' ) ) {
-			wp_die( __( 'Security check failed.', 'syntax-highlight-nano' ) );
+		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'reset_syntax_highlight_nano_settings' ) ) {
+			wp_die( esc_html( __( 'Security check failed.', 'syntax-highlight-nano' ) ) );
 		}
 
 		// 設定をデフォルト値にリセット

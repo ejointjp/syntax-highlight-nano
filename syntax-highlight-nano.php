@@ -100,8 +100,7 @@ class SyntaxHighlightNano {
 	 * - 管理画面の設定ページ
 	 */
 	private function init() {
-		// 国際化: 翻訳ファイルを読み込む
-		add_action( 'plugins_loaded', array( $this, 'load_textdomain' ) );
+
 		// ブロックエディター用のアセットを登録
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_assets' ) );
 
@@ -121,12 +120,7 @@ class SyntaxHighlightNano {
 		add_action( 'wp_ajax_reset_syntax_highlight_nano_settings', array( $this->admin, 'ajax_reset_settings' ) );
 	}
 
-	/**
-	 * 翻訳ファイルを読み込む
-	 */
-	public function load_textdomain() {
-		load_plugin_textdomain( 'syntax-highlight-nano', false, dirname( plugin_basename( SYNTAX_HIGHLIGHT_NANO_FILE ) ) . '/languages' );
-	}
+
 
 	/**
 	 * ブロックエディター用のアセットを読み込む
@@ -227,16 +221,20 @@ class SyntaxHighlightNano {
 			SYNTAX_HIGHLIGHT_NANO_VERSION
 		);
 
-		// 設定されたテーマのCSSを読み込み
+		// 設定されたテーマのCSSを読み込み（ローカルファイルを使用）
 		$default_options = get_option( 'syntax_highlight_nano_options', $this->admin->get_default_options() );
 		$theme           = $default_options['default_theme'];
 
-		wp_enqueue_style(
-			'syntax-highlight-nano-theme',
-			"https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/{$theme}.min.css",
-			array( 'syntax-highlight-nano-frontend' ),
-			SYNTAX_HIGHLIGHT_NANO_VERSION
-		);
+		// ローカルのテーマCSSファイルを読み込み
+		$theme_css_path = SYNTAX_HIGHLIGHT_NANO_PATH . "dist/themes/{$theme}.css";
+		if ( file_exists( $theme_css_path ) ) {
+			wp_enqueue_style(
+				'syntax-highlight-nano-theme',
+				SYNTAX_HIGHLIGHT_NANO_URL . "dist/themes/{$theme}.css",
+				array( 'syntax-highlight-nano-frontend' ),
+				SYNTAX_HIGHLIGHT_NANO_VERSION
+			);
+		}
 
 		// 言語ラベルをJavaScriptに渡す
 		$language_labels = $this->admin->get_language_labels_array();
