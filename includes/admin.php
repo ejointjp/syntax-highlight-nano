@@ -235,14 +235,10 @@ class Admin {
 
 		echo '<select name="syntax_highlight_nano_options[default_theme]" id="default_theme">';
 
-		// optgroupを使ってカテゴリ分け
-		foreach ( $themes as $group_key => $group_data ) {
-			echo '<optgroup label="' . esc_attr( $group_data['label'] ) . '">';
-			foreach ( $group_data['options'] as $value => $label ) {
-				$selected = selected( $options['default_theme'], $value, false );
-				echo '<option value="' . esc_attr( $value ) . '"' . esc_attr( $selected ) . '>' . esc_html( $label ) . '</option>';
-			}
-			echo '</optgroup>';
+		// シンプルなテーマ選択
+		foreach ( $themes as $value => $label ) {
+			$selected = selected( $options['default_theme'], $value, false );
+			echo '<option value="' . esc_attr( $value ) . '"' . esc_attr( $selected ) . '>' . esc_html( $label ) . '</option>';
 		}
 
 		echo '</select>';
@@ -306,13 +302,9 @@ class Admin {
 	public function validate_settings( $input ) {
 		$validated = array();
 
-		// テーマの検証 - ネストされた配列から全テーマキーを取得
-		$themes_grouped = $this->get_available_themes();
-		$all_themes     = array();
-		foreach ( $themes_grouped as $group ) {
-			$all_themes = array_merge( $all_themes, array_keys( $group['options'] ) );
-		}
-		$validated['default_theme'] = isset( $input['default_theme'] ) && in_array( $input['default_theme'], $all_themes, true )
+		// テーマの検証 - フラットな配列からテーマキーを取得
+		$themes                     = $this->get_available_themes();
+		$validated['default_theme'] = isset( $input['default_theme'] ) && array_key_exists( $input['default_theme'], $themes )
 			? sanitize_text_field( $input['default_theme'] )
 			: 'default';
 
@@ -401,94 +393,14 @@ class Admin {
 			return $cached_themes;
 		}
 
-		// 人気の高いテーマ（メインカテゴリ）
-		$popular_themes = array(
+		// 精選されたテーマ（6個）
+		$themes = array(
 			'default' => 'Default',
 			'github' => 'GitHub',
 			'github-dark' => 'GitHub Dark',
 			'monokai' => 'Monokai',
-			'darcula' => 'Darcula',
-			'atom-one-dark' => 'Atom One Dark',
-			'atom-one-light' => 'Atom One Light',
 			'vs' => 'Visual Studio',
-			'vs2015' => 'Visual Studio 2015',
-			'xcode' => 'Xcode',
-			'nord' => 'Nord',
-			'night-owl' => 'Night Owl',
-			'tokyo-night-dark' => 'Tokyo Night Dark',
-			'tokyo-night-light' => 'Tokyo Night Light',
-		);
-
-		// その他のテーマ（その他カテゴリ）
-		$other_themes = array(
-			'dark' => 'Dark',
-			'github-dark-dimmed' => 'GitHub Dark Dimmed',
-			'a11y-dark' => 'A11y Dark',
-			'a11y-light' => 'A11y Light',
-			'agate' => 'Agate',
-			'an-old-hope' => 'An Old Hope',
-			'androidstudio' => 'Android Studio',
-			'arduino-light' => 'Arduino Light',
-			'arta' => 'Arta',
-			'ascetic' => 'Ascetic',
-			'brown-paper' => 'Brown Paper',
-			'codepen-embed' => 'CodePen Embed',
-			'color-brewer' => 'Color Brewer',
-			'docco' => 'Docco',
-			'far' => 'Far',
-			'felipec' => 'Felipec',
-			'foundation' => 'Foundation',
-			'gml' => 'GML',
-			'googlecode' => 'Google Code',
-			'gradient-dark' => 'Gradient Dark',
-			'gradient-light' => 'Gradient Light',
-			'grayscale' => 'Grayscale',
-			'hybrid' => 'Hybrid',
-			'idea' => 'IntelliJ IDEA',
-			'intellij-light' => 'IntelliJ Light',
-			'ir-black' => 'IR Black',
-			'isbl-editor-dark' => 'ISBL Editor Dark',
-			'isbl-editor-light' => 'ISBL Editor Light',
-			'kimbie-dark' => 'Kimbie Dark',
-			'kimbie-light' => 'Kimbie Light',
-			'lioshi' => 'Lioshi',
-			'magula' => 'Magula',
-			'mono-blue' => 'Mono Blue',
-			'monokai-sublime' => 'Monokai Sublime',
-			'nnfx-dark' => 'NNFX Dark',
-			'nnfx-light' => 'NNFX Light',
-			'obsidian' => 'Obsidian',
-			'panda-syntax-dark' => 'Panda Syntax Dark',
-			'panda-syntax-light' => 'Panda Syntax Light',
-			'paraiso-dark' => 'Paraiso Dark',
-			'paraiso-light' => 'Paraiso Light',
-			'pojoaque' => 'Pojoaque',
-			'purebasic' => 'PureBasic',
-			'qtcreator-dark' => 'Qt Creator Dark',
-			'qtcreator-light' => 'Qt Creator Light',
-			'rainbow' => 'Rainbow',
-			'routeros' => 'RouterOS',
-			'school-book' => 'School Book',
-			'shades-of-purple' => 'Shades of Purple',
-			'srcery' => 'Srcery',
-			'stackoverflow-dark' => 'Stack Overflow Dark',
-			'stackoverflow-light' => 'Stack Overflow Light',
-			'sunburst' => 'Sunburst',
-			'tomorrow-night-blue' => 'Tomorrow Night Blue',
-			'tomorrow-night-bright' => 'Tomorrow Night Bright',
-			'xt256' => 'XT256',
-		);
-
-		// optgroup用の構造でテーマを返す
-		$themes = array(
-			'popular' => array(
-				'label' => __( 'Popular Themes', 'syntax-highlight-nano' ),
-				'options' => $popular_themes,
-			),
-			'others' => array(
-				'label' => __( 'Other Themes', 'syntax-highlight-nano' ),
-				'options' => $other_themes,
-			),
+			'atom-one-dark' => 'Atom One Dark',
 		);
 
 		// キャッシュに保存（24時間）
