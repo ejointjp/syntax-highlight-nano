@@ -18,6 +18,19 @@ export default defineConfig({
         "frontend-app": resolve(__dirname, "src/js/frontend.js"),
         admin: resolve(__dirname, "src/js/admin.js"),
         frontend: resolve(__dirname, "src/css/frontend.css"),
+        // テーマCSSファイル
+        "themes/default": resolve(__dirname, "src/css/themes/default.css"),
+        "themes/github": resolve(__dirname, "src/css/themes/github.css"),
+        "themes/github-dark": resolve(
+          __dirname,
+          "src/css/themes/github-dark.css"
+        ),
+        "themes/monokai": resolve(__dirname, "src/css/themes/monokai.css"),
+        "themes/vs": resolve(__dirname, "src/css/themes/vs.css"),
+        "themes/atom-one-dark": resolve(
+          __dirname,
+          "src/css/themes/atom-one-dark.css"
+        ),
       },
       output: {
         // エントリーポイントごとに個別のファイルを出力
