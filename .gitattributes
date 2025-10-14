@@ -26,9 +26,9 @@ prettier.config.js export-ignore
 stylelint.config.js export-ignore
 vite.config.js export-ignore
 *.map export-ignore
-# Include translation files
-*.mo
-*.po
-*.pot
+# Include translation files explicitly
+languages/*.mo
+languages/*.po
+languages/*.pot
 .DS_Store export-ignore
 Thumbs.db export-ignore
