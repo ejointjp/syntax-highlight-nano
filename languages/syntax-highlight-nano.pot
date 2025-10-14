@@ -1,0 +1,199 @@
+# Copyright (C) 2025 Takashi Fujisaki
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Syntax Highlight Nano 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/syntax-highlight-nano\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2025-10-13T17:44:50+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: syntax-highlight-nano\n"
+
+#. Plugin Name of the plugin
+#: syntax-highlight-nano.php
+msgid "Syntax Highlight Nano"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: syntax-highlight-nano.php
+msgid "https://wordpress.org/plugins/syntax-highlight-nano"
+msgstr ""
+
+#. Description of the plugin
+#: syntax-highlight-nano.php
+msgid "Adds modern syntax highlighting to the core/code block with highlight.js"
+msgstr ""
+
+#. Author of the plugin
+#: syntax-highlight-nano.php
+msgid "Takashi Fujisaki"
+msgstr ""
+
+#. Author URI of the plugin
+#: syntax-highlight-nano.php
+msgid "https://yuiami.jp"
+msgstr ""
+
+#: includes/admin.php:52
+msgid "Default Settings"
+msgstr ""
+
+#: includes/admin.php:60
+msgid "Theme"
+msgstr ""
+
+#: includes/admin.php:69
+msgid "Default Language"
+msgstr ""
+
+#: includes/admin.php:78
+msgid "Header Settings"
+msgstr ""
+
+#: includes/admin.php:87
+msgid "Line Numbers Settings"
+msgstr ""
+
+#: includes/admin.php:132
+msgid "This will reset all settings to defaults. This action cannot be undone. Continue?"
+msgstr ""
+
+#: includes/admin.php:133
+#: includes/admin.php:360
+msgid "Settings have been reset successfully."
+msgstr ""
+
+#: includes/admin.php:134
+msgid "Failed to reset settings."
+msgstr ""
+
+#: includes/admin.php:202
+#: includes/admin.php:208
+#: src/js/admin.js:60
+msgid "Reset Settings"
+msgstr ""
+
+#: includes/admin.php:204
+msgid "Reset all settings to default values. This action cannot be undone."
+msgstr ""
+
+#: includes/admin.php:224
+msgid "Manage the default options used when creating new code blocks."
+msgstr ""
+
+#: includes/admin.php:249
+msgid "Select the syntax highlighting theme applied to all code blocks. This cannot be changed per block."
+msgstr ""
+
+#: includes/admin.php:267
+msgid "Select the default programming language for new code blocks. Choose \"Auto Detect\" to detect language from code automatically."
+msgstr ""
+
+#: includes/admin.php:280
+msgid "Show header by Default"
+msgstr ""
+
+#: includes/admin.php:281
+msgid "Display the filename or language name above the code block."
+msgstr ""
+
+#: includes/admin.php:294
+msgid "Show line numbers by Default"
+msgstr ""
+
+#: includes/admin.php:295
+msgid "Display line numbers on the left side of the code block."
+msgstr ""
+
+#: includes/admin.php:342
+msgid "You do not have permission."
+msgstr ""
+
+#: includes/admin.php:347
+msgid "Security check failed."
+msgstr ""
+
+#: includes/admin.php:480
+msgid "Popular Themes"
+msgstr ""
+
+#: includes/admin.php:484
+msgid "Other Themes"
+msgstr ""
+
+#: includes/admin.php:513
+#: src/js/editor.jsx:14
+#: dist/editor.js:14
+msgid "Auto Detect"
+msgstr ""
+
+#: src/js/admin.js:24
+msgid "Resetting..."
+msgstr ""
+
+#: src/js/admin.js:80
+msgid "Dismiss this notice"
+msgstr ""
+
+#: src/js/editor.jsx:101
+#: dist/editor.js:101
+msgid "Syntax Highlight Settings"
+msgstr ""
+
+#: src/js/editor.jsx:105
+#: dist/editor.js:105
+msgid "Language"
+msgstr ""
+
+#: src/js/editor.jsx:109
+#: dist/editor.js:109
+msgid "Select the language of your code. Auto will detect automatically."
+msgstr ""
+
+#: src/js/editor.jsx:115
+#: dist/editor.js:115
+msgid "Filename"
+msgstr ""
+
+#: src/js/editor.jsx:118
+#: dist/editor.js:118
+msgid "If set, the filename will be shown in the header."
+msgstr ""
+
+#: src/js/editor.jsx:125
+#: dist/editor.js:125
+msgid "Show Header"
+msgstr ""
+
+#: src/js/editor.jsx:128
+#: dist/editor.js:128
+msgid "Display filename or language name."
+msgstr ""
+
+#: src/js/editor.jsx:134
+#: dist/editor.js:134
+msgid "Show Line Numbers"
+msgstr ""
+
+#: src/js/frontend.js:127
+#: src/js/frontend.js:157
+#: src/js/frontend.js:164
+msgid "Copy"
+msgstr ""
+
+#: src/js/frontend.js:128
+msgid "Copy code to clipboard"
+msgstr ""
+
+#: src/js/frontend.js:152
+msgid "Copied!"
+msgstr ""
+
+#: src/js/frontend.js:162
+msgid "Failed"
+msgstr ""
