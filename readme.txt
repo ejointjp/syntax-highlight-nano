@@ -72,10 +72,10 @@ Yes, you can override the default styles by adding custom CSS to your theme's `s
 
 == Screenshots ==
 
-1. Code block in the WordPress editor with syntax highlighting settings
-2. Frontend display with syntax highlighting, header, and line numbers
-3. Copy button functionality on hover
-4. Block settings panel with language selection and customization options
+1. Frontend code block showcasing GitHub Dark theme with header and line numbers
+2. Syntax Highlight settings panel in the block sidebar with filename and toggles
+3. Plugin settings screen for selecting theme, default language, header and line numbers
+4. Gutenberg editor view of a code block using Syntax Highlight Nano styling
 
 == Changelog ==
 
