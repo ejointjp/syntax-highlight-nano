@@ -118,6 +118,7 @@ class SyntaxHighlightNano {
 		add_action( 'admin_init', array( $this->admin, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $this->admin, 'enqueue_admin_assets' ) );
 		add_action( 'wp_ajax_reset_syntax_highlight_nano_settings', array( $this->admin, 'ajax_reset_settings' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( SYNTAX_HIGHLIGHT_NANO_FILE ), array( $this, 'add_plugin_action_link' ) );
 	}
 
 
@@ -377,6 +378,25 @@ class SyntaxHighlightNano {
 		}
 
 		return $tag;
+	}
+
+	/**
+	 * プラグイン一覧画面に設定ページへのリンクを追加する
+	 *
+	 * @param array $links 既存のプラグインアクションリンク
+	 * @return array 変更後のリンク
+	 */
+	public function add_plugin_action_link( $links ) {
+		$settings_url  = admin_url( 'options-general.php?page=syntax-highlight-nano-settings' );
+		$settings_link = sprintf(
+			'<a href="%1$s">%2$s</a>',
+			esc_url( $settings_url ),
+			esc_html__( 'Settings', 'syntax-highlight-nano' )
+		);
+
+		array_unshift( $links, $settings_link );
+
+		return $links;
 	}
 }
 

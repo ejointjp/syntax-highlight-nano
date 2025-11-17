@@ -117,6 +117,10 @@ msgstr "デフォルトで行番号を表示"
 msgid "Display line numbers on the left side of the code block."
 msgstr "コードブロックの左側に行番号を表示します。"
 
+#: syntax-highlight-nano.php:363
+msgid "Settings"
+msgstr "設定"
+
 #: includes/admin.php:342
 msgid "You do not have permission."
 msgstr "権限がありません。"
