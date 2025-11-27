@@ -59,6 +59,10 @@
   background: rgb(255 255 255 / 50%);
 }
 
+.hljs-ln {
+  table-layout: fixed;
+}
+
 /* 行番号の td */
 .syntax-highlight-nano .hljs-ln-numbers {
   user-select: none;
