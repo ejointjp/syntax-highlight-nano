@@ -126,9 +126,10 @@ class Admin {
 			'syntax-highlight-nano-admin',
 			'syntaxHighlightNanoAdmin',
 			array(
-				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-				'nonce'   => wp_create_nonce( 'reset_syntax_highlight_nano_settings' ),
-				'strings' => array(
+				'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
+				'nonce'       => wp_create_nonce( 'reset_syntax_highlight_nano_settings' ),
+				'pluginUrl'   => SYNTAX_HIGHLIGHT_NANO_URL,
+				'strings'     => array(
 					'confirmReset' => __( 'This will reset all settings to defaults. This action cannot be undone. Continue?', 'syntax-highlight-nano' ),
 					'resetSuccess' => __( 'Settings have been reset successfully.', 'syntax-highlight-nano' ),
 					'resetError'   => __( 'Failed to reset settings.', 'syntax-highlight-nano' ),
@@ -160,10 +161,10 @@ class Admin {
 						existingThemeLink.remove();
 					}
 					
-					// 新しいテーマCSSを読み込み
+					// 新しいテーマCSSを読み込み（ローカルファイルを使用）
 					const link = document.createElement("link");
 					link.rel = "stylesheet";
-					link.href = "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/" + themeName + ".min.css";
+					link.href = syntaxHighlightNanoAdmin.pluginUrl + "dist/themes/" + themeName + ".css";
 					link.setAttribute("data-preview-theme", themeName);
 					document.head.appendChild(link);
 				}
