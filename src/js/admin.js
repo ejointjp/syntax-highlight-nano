@@ -79,7 +79,10 @@ document.addEventListener("DOMContentLoaded", function () {
     notice.innerHTML = `
             <p>${message}</p>
             <button type="button" class="notice-dismiss">
-                <span class="screen-reader-text">${__("Dismiss this notice", "syntax-highlight-nano")}</span>
+                <span class="screen-reader-text">${__(
+                  "Dismiss this notice",
+                  "syntax-highlight-nano"
+                )}</span>
             </button>
         `;
 
@@ -177,5 +180,40 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // マッピングにあればそれを返す、なければそのまま返す
     return labels[language] || language;
+  }
+
+  /**
+   * テーマ変更時のプレビュー更新
+   */
+  function updatePreviewTheme(themeName) {
+    const previewPre = document.querySelector(".preview-container pre");
+    if (!previewPre) {
+      return;
+    }
+
+    previewPre.setAttribute("data-theme", themeName);
+
+    // 既存のテーマCSSを削除
+    const existingThemeLink = document.querySelector(
+      "link[data-preview-theme]"
+    );
+    if (existingThemeLink) {
+      existingThemeLink.remove();
+    }
+
+    // 新しいテーマCSSを読み込み（ローカルファイルを使用）
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = synanoAdmin.pluginUrl + "dist/themes/" + themeName + ".css";
+    link.setAttribute("data-preview-theme", themeName);
+    document.head.appendChild(link);
+  }
+
+  // テーマ選択の変更イベント
+  const themeSelect = document.getElementById("default_theme");
+  if (themeSelect) {
+    themeSelect.addEventListener("change", function () {
+      updatePreviewTheme(this.value);
+    });
   }
 });

@@ -134,41 +134,6 @@ class Synano_Admin {
 				),
 			)
 		);
-
-		// テーマ変更時のプレビュー更新用JavaScript
-		wp_add_inline_script(
-			'synano-admin',
-			'
-			document.addEventListener("DOMContentLoaded", function() {
-				const themeSelect = document.getElementById("default_theme");
-				if (themeSelect) {
-					themeSelect.addEventListener("change", function() {
-						updatePreviewTheme(this.value);
-					});
-				}
-			});
-
-			function updatePreviewTheme(themeName) {
-				const previewPre = document.querySelector(".preview-container pre");
-				if (previewPre) {
-					previewPre.setAttribute("data-theme", themeName);
-					
-					// 既存のテーマCSSを削除
-					const existingThemeLink = document.querySelector("link[data-preview-theme]");
-					if (existingThemeLink) {
-						existingThemeLink.remove();
-					}
-					
-					// 新しいテーマCSSを読み込み（ローカルファイルを使用）
-					const link = document.createElement("link");
-					link.rel = "stylesheet";
-					link.href = synanoAdmin.pluginUrl + "dist/themes/" + themeName + ".css";
-					link.setAttribute("data-preview-theme", themeName);
-					document.head.appendChild(link);
-				}
-			}
-			'
-		);
 	}
 
 	/**

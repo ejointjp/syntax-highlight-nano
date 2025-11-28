@@ -4,7 +4,7 @@ Tags: syntax highlighting, code block, gutenberg, highlight.js, code
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,18 +79,9 @@ Yes, you can override the default styles by adding custom CSS to your theme's `s
 
 == Changelog ==
 
-= 1.0.3 =
-* Added copy and checkmark icons to the copy button for better visual feedback.
-* Improved language detection accuracy with proper language name mapping.
-
-= 1.0.2 =
-* Implemented a "Copy to Clipboard" button that appears on hover for code blocks.
-* Added support for filename-based headers with `has-filename` CSS class.
-
 = 1.0.1 =
-* Optimized frontend HTML structure to use `<pre>` tag directly for styling.
-* Improved CSS for better integration and responsiveness.
-* Switched to client-side language auto-detection using highlight.js.
+
+Bug fix.
 
 = 1.0.0 =
 * Initial release of Syntax Highlight Nano.
@@ -98,29 +89,6 @@ Yes, you can override the default styles by adding custom CSS to your theme's `s
 
 == Upgrade Notice ==
 
-= 1.0.3 =
-Improved language detection and copy button functionality.
-
-= 1.0.2 =
-Added copy-to-clipboard functionality and filename support.
-
-= 1.0.1 =
-Major performance improvements and better language detection.
-
 = 1.0.0 =
 Initial release with core syntax highlighting features.
 
-== Privacy ==
-
-This plugin does not collect any personal data. It does not set any cookies, nor does it connect to any external services. All processing is done locally on your server and in the user's browser.
-
-== Credits ==
-
-This plugin uses highlight.js (BSD 3-Clause License)
-Copyright (c) 2006, Ivan Sagalaev
-https://github.com/highlightjs/highlight.js
-
-== Support ==
-
-For support, feature requests, or bug reports, please visit:
-https://github.com/takashifujisaki/syntax-highlight-nano/issues
