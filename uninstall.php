@@ -16,9 +16,9 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 /**
  * シングルサイトまたはマルチサイトの各サイトのデータを削除
  */
-function syntax_highlight_nano_uninstall_site() {
+function synano_uninstall_site() {
 	// プラグインのオプションを削除
-	delete_option( 'syntax_highlight_nano_options' );
+	delete_option( 'synano_options' );
 
 	// 利用可能なすべてのロケールのキャッシュを削除
 	$locales = array( 'en_US', 'ja' );
@@ -36,8 +36,8 @@ function syntax_highlight_nano_uninstall_site() {
 
 	// 各ロケールのキャッシュを削除
 	foreach ( $locales as $locale ) {
-		delete_transient( 'syntax_highlight_nano_themes_' . $locale );
-		delete_transient( 'syntax_highlight_nano_languages_' . $locale );
+		delete_transient( 'synano_themes_' . $locale );
+		delete_transient( 'synano_languages_' . $locale );
 	}
 }
 
@@ -53,10 +53,10 @@ if ( is_multisite() ) {
 
 	foreach ( $blog_ids as $blog_id ) {
 		switch_to_blog( $blog_id );
-		syntax_highlight_nano_uninstall_site();
+		synano_uninstall_site();
 		restore_current_blog();
 	}
 } else {
 	// シングルサイトの場合
-	syntax_highlight_nano_uninstall_site();
+	synano_uninstall_site();
 }

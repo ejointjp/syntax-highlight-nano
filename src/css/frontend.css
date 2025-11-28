@@ -1,8 +1,8 @@
-:where(.syntax-highlight-nano) {
+:where(.synano) {
   margin: 1.5rem 0;
 }
 
-.syntax-highlight-nano {
+.synano {
   --border-radius: 0.1875rem;
 
   position: relative;
@@ -15,7 +15,7 @@
   border: none;
 }
 
-.syntax-highlight-nano code {
+.synano code {
   scrollbar-color: rgb(255 255 255 / 30%) transparent;
 
   /* スクロールバーのスタイリング */
@@ -40,26 +40,26 @@
 }
 
 /* Webkit系ブラウザのスクロールバー */
-.syntax-highlight-nano code::-webkit-scrollbar {
+.synano code::-webkit-scrollbar {
   height: 8px;
 }
 
-.syntax-highlight-nano code::-webkit-scrollbar-track {
+.synano code::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.syntax-highlight-nano code::-webkit-scrollbar-thumb {
+.synano code::-webkit-scrollbar-thumb {
   border-radius: 4px;
 
   background: rgb(255 255 255 / 30%);
 }
 
-.syntax-highlight-nano code::-webkit-scrollbar-thumb:hover {
+.synano code::-webkit-scrollbar-thumb:hover {
   background: rgb(255 255 255 / 50%);
 }
 
 /* 行番号の td */
-.syntax-highlight-nano .hljs-ln-numbers {
+.synano .hljs-ln-numbers {
   user-select: none;
 
   /* 行番号を固定 */
@@ -81,7 +81,7 @@
 }
 
 /* テーブル */
-.syntax-highlight-nano table {
+.synano table {
   display: table;
   border-collapse: collapse;
 
@@ -89,12 +89,12 @@
 }
 
 /* コードの td */
-.syntax-highlight-nano .hljs-ln-code {
+.synano .hljs-ln-code {
   padding-right: 1rem !important;
 }
 
 /* ヘッダーあり（:before疑似要素で表示） */
-.syntax-highlight-nano.has-header::before {
+.synano.has-header::before {
   content: attr(data-header);
 
   position: absolute;
@@ -110,16 +110,16 @@
   letter-spacing: 0.02em;
 }
 
-.syntax-highlight-nano.has-header code {
+.synano.has-header code {
   padding-top: 2.5rem;
 }
 
-.syntax-highlight-nano.has-line-numbers code {
+.synano.has-line-numbers code {
   padding-inline: 0;
 }
 
 /* ==================== コピーボタン ==================== */
-.syntax-highlight-nano-copy-button {
+.synano-copy-button {
   cursor: pointer;
 
   position: absolute;
@@ -152,32 +152,32 @@
   }
 }
 
-.syntax-highlight-nano:hover .syntax-highlight-nano-copy-button {
+.synano:hover .synano-copy-button {
   opacity: 1;
 }
 
-.syntax-highlight-nano-copy-button:hover {
+.synano-copy-button:hover {
   transform: scale(1.05);
 
   background-color: var(--hover-bg-color, rgb(255 255 255 / 10%));
 }
 
-.syntax-highlight-nano-copy-button.copied {
+.synano-copy-button.copied {
   color: #10b981; /* green-500 */
 }
 
-.syntax-highlight-nano[data-theme="github"] {
+.synano[data-theme="github"] {
   /* border: 1px solid #e4e4e7; */
 }
 
 /* ==================== レスポンシブ対応 ==================== */
 @media (width <= 768px) {
-  .syntax-highlight-nano code {
+  .synano code {
     font-size: 0.875rem;
   }
 
   /* モバイルでは常に表示 */
-  .syntax-highlight-nano-copy-button {
+  .synano-copy-button {
     opacity: 1;
   }
 }

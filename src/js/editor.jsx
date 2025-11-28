@@ -10,7 +10,7 @@ import "../css/editor.css";
   const { __ } = wp.i18n;
 
   // PHPから渡された言語リストを取得
-  const languages = window.syntaxHighlightNanoLanguages || [
+  const languages = window.synanoLanguages || [
     { label: __("Auto Detect", "syntax-highlight-nano"), value: "auto" },
   ];
 
@@ -23,7 +23,7 @@ import "../css/editor.css";
     }
 
     // PHPから渡されたデフォルト設定を取得
-    const defaultOptions = window.syntaxHighlightNanoDefaults || {
+    const defaultOptions = window.synanoDefaults || {
       default_language: "auto",
       default_show_header: true,
       default_show_line_numbers: false,
@@ -51,11 +51,7 @@ import "../css/editor.css";
     };
   }
 
-  addFilter(
-    "blocks.registerBlockType",
-    "syntax-highlight-nano/add-attributes",
-    addAttributes
-  );
+  addFilter("blocks.registerBlockType", "synano/add-attributes", addAttributes);
 
   /**
    * インスペクターコントロールを追加
@@ -76,7 +72,7 @@ import "../css/editor.css";
 
       // 初回のみ属性を初期化（未定義の場合のみ）
       wp.element.useEffect(() => {
-        const defaults = window.syntaxHighlightNanoDefaults || {
+        const defaults = window.synanoDefaults || {
           default_language: "auto",
           default_show_header: true,
           default_show_line_numbers: false,
@@ -144,7 +140,7 @@ import "../css/editor.css";
 
   addFilter(
     "editor.BlockEdit",
-    "syntax-highlight-nano/with-inspector-controls",
+    "synano/with-inspector-controls",
     withInspectorControls
   );
 
@@ -166,7 +162,7 @@ import "../css/editor.css";
       } = attributes;
 
       // カスタムクラスを追加
-      const extraClasses = ["syntax-highlight-nano"];
+      const extraClasses = ["synano"];
 
       const newClassName = `${props.className || ""} ${extraClasses.join(" ")}`;
 
@@ -191,7 +187,7 @@ import "../css/editor.css";
 
   addFilter(
     "editor.BlockListBlock",
-    "syntax-highlight-nano/with-extra-classname",
+    "synano/with-extra-classname",
     withExtraClassName
   );
 })(window.wp);

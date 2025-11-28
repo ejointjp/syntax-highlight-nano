@@ -5,8 +5,6 @@
  * @package SyntaxHighlightNano
  */
 
-namespace SyntaxHighlightNano;
-
 // 直接アクセスされた場合は終了
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -15,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * 管理画面クラス
  */
-class Admin {
+class Synano_Admin {
 	/**
 	 * 管理画面にメニューページを追加する
 	 *
@@ -27,7 +25,7 @@ class Admin {
 			'Syntax Highlight Nano',
 			'Syntax Highlight Nano',
 			'manage_options',
-			'syntax-highlight-nano-settings',
+			'synano-settings',
 			array( $this, 'admin_page' )
 		);
 	}
@@ -41,17 +39,17 @@ class Admin {
 	public function register_settings() {
 		// 設定グループを登録
 		register_setting(
-			'syntax_highlight_nano_settings',
-			'syntax_highlight_nano_options',
+			'synano_settings',
+			'synano_options',
 			array( $this, 'validate_settings' )
 		);
 
 		// 設定セクションを追加
 		add_settings_section(
-			'syntax_highlight_nano_defaults',
+			'synano_defaults',
 			__( 'Default Settings', 'syntax-highlight-nano' ),
 			array( $this, 'settings_section_callback' ),
-			'syntax-highlight-nano-settings'
+			'synano-settings'
 		);
 
 		// テーマ設定フィールド
@@ -59,8 +57,8 @@ class Admin {
 			'default_theme',
 			__( 'Theme', 'syntax-highlight-nano' ),
 			array( $this, 'theme_field_callback' ),
-			'syntax-highlight-nano-settings',
-			'syntax_highlight_nano_defaults'
+			'synano-settings',
+			'synano_defaults'
 		);
 
 		// プログラミング言語設定フィールド
@@ -68,8 +66,8 @@ class Admin {
 			'default_language',
 			__( 'Default Language', 'syntax-highlight-nano' ),
 			array( $this, 'language_field_callback' ),
-			'syntax-highlight-nano-settings',
-			'syntax_highlight_nano_defaults'
+			'synano-settings',
+			'synano_defaults'
 		);
 
 		// ヘッダー表示設定フィールド
@@ -77,8 +75,8 @@ class Admin {
 			'default_show_header',
 			__( 'Header Settings', 'syntax-highlight-nano' ),
 			array( $this, 'show_header_field_callback' ),
-			'syntax-highlight-nano-settings',
-			'syntax_highlight_nano_defaults'
+			'synano-settings',
+			'synano_defaults'
 		);
 
 		// 行番号表示設定フィールド
@@ -86,8 +84,8 @@ class Admin {
 			'default_show_line_numbers',
 			__( 'Line Numbers Settings', 'syntax-highlight-nano' ),
 			array( $this, 'show_line_numbers_field_callback' ),
-			'syntax-highlight-nano-settings',
-			'syntax_highlight_nano_defaults'
+			'synano-settings',
+			'synano_defaults'
 		);
 	}
 
@@ -101,34 +99,34 @@ class Admin {
 	 */
 	public function enqueue_admin_assets( $hook ) {
 		// 設定ページでのみアセットを読み込む
-		if ( 'settings_page_syntax-highlight-nano-settings' !== $hook ) {
+		if ( 'settings_page_synano-settings' !== $hook ) {
 			return;
 		}
 
 		// 管理画面用のJavaScript
 		wp_enqueue_script(
-			'syntax-highlight-nano-admin',
-			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/admin.js',
+			'synano-admin',
+			SYNANO_URL . 'dist/admin.js',
 			array(),
-			SYNTAX_HIGHLIGHT_NANO_VERSION,
+			SYNANO_VERSION,
 			true
 		);
 
 		// JavaScriptの翻訳を設定
 		wp_set_script_translations(
-			'syntax-highlight-nano-admin',
+			'synano-admin',
 			'syntax-highlight-nano',
-			SYNTAX_HIGHLIGHT_NANO_PATH . 'languages'
+			SYNANO_PATH . 'languages'
 		);
 
 		// AJAX用の設定をJavaScriptに渡す
 		wp_localize_script(
-			'syntax-highlight-nano-admin',
-			'syntaxHighlightNanoAdmin',
+			'synano-admin',
+			'synanoAdmin',
 			array(
 				'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
-				'nonce'       => wp_create_nonce( 'reset_syntax_highlight_nano_settings' ),
-				'pluginUrl'   => SYNTAX_HIGHLIGHT_NANO_URL,
+				'nonce'       => wp_create_nonce( 'synano_reset_settings' ),
+				'pluginUrl'   => SYNANO_URL,
 				'strings'     => array(
 					'confirmReset' => __( 'This will reset all settings to defaults. This action cannot be undone. Continue?', 'syntax-highlight-nano' ),
 					'resetSuccess' => __( 'Settings have been reset successfully.', 'syntax-highlight-nano' ),
@@ -139,7 +137,7 @@ class Admin {
 
 		// テーマ変更時のプレビュー更新用JavaScript
 		wp_add_inline_script(
-			'syntax-highlight-nano-admin',
+			'synano-admin',
 			'
 			document.addEventListener("DOMContentLoaded", function() {
 				const themeSelect = document.getElementById("default_theme");
@@ -164,7 +162,7 @@ class Admin {
 					// 新しいテーマCSSを読み込み（ローカルファイルを使用）
 					const link = document.createElement("link");
 					link.rel = "stylesheet";
-					link.href = syntaxHighlightNanoAdmin.pluginUrl + "dist/themes/" + themeName + ".css";
+					link.href = synanoAdmin.pluginUrl + "dist/themes/" + themeName + ".css";
 					link.setAttribute("data-preview-theme", themeName);
 					document.head.appendChild(link);
 				}
@@ -181,20 +179,20 @@ class Admin {
 	 */
 	public function admin_page() {
 		// 設定を取得
-		$options = get_option( 'syntax_highlight_nano_options', $this->get_default_options() );
+		$options = get_option( 'synano_options', $this->get_default_options() );
 		?>
 		<div class="wrap">
 			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
 			
-			<?php settings_errors( 'syntax_highlight_nano_settings' ); ?>
+			<?php settings_errors( 'synano_settings' ); ?>
 			
-			<div class="syntax-highlight-nano-admin">
+			<div class="synano-admin">
 
 
 				<form method="post" action="options.php">
 					<?php
-					settings_fields( 'syntax_highlight_nano_settings' );
-					do_settings_sections( 'syntax-highlight-nano-settings' );
+					settings_fields( 'synano_settings' );
+					do_settings_sections( 'synano-settings' );
 					submit_button();
 					?>
 				</form>
@@ -231,10 +229,10 @@ class Admin {
 	 * テーマ選択のドロップダウンメニューを表示します。
 	 */
 	public function theme_field_callback() {
-		$options = get_option( 'syntax_highlight_nano_options', $this->get_default_options() );
+		$options = get_option( 'synano_options', $this->get_default_options() );
 		$themes  = $this->get_available_themes();
 
-		echo '<select name="syntax_highlight_nano_options[default_theme]" id="default_theme">';
+		echo '<select name="synano_options[default_theme]" id="default_theme">';
 
 		// シンプルなテーマ選択
 		foreach ( $themes as $value => $label ) {
@@ -252,10 +250,10 @@ class Admin {
 	 * プログラミング言語選択のドロップダウンメニューを表示します。
 	 */
 	public function language_field_callback() {
-		$options   = get_option( 'syntax_highlight_nano_options', $this->get_default_options() );
+		$options   = get_option( 'synano_options', $this->get_default_options() );
 		$languages = $this->get_available_languages();
 
-		echo '<select name="syntax_highlight_nano_options[default_language]" id="default_language">';
+		echo '<select name="synano_options[default_language]" id="default_language">';
 		foreach ( $languages as $value => $label ) {
 			$selected = selected( $options['default_language'], $value, false );
 			echo '<option value="' . esc_attr( $value ) . '"' . esc_attr( $selected ) . '>' . esc_html( $label ) . '</option>';
@@ -270,10 +268,10 @@ class Admin {
 	 * ヘッダー表示のチェックボックスを表示します。
 	 */
 	public function show_header_field_callback() {
-		$options = get_option( 'syntax_highlight_nano_options', $this->get_default_options() );
+		$options = get_option( 'synano_options', $this->get_default_options() );
 		$checked = checked( $options['default_show_header'], true, false );
 
-		echo '<input type="checkbox" name="syntax_highlight_nano_options[default_show_header]" id="default_show_header" value="1"' . esc_attr( $checked ) . ' />';
+		echo '<input type="checkbox" name="synano_options[default_show_header]" id="default_show_header" value="1"' . esc_attr( $checked ) . ' />';
 		echo '<label for="default_show_header">' . esc_html( __( 'Show header by Default', 'syntax-highlight-nano' ) ) . '</label>';
 		echo '<p class="description">' . esc_html( __( 'Display the filename or language name above the code block.', 'syntax-highlight-nano' ) ) . '</p>';
 	}
@@ -284,10 +282,10 @@ class Admin {
 	 * 行番号表示のチェックボックスを表示します。
 	 */
 	public function show_line_numbers_field_callback() {
-		$options = get_option( 'syntax_highlight_nano_options', $this->get_default_options() );
+		$options = get_option( 'synano_options', $this->get_default_options() );
 		$checked = checked( $options['default_show_line_numbers'], true, false );
 
-		echo '<input type="checkbox" name="syntax_highlight_nano_options[default_show_line_numbers]" id="default_show_line_numbers" value="1"' . esc_attr( $checked ) . ' />';
+		echo '<input type="checkbox" name="synano_options[default_show_line_numbers]" id="default_show_line_numbers" value="1"' . esc_attr( $checked ) . ' />';
 		echo '<label for="default_show_line_numbers">' . esc_html( __( 'Show line numbers by Default', 'syntax-highlight-nano' ) ) . '</label>';
 		echo '<p class="description">' . esc_html( __( 'Display line numbers on the left side of the code block.', 'syntax-highlight-nano' ) ) . '</p>';
 	}
@@ -341,13 +339,13 @@ class Admin {
 
 		// Verify nonce
 		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
-		if ( ! wp_verify_nonce( $nonce, 'reset_syntax_highlight_nano_settings' ) ) {
+		if ( ! wp_verify_nonce( $nonce, 'synano_reset_settings' ) ) {
 			wp_die( esc_html( __( 'Security check failed.', 'syntax-highlight-nano' ) ) );
 		}
 
 		// 設定をデフォルト値にリセット
 		$default_options = $this->get_default_options();
-		update_option( 'syntax_highlight_nano_options', $default_options );
+		update_option( 'synano_options', $default_options );
 
 		// キャッシュをクリア
 		$this->clear_cache();
@@ -386,7 +384,7 @@ class Admin {
 	 */
 	private function get_available_themes() {
 		// キャッシュキー
-		$cache_key = 'syntax_highlight_nano_themes_' . get_locale();
+		$cache_key = 'synano_themes_' . get_locale();
 
 		// キャッシュから取得を試行
 		$cached_themes = get_transient( $cache_key );
@@ -419,7 +417,7 @@ class Admin {
 	 */
 	public function get_available_languages() {
 		// キャッシュキー
-		$cache_key = 'syntax_highlight_nano_languages_' . get_locale();
+		$cache_key = 'synano_languages_' . get_locale();
 
 		// キャッシュから取得を試行
 		$cached_languages = get_transient( $cache_key );
@@ -481,8 +479,8 @@ class Admin {
 		}
 
 		foreach ( $locales as $locale ) {
-			delete_transient( 'syntax_highlight_nano_themes_' . $locale );
-			delete_transient( 'syntax_highlight_nano_languages_' . $locale );
+			delete_transient( 'synano_themes_' . $locale );
+			delete_transient( 'synano_languages_' . $locale );
 		}
 	}
 

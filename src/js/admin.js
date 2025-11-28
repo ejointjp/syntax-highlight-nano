@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
     e.preventDefault();
 
     // 確認ダイアログを表示
-    if (!confirm(syntaxHighlightNanoAdmin.strings.confirmReset)) {
+    if (!confirm(synanoAdmin.strings.confirmReset)) {
       return;
     }
 
@@ -26,10 +26,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // AJAXリクエストを送信
     const formData = new FormData();
-    formData.append("action", "reset_syntax_highlight_nano_settings");
-    formData.append("nonce", syntaxHighlightNanoAdmin.nonce);
+    formData.append("action", "synano_reset_settings");
+    formData.append("nonce", synanoAdmin.nonce);
 
-    fetch(syntaxHighlightNanoAdmin.ajaxUrl, {
+    fetch(synanoAdmin.ajaxUrl, {
       method: "POST",
       body: formData,
     })
@@ -48,12 +48,13 @@ document.addEventListener("DOMContentLoaded", function () {
           // デバッグ情報を更新
           updateDebugInfo(data.data.options);
         } else {
-          showNotice("error", syntaxHighlightNanoAdmin.strings.resetError);
+          showNotice("error", synanoAdmin.strings.resetError);
         }
       })
       .catch(() => {
         // エラーが発生した場合の処理
-        showNotice("error", syntaxHighlightNanoAdmin.strings.resetError);
+        showNotice("error", synanoAdmin.strings.resetError);
+        showNotice("error", synanoAdmin.strings.resetError);
       })
       .finally(() => {
         // ボタンを有効化
@@ -67,14 +68,14 @@ document.addEventListener("DOMContentLoaded", function () {
    */
   function showNotice(type, message) {
     // 既存の通知を削除
-    const existingNotice = document.querySelector(".syntax-highlight-notice");
+    const existingNotice = document.querySelector(".synano-notice");
     if (existingNotice) {
       existingNotice.remove();
     }
 
     // 新しい通知を作成
     const notice = document.createElement("div");
-    notice.className = `notice notice-${type} syntax-highlight-notice is-dismissible`;
+    notice.className = `notice notice-${type} synano-notice is-dismissible`;
     notice.innerHTML = `
             <p>${message}</p>
             <button type="button" class="notice-dismiss">
@@ -135,7 +136,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // クラスを更新
-    previewPre.className = "wp-block-code syntax-highlight-nano";
+    previewPre.className = "wp-block-code synano";
     if (options.default_show_line_numbers) {
       previewPre.classList.add("has-line-numbers");
     }
@@ -172,7 +173,7 @@ document.addEventListener("DOMContentLoaded", function () {
    */
   function getLanguageLabel(language) {
     // PHPから渡された言語ラベル配列を使用
-    const labels = window.syntaxHighlightNanoLanguageLabels || {};
+    const labels = window.synanoLanguageLabels || {};
 
     // マッピングにあればそれを返す、なければそのまま返す
     return labels[language] || language;

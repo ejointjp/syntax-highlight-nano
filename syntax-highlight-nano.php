@@ -20,8 +20,6 @@
  * https://github.com/highlightjs/highlight.js
  */
 
-namespace SyntaxHighlightNano;
-
 // 直接アクセスされた場合は終了
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -35,29 +33,29 @@ $plugin_data    = get_file_data( __FILE__, array( 'Version' => 'Version' ), 'plu
 $plugin_version = $plugin_data['Version'];
 
 // プラグイン定数を定義
-define( 'SYNTAX_HIGHLIGHT_NANO_VERSION', $plugin_version );
-define( 'SYNTAX_HIGHLIGHT_NANO_FILE', __FILE__ );
-define( 'SYNTAX_HIGHLIGHT_NANO_PATH', plugin_dir_path( __FILE__ ) );
-define( 'SYNTAX_HIGHLIGHT_NANO_URL', plugin_dir_url( __FILE__ ) );
+define( 'SYNANO_VERSION', $plugin_version );
+define( 'SYNANO_FILE', __FILE__ );
+define( 'SYNANO_PATH', plugin_dir_path( __FILE__ ) );
+define( 'SYNANO_URL', plugin_dir_url( __FILE__ ) );
 
 // クラスの自動読み込み
-require_once SYNTAX_HIGHLIGHT_NANO_PATH . 'vendor/autoload.php';
+require_once SYNANO_PATH . 'vendor/autoload.php';
 
 // 管理画面クラスを読み込み
-require_once SYNTAX_HIGHLIGHT_NANO_PATH . 'includes/admin.php';
+require_once SYNANO_PATH . 'includes/admin.php';
 
-class SyntaxHighlightNano {
+class Synano {
 	/**
 	 * プラグインのインスタンス（シングルトンパターン用）
 	 *
-	 * @var SyntaxHighlightNano
+	 * @var Synano
 	 */
 	private static $instance = null;
 
 	/**
 	 * 管理画面クラスのインスタンス
 	 *
-	 * @var Admin
+	 * @var Synano_Admin
 	 */
 	private $admin;
 
@@ -67,7 +65,7 @@ class SyntaxHighlightNano {
 	 * このメソッドは、プラグイン全体で一つのインスタンスのみを保証します。
 	 * 初回呼び出し時に新しいインスタンスを作成し、以降は同じインスタンスを返します。
 	 *
-	 * @return SyntaxHighlightNano プラグインのインスタンス
+	 * @return Synano プラグインのインスタンス
 	 */
 	public static function get_instance() {
 		// インスタンスがまだ作成されていない場合のみ新規作成
@@ -84,8 +82,10 @@ class SyntaxHighlightNano {
 	 * プラグインの初期化処理を実行します。
 	 */
 	private function __construct() {
+		$this->migrate_legacy_options();
+
 		// 管理画面クラスを初期化
-		$this->admin = new Admin();
+		$this->admin = new Synano_Admin();
 		$this->init();
 	}
 
@@ -117,8 +117,8 @@ class SyntaxHighlightNano {
 		add_action( 'admin_menu', array( $this->admin, 'add_admin_menu' ) );
 		add_action( 'admin_init', array( $this->admin, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $this->admin, 'enqueue_admin_assets' ) );
-		add_action( 'wp_ajax_reset_syntax_highlight_nano_settings', array( $this->admin, 'ajax_reset_settings' ) );
-		add_filter( 'plugin_action_links_' . plugin_basename( SYNTAX_HIGHLIGHT_NANO_FILE ), array( $this, 'add_plugin_action_link' ) );
+		add_action( 'wp_ajax_synano_reset_settings', array( $this->admin, 'ajax_reset_settings' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( SYNANO_FILE ), array( $this, 'add_plugin_action_link' ) );
 	}
 
 
@@ -132,40 +132,40 @@ class SyntaxHighlightNano {
 	public function enqueue_editor_assets() {
 		// エディター用のメインJavaScript（ブロックエディターの依存関係を含む）
 		wp_enqueue_script(
-			'syntax-highlight-nano-editor',
-			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/editor.js',
+			'synano-editor',
+			SYNANO_URL . 'dist/editor.js',
 			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-hooks' ),
-			SYNTAX_HIGHLIGHT_NANO_VERSION,
+			SYNANO_VERSION,
 			true
 		);
 
 		// JavaScriptの翻訳を設定
 		wp_set_script_translations(
-			'syntax-highlight-nano-editor',
+			'synano-editor',
 			'syntax-highlight-nano',
-			SYNTAX_HIGHLIGHT_NANO_PATH . 'languages'
+			SYNANO_PATH . 'languages'
 		);
 
 		wp_enqueue_style(
-			'syntax-highlight-nano-editor-extra',
-			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/editor.css',
+			'synano-editor-extra',
+			SYNANO_URL . 'dist/editor.css',
 			array(),
-			SYNTAX_HIGHLIGHT_NANO_VERSION
+			SYNANO_VERSION
 		);
 
 		// デフォルト設定をJavaScriptに渡す
-		$default_options = get_option( 'syntax_highlight_nano_options', $this->admin->get_default_options() );
+		$default_options = get_option( 'synano_options', $this->admin->get_default_options() );
 		wp_localize_script(
-			'syntax-highlight-nano-editor',
-			'syntaxHighlightNanoDefaults',
+			'synano-editor',
+			'synanoDefaults',
 			$default_options
 		);
 
 		// 言語ラベルをJavaScriptに渡す
 		$language_labels = $this->admin->get_language_labels_array();
 		wp_localize_script(
-			'syntax-highlight-nano-editor',
-			'syntaxHighlightNanoLanguageLabels',
+			'synano-editor',
+			'synanoLanguageLabels',
 			$language_labels
 		);
 
@@ -179,8 +179,8 @@ class SyntaxHighlightNano {
 			);
 		}
 		wp_localize_script(
-			'syntax-highlight-nano-editor',
-			'syntaxHighlightNanoLanguages',
+			'synano-editor',
+			'synanoLanguages',
 			$language_options
 		);
 	}
@@ -200,48 +200,48 @@ class SyntaxHighlightNano {
 
 		// フロントエンド用のJavaScript（highlight.jsとプラグインを含む）
 		wp_enqueue_script(
-			'syntax-highlight-nano-frontend',
-			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/frontend-app.js',
+			'synano-frontend',
+			SYNANO_URL . 'dist/frontend-app.js',
 			array(),
-			SYNTAX_HIGHLIGHT_NANO_VERSION,
+			SYNANO_VERSION,
 			true
 		);
 
 		// JavaScriptの翻訳を設定
 		wp_set_script_translations(
-			'syntax-highlight-nano-frontend',
+			'synano-frontend',
 			'syntax-highlight-nano',
-			SYNTAX_HIGHLIGHT_NANO_PATH . 'languages'
+			SYNANO_PATH . 'languages'
 		);
 
 		// フロントエンド用のスタイル（highlight.jsのスタイルとカスタムテーマを含む）
 		wp_enqueue_style(
-			'syntax-highlight-nano-frontend',
-			SYNTAX_HIGHLIGHT_NANO_URL . 'dist/frontend.css',
+			'synano-frontend',
+			SYNANO_URL . 'dist/frontend.css',
 			array(),
-			SYNTAX_HIGHLIGHT_NANO_VERSION
+			SYNANO_VERSION
 		);
 
 		// 設定されたテーマのCSSを読み込み（ローカルファイルを使用）
-		$default_options = get_option( 'syntax_highlight_nano_options', $this->admin->get_default_options() );
+		$default_options = get_option( 'synano_options', $this->admin->get_default_options() );
 		$theme           = $default_options['default_theme'];
 
 		// ローカルのテーマCSSファイルを読み込み
-		$theme_css_path = SYNTAX_HIGHLIGHT_NANO_PATH . "dist/themes/{$theme}.css";
+		$theme_css_path = SYNANO_PATH . "dist/themes/{$theme}.css";
 		if ( file_exists( $theme_css_path ) ) {
 			wp_enqueue_style(
-				'syntax-highlight-nano-theme',
-				SYNTAX_HIGHLIGHT_NANO_URL . "dist/themes/{$theme}.css",
-				array( 'syntax-highlight-nano-frontend' ),
-				SYNTAX_HIGHLIGHT_NANO_VERSION
+				'synano-theme',
+				SYNANO_URL . "dist/themes/{$theme}.css",
+				array( 'synano-frontend' ),
+				SYNANO_VERSION
 			);
 		}
 
 		// 言語ラベルをJavaScriptに渡す
 		$language_labels = $this->admin->get_language_labels_array();
 		wp_localize_script(
-			'syntax-highlight-nano-frontend',
-			'syntaxHighlightNanoLanguageLabels',
+			'synano-frontend',
+			'synanoLanguageLabels',
 			$language_labels
 		);
 	}
@@ -290,7 +290,7 @@ class SyntaxHighlightNano {
 		$attrs = $block['attrs'] ?? array();
 
 		// デフォルト設定を取得
-		$default_options = get_option( 'syntax_highlight_nano_options', $this->admin->get_default_options() );
+		$default_options = get_option( 'synano_options', $this->admin->get_default_options() );
 
 		// カスタム属性を取得
 		$language = $attrs['language'] ?? $default_options['default_language']; // プログラミング言語
@@ -319,7 +319,7 @@ class SyntaxHighlightNano {
 		}
 
 		// CSSクラスを準備
-		$classes = array( 'wp-block-code', 'syntax-highlight-nano' );
+		$classes = array( 'wp-block-code', 'synano' );
 		if ( $show_lines ) {
 			$classes[] = 'has-line-numbers';
 		}
@@ -367,8 +367,8 @@ class SyntaxHighlightNano {
 	public function add_module_type_attribute( $tag, $handle, $src ) {
 		// モジュールとして読み込むべきスクリプトハンドルのリスト
 		$module_handles = array(
-			'syntax-highlight-nano-frontend',
-			'syntax-highlight-nano-editor',
+			'synano-frontend',
+			'synano-editor',
 		);
 
 		// このスクリプトがモジュールスクリプトかどうかをチェック
@@ -387,7 +387,7 @@ class SyntaxHighlightNano {
 	 * @return array 変更後のリンク
 	 */
 	public function add_plugin_action_link( $links ) {
-		$settings_url  = admin_url( 'options-general.php?page=syntax-highlight-nano-settings' );
+		$settings_url  = admin_url( 'options-general.php?page=synano-settings' );
 		$settings_link = sprintf(
 			'<a href="%1$s">%2$s</a>',
 			esc_url( $settings_url ),
@@ -398,7 +398,35 @@ class SyntaxHighlightNano {
 
 		return $links;
 	}
+
+	/**
+	 * 旧オプション・キャッシュをsynanoプレフィックスに移行
+	 */
+	private function migrate_legacy_options() {
+		$legacy_option_name = 'syntax_highlight_nano_options';
+		$new_option_name    = 'synano_options';
+
+		$legacy_options = get_option( $legacy_option_name, null );
+		$new_options    = get_option( $new_option_name, null );
+
+		if ( false !== $legacy_options && ( false === $new_options || null === $new_options ) ) {
+			update_option( $new_option_name, $legacy_options );
+		}
+
+		if ( false !== $legacy_options ) {
+			delete_option( $legacy_option_name );
+		}
+
+		$legacy_transients = array(
+			'syntax_highlight_nano_themes_' . get_locale(),
+			'syntax_highlight_nano_languages_' . get_locale(),
+		);
+
+		foreach ( $legacy_transients as $transient ) {
+			delete_transient( $transient );
+		}
+	}
 }
 
 // プラグインを初期化
-SyntaxHighlightNano::get_instance();
+Synano::get_instance();

@@ -29,10 +29,10 @@ export default [
         wp: "readonly",
         jQuery: "readonly",
         // プラグイン固有のグローバル変数
-        syntaxHighlightNanoAdmin: "readonly",
-        syntaxHighlightNanoLanguageLabels: "readonly",
-        syntaxHighlightNanoLanguages: "readonly",
-        syntaxHighlightNanoDefaults: "readonly",
+        synanoAdmin: "readonly",
+        synanoLanguageLabels: "readonly",
+        synanoLanguages: "readonly",
+        synanoDefaults: "readonly",
       },
       parserOptions: {
         ecmaFeatures: {

@@ -69,7 +69,7 @@ hljs.registerLanguage("tsx", typescript);
  * 行番号を追加
  */
 function addLineNumbers(codeElement) {
-  const preElement = codeElement.closest("pre.syntax-highlight-nano");
+  const preElement = codeElement.closest("pre.synano");
   if (!preElement || !preElement.classList.contains("has-line-numbers")) {
     return;
   }
@@ -104,7 +104,7 @@ function addLineNumbers(codeElement) {
  */
 function addCopyButton(preElement) {
   // 既にボタンが追加されている場合はスキップ
-  if (preElement.querySelector(".syntax-highlight-nano-copy-button")) {
+  if (preElement.querySelector(".synano-copy-button")) {
     return;
   }
 
@@ -125,7 +125,7 @@ function addCopyButton(preElement) {
 
   // コピーボタンを作成
   const button = document.createElement("button");
-  button.className = "syntax-highlight-nano-copy-button";
+  button.className = "synano-copy-button";
   button.innerHTML = `${copyIcon}<span>${__(
     "Copy",
     "syntax-highlight-nano"
@@ -263,9 +263,7 @@ function updateLineNumbersBackground(preElement, customBackgroundColor = null) {
  * @param {string} backgroundColor 背景色
  */
 function updateCopyButtonColors(preElement, backgroundColor) {
-  const copyButton = preElement.querySelector(
-    ".syntax-highlight-nano-copy-button"
-  );
+  const copyButton = preElement.querySelector(".synano-copy-button");
   if (!copyButton) return;
 
   const textColor = getContrastTextColor(backgroundColor);
@@ -282,7 +280,7 @@ function updateCopyButtonColors(preElement, backgroundColor) {
  */
 function getLanguageLabel(language) {
   // PHPから渡された言語ラベル配列を使用
-  const labels = window.syntaxHighlightNanoLanguageLabels || {};
+  const labels = window.synanoLanguageLabels || {};
 
   // マッピングにあればそれを返す、なければ最初の文字を大文字に変換
   return (
@@ -296,7 +294,7 @@ function getLanguageLabel(language) {
 function highlightCode() {
   // すべてのコードブロックを取得
   const codeBlocks = document.querySelectorAll(
-    "pre.syntax-highlight-nano code[class*='language-']"
+    "pre.synano code[class*='language-']"
   );
 
   codeBlocks.forEach((block) => {
@@ -318,7 +316,7 @@ function highlightCode() {
       block.classList.add("hljs", `language-${result.language}`);
 
       // ヘッダーの言語表示を更新
-      const preElement = block.closest("pre.syntax-highlight-nano");
+      const preElement = block.closest("pre.synano");
       if (preElement && preElement.classList.contains("has-header")) {
         const currentHeader = preElement.getAttribute("data-header");
         // ヘッダーが空の場合のみ、検出された言語名に更新
@@ -336,7 +334,7 @@ function highlightCode() {
     addLineNumbers(block);
 
     // コピーボタンを追加
-    const preElement = block.closest("pre.syntax-highlight-nano");
+    const preElement = block.closest("pre.synano");
     if (preElement) {
       addCopyButton(preElement);
       // 行番号の背景色を更新
@@ -373,7 +371,7 @@ if (document.readyState === "loading") {
 }
 
 // グローバルに公開（デバッグ用）
-window.syntaxHighlightNano = {
+window.synano = {
   hljs,
   refresh: highlightCode,
 };
