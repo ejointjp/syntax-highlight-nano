@@ -38,9 +38,6 @@ define( 'SYNANO_FILE', __FILE__ );
 define( 'SYNANO_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SYNANO_URL', plugin_dir_url( __FILE__ ) );
 
-// クラスの自動読み込み
-require_once SYNANO_PATH . 'vendor/autoload.php';
-
 // 管理画面クラスを読み込み
 require_once SYNANO_PATH . 'includes/admin.php';
 
