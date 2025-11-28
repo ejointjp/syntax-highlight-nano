@@ -172,7 +172,7 @@
 
 /* ==================== レスポンシブ対応 ==================== */
 @media (width <= 768px) {
-  .synano code {
+  pre code.hljs {
     font-size: 0.875rem;
   }
 

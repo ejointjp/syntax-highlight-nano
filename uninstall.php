@@ -3,7 +3,8 @@
  * Syntax Highlight Nano Uninstaller
  *
  * アンインストール時に実行されるスクリプト
- * プラグインのオプションとキャッシュをデータベースから削除します
+ * プラグインのキャッシュをデータベースから削除します
+ * ユーザーの設定は保持されます（再インストール時に設定が残ります）
  *
  * @package SyntaxHighlightNano
  */
@@ -17,8 +18,8 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
  * シングルサイトまたはマルチサイトの各サイトのデータを削除
  */
 function synano_uninstall_site() {
-	// プラグインのオプションを削除
-	delete_option( 'synano_options' );
+	// 注意: ユーザーの設定（synano_options）は削除しません
+	// 再インストール時に設定が保持されるため、ユーザーフレンドリーです
 
 	// 利用可能なすべてのロケールのキャッシュを削除
 	$locales = array( 'en_US', 'ja' );
