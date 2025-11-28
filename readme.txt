@@ -1,5 +1,5 @@
 === Syntax Highlight Nano ===
-Contributors: takashifujisaki
+Contributors: ejointjp
 Tags: syntax highlighting, code block, gutenberg, highlight.js, code
 Requires at least: 6.0
 Tested up to: 6.8
