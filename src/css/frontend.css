@@ -3,7 +3,7 @@
 }
 
 .synano {
-  --border-radius: 0.1875rem;
+  --border-radius: 0.5rem;
 
   position: relative;
 
@@ -137,6 +137,7 @@
 
   font-size: 0.75rem;
   line-height: 1;
+  color: #696969;
 
   appearance: none;
   opacity: 0;
@@ -148,7 +149,19 @@
   /* 色はJavaScriptで動的に設定 */
 
   & svg {
+    display: block;
     flex-shrink: 0;
+
+    /* 他テーマの svg グローバル指定に潰されないようにサイズを固定 */
+    width: 14px;
+    height: 14px;
+  }
+
+  /* テーマ側の svg { fill: currentColor; } などに上書きされないようガード */
+  & svg rect,
+  & svg path {
+    fill: none !important;
+    stroke: #696969 !important;
   }
 }
 
@@ -164,10 +177,6 @@
 
 .synano-copy-button.copied {
   color: #10b981; /* green-500 */
-}
-
-.synano[data-theme="github"] {
-  /* border: 1px solid #e4e4e7; */
 }
 
 /* ==================== レスポンシブ対応 ==================== */

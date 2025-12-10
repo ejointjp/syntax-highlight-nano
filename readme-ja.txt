@@ -1,8 +1,8 @@
 === Syntax Highlight Nano ===
-Contributors: takashifujisaki
+Contributors: ejointjp
 Tags: シンタックスハイライト, コードブロック, グーテンベルク, highlight.js, コード
 Requires at least: 6.0
-Tested up to: 6.8.3
+Tested up to: 6.9
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
@@ -14,6 +14,7 @@ WordPressの標準コードブロックにモダンなシンタックスハイ�
 
 Syntax Highlight Nanoは、WordPressの標準コードブロックに美しくカスタマイズ可能なシンタックスハイライト機能を追加します。
 Gutenbergとシームレスに統合され、エディタとフロントエンドで一貫した見た目と操作性を提供します。
+既存の「コード」ブロックをそのまま拡張するため、新たな専用ブロックの追加はなく、また使い分けたりする必要はありません。
 
 = 主な機能 =
 * **自動言語検出**: コードのプログラミング言語をインテリジェントに検出します。
@@ -36,30 +37,18 @@ Gutenbergとシームレスに統合され、エディタとフロントエン�
 
 == Installation ==
 
-= 自動インストール =
 1. WordPress管理画面にログインします。
 2. **プラグイン > 新規追加**に移動します。
 3. "Syntax Highlight Nano"を検索します。
 4. 「今すぐインストール」をクリックし、その後「有効化」をクリックします。
-
-= 手動インストール（FTP） =
-1. プラグインZIPファイルをダウンロードします。
-2. ファイルを解凍します。
-3. `syntax-highlight-nano`フォルダをサーバーの`/wp-content/plugins/`ディレクトリにアップロードします。
-4. WordPress管理画面にログインします。
-5. **プラグイン**に移動します。
-6. リストから「Syntax Highlight Nano」を見つけて「有効化」をクリックします。
 
 == Frequently Asked Questions ==
 
 = どのプログラミング言語がサポートされていますか？ =
 JavaScript、TypeScript、PHP、Python、Ruby、Java、C#、C++、C、Go、Rust、Swift、Kotlin、HTML、CSS、SCSS、Less、JSON、XML、YAML、Markdown、SQL、Bash、Shell、PowerShellなど、幅広い言語をサポートしています。
 
-= 自動言語検出の精度はどの程度ですか？ =
-highlight.jsの堅牢な自動検出アルゴリズムを使用しており、一般的なプログラミング言語に対して非常に高い精度を誇ります。言語が明示的に選択されている場合は、その設定が自動検出を上書きします。
-
 = 既存のコードブロックに影響しますか？ =
-はい、このプラグインはすべての標準WordPress `core/code`ブロックを拡張します。既存のコードブロックは設定に基づいて自動的にシンタックスハイライト、ヘッダー、行番号を獲得します。
+はい、このプラグインはすべての標準WordPress `core/code`ブロックを拡張します。既存のコードブロックは設定に基づいて自動的にシンタックスハイライトされます。
 
 = テーマとの互換性はありますか？ =
 プラグインは独自の分離されたCSSを使用してテーマとの競合を最小限に抑えています。可能な限り非侵入的になるよう設計されています。スタイリングの問題が発生した場合は、報告してください。
