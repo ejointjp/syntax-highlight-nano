@@ -1,0 +1,36 @@
+# --- バージョン管理・エディタ・AI設定 ---
+.claude
+.git
+.gitignore
+.gitattributes
+.distignore
+.vscode
+.DS_Store
+Thumbs.db
+
+# --- ビルド・開発ツール設定 ---
+.phpcs.xml
+eslint.config.js
+prettier.config.js
+stylelint.config.js
+vite.config.js
+
+# --- JS依存関係（ビルド済みファイルを使うため不要） ---
+node_modules
+package.json
+pnpm-lock.yaml
+
+# --- PHP依存関係設定 ---
+# (vendorフォルダはプラグイン動作に必要なため除外しません)
+composer.json
+composer.lock
+
+# --- ソースコード ---
+# (Viteでビルドした dist フォルダを使うため、元の src は除外)
+src
+
+# --- WordPress公式ディレクトリ用アセット ---
+# ルートの assets がバナー・アイコン用なら除外します
+# (プラグインの動作に必要な画像が含まれる場合は行頭に # を付けてコメントアウトしてください)
+assets
+.wordpress-org
