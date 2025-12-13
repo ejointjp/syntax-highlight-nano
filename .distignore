@@ -1,10 +1,10 @@
 .git
-.github
+.github/
 .gitignore
 .distignore
-node_modules
-src
-vendor
+node_modules/
+src/
+vendor/
 composer.json
 composer.lock
 package.json
@@ -14,5 +14,5 @@ eslint.config.js
 prettier.config.js
 stylelint.config.js
 readme-ja.txt
-test
-tests
+test/
+tests/
