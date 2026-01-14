@@ -349,7 +349,7 @@ class Synano_Admin {
 	 */
 	private function get_available_themes() {
 		// キャッシュキー
-		$cache_key = 'synano_themes_' . get_locale();
+		$cache_key = 'synano_v1_themes_' . get_locale();
 
 		// キャッシュから取得を試行
 		$cached_themes = get_transient( $cache_key );
@@ -382,7 +382,7 @@ class Synano_Admin {
 	 */
 	public function get_available_languages() {
 		// キャッシュキー
-		$cache_key = 'synano_languages_' . get_locale();
+		$cache_key = 'synano_v1_languages_' . get_locale();
 
 		// キャッシュから取得を試行
 		$cached_languages = get_transient( $cache_key );
@@ -445,8 +445,8 @@ class Synano_Admin {
 		}
 
 		foreach ( $locales as $locale ) {
-			delete_transient( 'synano_themes_' . $locale );
-			delete_transient( 'synano_languages_' . $locale );
+			delete_transient( 'synano_v1_themes_' . $locale );
+			delete_transient( 'synano_v1_languages_' . $locale );
 		}
 	}
 
