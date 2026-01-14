@@ -4,17 +4,18 @@ Tags: シンタックスハイライト, コードブロック, グーテンベ�
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-WordPressの標準コードブロックにモダンなシンタックスハイライト機能を追加します。
+WordPressの標準コードブロックにモダンなシンタックスハイライト機能を追加します。堅牢なhighlight.jsライブラリをベースにしています。
 
 == Description ==
 
 Syntax Highlight Nanoは、WordPressの標準コードブロックに美しくカスタマイズ可能なシンタックスハイライト機能を追加します。
 Gutenbergとシームレスに統合され、エディタとフロントエンドで一貫した見た目と操作性を提供します。
 既存の「コード」ブロックをそのまま拡張するため、新たな専用ブロックの追加はなく、また使い分けたりする必要はありません。
+このプラグインは**highlight.js**上に構築されており、多種多様な言語に対して正確で高性能なシンタックスハイライトを提供します。
 
 = 主な機能 =
 * **自動言語検出**: コードのプログラミング言語をインテリジェントに検出します。
@@ -45,7 +46,7 @@ Gutenbergとシームレスに統合され、エディタとフロントエン�
 == Frequently Asked Questions ==
 
 = どのプログラミング言語がサポートされていますか？ =
-JavaScript、TypeScript、PHP、Python、Ruby、Java、C#、C++、C、Go、Rust、Swift、Kotlin、HTML、CSS、SCSS、Less、JSON、XML、YAML、Markdown、SQL、Bash、Shell、PowerShellなど、幅広い言語をサポートしています。
+JavaScript、TypeScript、PHP、Python、Ruby、Java、C#、C++、C、Go、Rust、Swift、Kotlin、HTML、CSS、SCSS、Less、JSON、XML、YAML、Markdown、SQL、Bash、Shell、PowerShell、AppleScriptなど、幅広い言語をサポートしています。
 
 = 既存のコードブロックに影響しますか？ =
 はい、このプラグインはすべての標準WordPress `core/code`ブロックを拡張します。既存のコードブロックは設定に基づいて自動的にシンタックスハイライトされます。
@@ -67,6 +68,10 @@ JavaScript、TypeScript、PHP、Python、Ruby、Java、C#、C++、C、Go、Rust�
 4. 言語選択とカスタマイズオプション付きのブロック設定パネル
 
 == Changelog ==
+
+= 1.0.5 =
+* AppleScriptのサポートを追加。
+* highlight.jsをベースにしていることをドキュメントに明記。
 
 = 1.0.3 =
 * コピーボタンにコピーとチェックマークのアイコンを追加して視覚的フィードバックを改善。

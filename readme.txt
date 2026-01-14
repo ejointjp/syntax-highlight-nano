@@ -4,17 +4,18 @@ Tags: syntax highlighting, code block, gutenberg, highlight.js, code
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Adds modern syntax highlighting to WordPress's standard code block with highlight.js.
+Adds modern syntax highlighting to WordPress's standard code block using the robust highlight.js library.
 
 == Description ==
 
 Syntax Highlight Nano adds beautiful, customizable syntax highlighting to WordPress's core code block.
 It integrates seamlessly with the Gutenberg editor, providing a consistent look and feel between the editor and the frontend.
 Because it extends the existing "Code" block, there is no need for a separate custom block or switching between different block types.
+This plugin is built on top of **highlight.js**, ensuring accurate and performant syntax highlighting for a wide variety of languages.
 
 = Features =
 * **Automatic language detection**: Intelligently detects the programming language of your code.
@@ -45,7 +46,7 @@ Because it extends the existing "Code" block, there is no need for a separate cu
 == Frequently Asked Questions ==
 
 = What programming languages are supported? =
-Syntax Highlight Nano supports a wide range of languages including JavaScript, TypeScript, PHP, Python, Ruby, Java, C#, C++, C, Go, Rust, Swift, Kotlin, HTML, CSS, SCSS, Less, JSON, XML, YAML, Markdown, SQL, Bash, Shell, and PowerShell.
+Syntax Highlight Nano supports a wide range of languages including JavaScript, TypeScript, PHP, Python, Ruby, Java, C#, C++, C, Go, Rust, Swift, Kotlin, HTML, CSS, SCSS, Less, JSON, XML, YAML, Markdown, SQL, Bash, Shell, PowerShell, and AppleScript.
 
 = Will this affect my existing code blocks? =
 Yes. This plugin enhances all standard WordPress `core/code` blocks. Existing code blocks are automatically highlighted based on your settings.
@@ -67,6 +68,10 @@ Yes. You can override the default styles by adding custom CSS to your theme's `s
 4. Block settings panel with language selection and customization options.
 
 == Changelog ==
+
+= 1.0.5 =
+* Added support for AppleScript.
+* Updated documentation to mention highlight.js base.
 
 = 1.0.4 =
 * Bug Fix.
