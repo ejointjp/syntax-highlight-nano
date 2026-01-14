@@ -392,6 +392,7 @@ class Synano_Admin {
 
 		$languages = array(
 			'auto'       => __( 'Auto Detect', 'syntax-highlight-nano' ),
+			'applescript' => 'AppleScript',
 			'bash'       => 'Bash',
 			'c'          => 'C',
 			'cpp'        => 'C++',

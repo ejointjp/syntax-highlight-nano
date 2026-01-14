@@ -33,6 +33,7 @@ import markdown from "highlight.js/lib/languages/markdown";
 import sql from "highlight.js/lib/languages/sql";
 import bash from "highlight.js/lib/languages/bash";
 import powershell from "highlight.js/lib/languages/powershell";
+import applescript from "highlight.js/lib/languages/applescript";
 
 // 言語を登録
 hljs.registerLanguage("javascript", javascript);
@@ -60,6 +61,7 @@ hljs.registerLanguage("sql", sql);
 hljs.registerLanguage("bash", bash);
 hljs.registerLanguage("shell", bash); // shellはbashと同じ
 hljs.registerLanguage("powershell", powershell);
+hljs.registerLanguage("applescript", applescript);
 
 // JSX/TSX用のエイリアス（JavaScriptとして処理）
 hljs.registerLanguage("jsx", javascript);
