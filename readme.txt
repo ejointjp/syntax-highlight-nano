@@ -4,7 +4,7 @@ Tags: syntax highlighting, code block, gutenberg, highlight.js, code
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,9 @@ Yes. You can override the default styles by adding custom CSS to your theme's `s
 4. Block settings panel with language selection and customization options.
 
 == Changelog ==
+
+= 1.1.1 =
+* Bug Fix.
 
 = 1.1.0 =
 * Added support for AppleScript.
