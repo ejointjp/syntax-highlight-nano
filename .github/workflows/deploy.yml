@@ -27,20 +27,10 @@ jobs:
       - name: Build
         run: pnpm run build
 
-      - name: Prepare for deployment
-        run: |
-          mkdir svn-build
-          cp syntax-highlight-nano.php svn-build/
-          cp readme.txt svn-build/
-          cp -r includes svn-build/
-          cp -r languages svn-build/
-          cp -r dist svn-build/
-
       - name: WordPress Plugin Deploy
         uses: 10up/action-wordpress-plugin-deploy@stable
         with:
           generate-assets: false
-          dir: svn-build
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
