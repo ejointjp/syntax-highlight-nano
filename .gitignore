@@ -1,8 +1,9 @@
-dist/
+build/
 # Node.js dependencies
 node_modules/
 
-# Build artifacts (keep dist/ for distribution)
+# Build directory
+/buildfacts (keep dist/ for distribution)
 build/
 *.map
 

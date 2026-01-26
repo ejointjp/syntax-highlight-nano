@@ -1,5 +1,4 @@
 export default {
   singleQuote: true,
-  jsxSingleQuote: true,
-  proseWrap: "always",
+  proseWrap: 'always',
 };
