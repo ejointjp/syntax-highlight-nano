@@ -3,7 +3,7 @@
  * Plugin Name: Syntax Highlight Nano
  * Plugin URI: https://wordpress.org/plugins/syntax-highlight-nano
  * Description: Adds modern syntax highlighting to the core/code block with highlight.js
- * Version: 1.1.1
+ * Version: 1.1.2
  * Author: Takashi Fujisaki
  * Author URI: https://yuiami.jp
  * License: GPL v2 or later

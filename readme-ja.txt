@@ -4,7 +4,7 @@ Tags: シンタックスハイライト, コードブロック, グーテンベ�
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,16 @@ JavaScript、TypeScript、PHP、Python、Ruby、Java、C#、C++、C、Go、Rust�
 4. 言語選択とカスタマイズオプション付きのブロック設定パネル
 
 == Changelog ==
+
+= 1.1.2 =
+* バグ修正：PHP 8.1以上の環境で、コードブロック保存時に発生する500エラー（未定義のオプションキーによるTypeError）を修正しました。
+
+= 1.1.1 =
+* バグ修正。
+
+= 1.1.0 =
+* AppleScriptのサポートを追加。
+* CSSのアップデート。
 
 = 1.0.5 =
 * AppleScriptのサポートを追加。
