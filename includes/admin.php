@@ -124,10 +124,10 @@ class Synano_Admin {
 			'synano-admin',
 			'synanoAdmin',
 			array(
-				'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
-				'nonce'       => wp_create_nonce( 'synano_reset_settings' ),
-				'pluginUrl'   => SYNANO_URL,
-				'strings'     => array(
+				'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
+				'nonce'     => wp_create_nonce( 'synano_reset_settings' ),
+				'pluginUrl' => SYNANO_URL,
+				'strings'   => array(
 					'confirmReset' => __( 'This will reset all settings to defaults. This action cannot be undone. Continue?', 'syntax-highlight-nano' ),
 					'resetSuccess' => __( 'Settings have been reset successfully.', 'syntax-highlight-nano' ),
 					'resetError'   => __( 'Failed to reset settings.', 'syntax-highlight-nano' ),
@@ -144,7 +144,7 @@ class Synano_Admin {
 	 */
 	public function admin_page() {
 		// 設定を取得
-		$options = get_option( 'synano_options', $this->get_default_options() );
+		$options = $this->get_options();
 		?>
 		<div class="wrap">
 			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
@@ -194,7 +194,7 @@ class Synano_Admin {
 	 * テーマ選択のドロップダウンメニューを表示します。
 	 */
 	public function theme_field_callback() {
-		$options = get_option( 'synano_options', $this->get_default_options() );
+		$options = $this->get_options();
 		$themes  = $this->get_available_themes();
 
 		echo '<select name="synano_options[default_theme]" id="default_theme">';
@@ -215,7 +215,7 @@ class Synano_Admin {
 	 * プログラミング言語選択のドロップダウンメニューを表示します。
 	 */
 	public function language_field_callback() {
-		$options   = get_option( 'synano_options', $this->get_default_options() );
+		$options   = $this->get_options();
 		$languages = $this->get_available_languages();
 
 		echo '<select name="synano_options[default_language]" id="default_language">';
@@ -233,7 +233,7 @@ class Synano_Admin {
 	 * ヘッダー表示のチェックボックスを表示します。
 	 */
 	public function show_header_field_callback() {
-		$options = get_option( 'synano_options', $this->get_default_options() );
+		$options = $this->get_options();
 		$checked = checked( $options['default_show_header'], true, false );
 
 		echo '<input type="checkbox" name="synano_options[default_show_header]" id="default_show_header" value="1"' . esc_attr( $checked ) . ' />';
@@ -247,7 +247,7 @@ class Synano_Admin {
 	 * 行番号表示のチェックボックスを表示します。
 	 */
 	public function show_line_numbers_field_callback() {
-		$options = get_option( 'synano_options', $this->get_default_options() );
+		$options = $this->get_options();
 		$checked = checked( $options['default_show_line_numbers'], true, false );
 
 		echo '<input type="checkbox" name="synano_options[default_show_line_numbers]" id="default_show_line_numbers" value="1"' . esc_attr( $checked ) . ' />';
@@ -319,7 +319,7 @@ class Synano_Admin {
 		wp_send_json_success(
 			array(
 				'message' => __( 'Settings have been reset successfully.', 'syntax-highlight-nano' ),
-				'options'  => $default_options,
+				'options' => $default_options,
 			)
 		);
 	}
@@ -341,6 +341,19 @@ class Synano_Admin {
 	}
 
 	/**
+	 * 現在の設定値を取得する（デフォルト値とマージ）
+	 *
+	 * @return array 設定値の配列
+	 */
+	public function get_options() {
+		$options = get_option( 'synano_options', array() );
+		if ( ! is_array( $options ) ) {
+			$options = array();
+		}
+		return wp_parse_args( $options, $this->get_default_options() );
+	}
+
+	/**
 	 * 利用可能なテーマのリストを取得する
 	 *
 	 * highlight.jsでサポートされているテーマのリストを返します。
@@ -359,11 +372,11 @@ class Synano_Admin {
 
 		// 精選されたテーマ（6個）
 		$themes = array(
-			'default' => 'Default',
-			'github' => 'GitHub',
-			'github-dark' => 'GitHub Dark',
-			'monokai' => 'Monokai',
-			'vs' => 'Visual Studio',
+			'default'       => 'Default',
+			'github'        => 'GitHub',
+			'github-dark'   => 'GitHub Dark',
+			'monokai'       => 'Monokai',
+			'vs'            => 'Visual Studio',
 			'atom-one-dark' => 'Atom One Dark',
 		);
 
@@ -391,37 +404,37 @@ class Synano_Admin {
 		}
 
 		$languages = array(
-			'auto'       => __( 'Auto Detect', 'syntax-highlight-nano' ),
+			'auto'        => __( 'Auto Detect', 'syntax-highlight-nano' ),
 			'applescript' => 'AppleScript',
-			'bash'       => 'Bash',
-			'c'          => 'C',
-			'cpp'        => 'C++',
-			'csharp'     => 'C#',
-			'css'        => 'CSS',
-			'go'         => 'Go',
-			'html'       => 'HTML',
-			'java'       => 'Java',
-			'javascript' => 'JavaScript',
-			'json'       => 'JSON',
-			'jsx'        => 'JSX',
-			'kotlin'     => 'Kotlin',
-			'less'       => 'Less',
-			'markdown'   => 'Markdown',
-			'php'        => 'PHP',
-			'plaintext'  => 'Plain Text',
-			'powershell' => 'PowerShell',
-			'python'     => 'Python',
-			'ruby'       => 'Ruby',
-			'rust'       => 'Rust',
-			'sass'       => 'Sass',
-			'scss'       => 'SCSS',
-			'shell'      => 'Shell',
-			'sql'        => 'SQL',
-			'swift'      => 'Swift',
-			'tsx'        => 'TSX',
-			'typescript' => 'TypeScript',
-			'xml'        => 'XML',
-			'yaml'       => 'YAML',
+			'bash'        => 'Bash',
+			'c'           => 'C',
+			'cpp'         => 'C++',
+			'csharp'      => 'C#',
+			'css'         => 'CSS',
+			'go'          => 'Go',
+			'html'        => 'HTML',
+			'java'        => 'Java',
+			'javascript'  => 'JavaScript',
+			'json'        => 'JSON',
+			'jsx'         => 'JSX',
+			'kotlin'      => 'Kotlin',
+			'less'        => 'Less',
+			'markdown'    => 'Markdown',
+			'php'         => 'PHP',
+			'plaintext'   => 'Plain Text',
+			'powershell'  => 'PowerShell',
+			'python'      => 'Python',
+			'ruby'        => 'Ruby',
+			'rust'        => 'Rust',
+			'sass'        => 'Sass',
+			'scss'        => 'SCSS',
+			'shell'       => 'Shell',
+			'sql'         => 'SQL',
+			'swift'       => 'Swift',
+			'tsx'         => 'TSX',
+			'typescript'  => 'TypeScript',
+			'xml'         => 'XML',
+			'yaml'        => 'YAML',
 		);
 
 		// キャッシュに保存（24時間）
