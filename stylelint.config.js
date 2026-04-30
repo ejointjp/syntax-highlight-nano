@@ -20,6 +20,7 @@ export default {
     "property-no-vendor-prefix": null,
     // @import は url() でなく文字列指定を強制（推奨構文）。
     "import-notation": "string",
+    "custom-property-pattern": null,
 
     // CSSプロパティの順序チェック（clean-orderベース）
     "order/properties-order": [
