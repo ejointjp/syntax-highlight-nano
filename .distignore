@@ -8,14 +8,12 @@
 node_modules/
 src/
 vendor/
-composer.json
-composer.lock
 package.json
 pnpm-lock.yaml
-eslint.config.js
-prettier.config.js
-stylelint.config.js
+pnpm-workspace.yaml
 vite.config.js
+.phpcs.xml.dist
+.phpcs-cache
 readme-ja.txt
 test/
 tests/

@@ -52,8 +52,10 @@ if ( is_multisite() ) {
 	// すべてのブログIDを取得（WordPressの標準関数を使用）
 	$blog_ids = get_sites( array( 'fields' => 'ids' ) );
 
-	foreach ( $blog_ids as $blog_id ) {
-		switch_to_blog( $blog_id );
+	// $blog_id は WordPress のグローバルと同名で、このファイルは
+	// グローバルスコープで実行されるため上書きしてしまう。接頭辞を付ける
+	foreach ( $blog_ids as $synano_blog_id ) {
+		switch_to_blog( $synano_blog_id );
 		synano_uninstall_site();
 		restore_current_blog();
 	}

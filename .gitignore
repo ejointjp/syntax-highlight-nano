@@ -13,6 +13,9 @@ build/
 # Composer dependencies
 vendor/
 
+# phpcs cache
+.phpcs-cache
+
 # IDE files
 .idea/
 *.swp

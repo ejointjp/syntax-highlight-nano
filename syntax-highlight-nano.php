@@ -41,6 +41,9 @@ define( 'SYNANO_URL', plugin_dir_url( __FILE__ ) );
 // 管理画面クラスを読み込み
 require_once SYNANO_PATH . 'includes/admin.php';
 
+/**
+ * プラグイン本体。アセットの登録とcodeブロックのレンダリングを担当する
+ */
 class Synano {
 	/**
 	 * プラグインのインスタンス（シングルトンパターン用）
@@ -361,7 +364,7 @@ class Synano {
 	 * @param string $src    スクリプトのソースURL
 	 * @return string 修正されたスクリプトタグ
 	 */
-	public function add_module_type_attribute( $tag, $handle, $src ) {
+	public function add_module_type_attribute( $tag, $handle, $src ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- script_loader_tag フィルターのシグネチャを満たすため必要
 		// モジュールとして読み込むべきスクリプトハンドルのリスト
 		$module_handles = array(
 			'synano-frontend',

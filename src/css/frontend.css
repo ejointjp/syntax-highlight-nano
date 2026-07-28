@@ -4,223 +4,225 @@
    haku2 の design-system tokens.css のセマンティックトークンに準拠。
    コード表示固有の色（行番号・コピーボタン等）はテーマ依存のため
    haku2 トークンではなく固有値のまま維持する。
-   ---------------------------------------------------------------------------- */
+   -------------------------------------------------------------------------- */
 
 :where(.synano) {
-  --_font-mono: var(
-    --font-mono,
-    ui-monospace,
-    'SF Mono',
-    menlo,
-    consolas,
-    'Liberation Mono',
-    monospace
-  );
-  --_radius-md: var(--radius-md, 0.5rem);
-  --_radius-lg: var(--radius-lg, 0.75rem);
-  --_space-8: var(--space-8, 0.5rem);
-  --_space-12: var(--space-12, 0.75rem);
-  --_space-16: var(--space-16, 1rem);
-  --_space-24: var(--space-24, 1.5rem);
-  --_space-48: var(--space-48, 3rem);
-  --_color-text-muted: var(--color-text-muted, oklch(46% 0.01 232deg));
-  --_color-success: var(--color-success, oklch(67% 0.18 155deg));
-  --_text-xs: var(--text-xs, 0.75rem);
-  --_text-sm: var(--text-sm, 0.875rem);
-  --_leading-snug: var(--leading-snug, 1.5);
-  --_leading-none: var(--leading-none, 1);
-  --_border-thin: var(--border-thin, 1px);
-  --_radius-sm: var(--radius-sm, 4px);
-  --_duration-base: var(--duration-base, 250ms);
-  --_ease-out: var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
 
-  margin: var(--_space-24) 0;
+	/* function-comma-space-after が var() 内の改行を許さないため1行必須。
+	   フォールバックを削ると --font-mono 未定義のテーマで表示が変わるので、
+	   80文字超はここだけ許容する */
+	/* stylelint-disable-next-line @stylistic/max-line-length */
+	--_font-mono: var(--font-mono, ui-monospace, "SF Mono", menlo, consolas, "Liberation Mono", monospace);
+	--_radius-md: var(--radius-md, 0.5rem);
+	--_radius-lg: var(--radius-lg, 0.75rem);
+	--_space-8: var(--space-8, 0.5rem);
+	--_space-12: var(--space-12, 0.75rem);
+	--_space-16: var(--space-16, 1rem);
+	--_space-24: var(--space-24, 1.5rem);
+	--_space-48: var(--space-48, 3rem);
+	--_color-text-muted: var(--color-text-muted, oklch(46% 0.01 232deg));
+	--_color-success: var(--color-success, oklch(67% 0.18 155deg));
+	--_text-xs: var(--text-xs, 0.75rem);
+	--_text-sm: var(--text-sm, 0.875rem);
+	--_leading-snug: var(--leading-snug, 1.5);
+	--_leading-none: var(--leading-none, 1);
+	--_border-thin: var(--border-thin, 1px);
+	--_radius-sm: var(--radius-sm, 4px);
+	--_duration-base: var(--duration-base, 250ms);
+	--_ease-out: var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+
+	margin: var(--_space-24) 0;
 }
 
 .synano {
-  position: relative;
+	position: relative;
 
-  overflow: hidden;
+	overflow: hidden;
 
-  width: 100%;
-  max-width: 100%;
-  padding: 0;
-  border: none;
+	width: 100%;
+	max-width: 100%;
+	padding: 0;
+	border: none;
 
-  background-color: transparent;
+	background-color: transparent;
 }
 
 .synano code {
-  scrollbar-color: rgb(255 255 255 / 30%) transparent;
+	scrollbar-color: rgb(255 255 255 / 30%) transparent;
 
-  /* スクロールバーのスタイリング */
-  scrollbar-width: thin;
+	/* スクロールバーのスタイリング */
+	scrollbar-width: thin;
 
-  overflow-x: auto;
-  display: block;
+	overflow-x: auto;
+	display: block;
 
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  padding: 0;
-  border-radius: var(--_radius-lg);
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+	padding: 0;
+	border-radius: var(--_radius-lg);
 
-  font-family: var(--_font-mono);
-  font-size: var(--_text-sm);
-  line-height: var(--_leading-snug);
-  tab-size: 4;
-  white-space: pre;
+	font-family: var(--_font-mono);
+	font-size: var(--_text-sm);
+	line-height: var(--_leading-snug);
+	tab-size: 4;
+	white-space: pre;
 }
 
 /* Webkit系ブラウザのスクロールバー */
 .synano code::-webkit-scrollbar {
-  height: 8px;
+	height: 8px;
 }
 
 .synano code::-webkit-scrollbar-track {
-  background: transparent;
+	background: transparent;
 }
 
 .synano code::-webkit-scrollbar-thumb {
-  border-radius: var(--_radius-sm);
+	border-radius: var(--_radius-sm);
 
-  background: rgb(255 255 255 / 30%);
+	background: rgb(255 255 255 / 30%);
 }
 
 .synano code::-webkit-scrollbar-thumb:hover {
-  background: rgb(255 255 255 / 50%);
+	background: rgb(255 255 255 / 50%);
 }
 
 /* 行番号の td */
 .synano .hljs-ln-numbers {
-  user-select: none;
+	user-select: none;
 
-  /* 行番号を固定 */
-  position: sticky;
-  z-index: 1;
-  left: 0;
+	/* 行番号を固定 */
+	position: sticky;
+	z-index: 1;
+	left: 0;
 
-  width: var(--_space-48);
-  padding-right: var(--_space-16);
-  padding-left: var(--_space-12);
+	width: var(--_space-48);
+	padding-right: var(--_space-16);
+	padding-left: var(--_space-12);
 
-  font-size: var(--_text-xs);
-  color: var(--_color-text-muted);
-  text-align: right;
-  white-space: nowrap;
-  vertical-align: middle;
+	font-size: var(--_text-xs);
+	color: var(--_color-text-muted);
+	text-align: right;
+	white-space: nowrap;
+	vertical-align: middle;
 
-  /* 背景色はJavaScriptで動的に設定 */
+	/* 背景色はJavaScriptで動的に設定 */
 }
 
 /* テーブル */
 .synano table {
-  display: table;
-  border-collapse: collapse;
+	display: table;
+	border-collapse: collapse;
 
-  width: 100%;
+	width: 100%;
 }
 
 /* コードの td */
 .synano .hljs-ln-code {
-  padding-right: var(--_space-16) !important;
+	padding-right: var(--_space-16) !important;
 }
 
 /* ヘッダーあり（:before疑似要素で表示） */
 .synano.has-header::before {
-  content: attr(data-header);
+	content: attr(data-header);
 
-  position: absolute;
-  top: var(--_space-12);
-  left: var(--_space-16);
+	position: absolute;
+	top: var(--_space-12);
+	left: var(--_space-16);
 
-  display: block;
+	display: block;
 
-  font-family: var(--_font-mono);
-  font-size: var(--_text-xs);
-  color: var(--_color-text-muted);
-  letter-spacing: 0.02em;
+	font-family: var(--_font-mono);
+	font-size: var(--_text-xs);
+	color: var(--_color-text-muted);
+	letter-spacing: 0.02em;
 }
 
 .synano.has-header code {
-  /* padding-top: 2.5rem; */
-  padding-top: var(--_space-48);
+
+	/* padding-top: 2.5rem; */
+	padding-top: var(--_space-48);
 }
 
 .synano.has-line-numbers code {
-  padding-inline: 0;
+	padding-inline: 0;
 }
 
 /* ==================== コピーボタン ==================== */
 .synano-copy-button {
-  cursor: pointer;
+	cursor: pointer;
 
-  position: absolute;
-  z-index: 10;
-  top: var(--_space-8);
-  right: var(--_space-12);
+	position: absolute;
+	z-index: 10;
+	top: var(--_space-8);
+	right: var(--_space-12);
 
-  display: inline-flex;
-  gap: var(--_space-8);
-  align-items: center;
+	display: inline-flex;
+	gap: var(--_space-8);
+	align-items: center;
 
-  padding: 0.375rem var(--_space-12);
-  border: var(--_border-thin) solid transparent;
-  border-radius: var(--_radius-md);
+	padding: 0.375rem var(--_space-12);
+	border: var(--_border-thin) solid transparent;
+	border-radius: var(--_radius-md);
 
-  font-size: var(--_text-xs);
-  line-height: var(--_leading-none);
-  color: var(--_color-text-muted);
+	font-size: var(--_text-xs);
+	line-height: var(--_leading-none);
+	color: var(--_color-text-muted);
 
-  appearance: none;
-  opacity: 0;
-  background-color: transparent;
-  backdrop-filter: blur(5px);
+	appearance: none;
+	opacity: 0;
+	background-color: transparent;
+	backdrop-filter: blur(5px);
 
-  transition: var(--_duration-base) var(--_ease-out);
+	transition: var(--_duration-base) var(--_ease-out);
 
-  /* 色はJavaScriptで動的に設定 */
+	/* 色はJavaScriptで動的に設定 */
 
-  & svg {
-    display: block;
-    flex-shrink: 0;
+	svg {
+		display: block;
+		flex-shrink: 0;
 
-    /* 他テーマの svg グローバル指定に潰されないようにサイズを固定 */
-    width: 14px;
-    height: 14px;
-  }
+		/* 他テーマの svg グローバル指定に潰されないようにサイズを固定 */
+		width: 14px;
+		height: 14px;
+	}
 
-  /* テーマ側の svg { fill: currentColor; } などに上書きされないようガード */
-  & svg rect,
-  & svg path {
-    fill: none !important;
-    stroke: var(--_color-text-muted) !important;
-  }
-}
-
-.synano:hover .synano-copy-button {
-  opacity: 1;
+	/* テーマ側の svg { fill: currentColor; } などに上書きされないようガード */
+	svg rect,
+	svg path {
+		fill: none !important;
+		stroke: var(--_color-text-muted) !important;
+	}
 }
 
 .synano-copy-button:hover {
-  transform: scale(1.05);
+	transform: scale(1.05);
 
-  background-color: var(--hover-bg-color, rgb(255 255 255 / 10%));
+	background-color: var(--hover-bg-color, rgb(255 255 255 / 10%));
+}
+
+/* コードブロックにホバーしたときだけボタンを出す。
+   上の :hover とは設定するプロパティが重ならないため順序は入れ替え可能
+   （no-descending-specificity を満たすためこちらを後ろに置く） */
+.synano:hover .synano-copy-button {
+	opacity: 1;
 }
 
 .synano-copy-button.copied {
-  color: var(--_color-success);
+	color: var(--_color-success);
 }
 
 /* ==================== レスポンシブ対応 ==================== */
 @media (width <= 768px) {
-  pre code.hljs {
-    font-size: var(--_text-sm);
-  }
 
-  /* モバイルでは常に表示 */
-  .synano-copy-button {
-    opacity: 1;
-  }
+	pre code.hljs {
+		font-size: var(--_text-sm);
+	}
+
+	/* モバイルでは常に表示 */
+	.synano-copy-button {
+		opacity: 1;
+	}
 }

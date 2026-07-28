@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<ruleset name="Syntax Highlight Nano">
+	<description>WordPress Coding Standards for Syntax Highlight Nano</description>
+
+	<file>.</file>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/build/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<!-- git worktree 内にプラグイン一式の複製があるため二重走査を避ける -->
+	<exclude-pattern>*/.claude/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="parallel" value="8"/>
+	<arg name="cache" value=".phpcs-cache"/>
+	<arg name="colors"/>
+	<arg value="ps"/>
+
+	<rule ref="WordPress">
+		<!-- コメントは日本語で書くため、英文の句読点を前提とした整形ルールは適用しない -->
+		<exclude name="Squiz.Commenting.InlineComment.InvalidEndChar"/>
+		<exclude name="Squiz.Commenting.FileComment.SpacingAfterOpen"/>
+		<!-- 「.で終われ」「大文字で始めろ」も日本語では満たしようがない -->
+		<exclude name="Squiz.Commenting.FunctionComment.ParamCommentFullStop"/>
+		<exclude name="Generic.Commenting.DocComment.LongNotCapital"/>
+		<!-- 日本語コメントに type="module" 等のコード片が入ると
+		     コメントアウトされたコードと誤判定されるため -->
+		<exclude name="Squiz.PHP.CommentedOutCode.Found"/>
+		<!-- docblock の @param / @package は必須としない -->
+		<exclude name="Squiz.Commenting.FunctionComment.MissingParamTag"/>
+		<exclude name="Squiz.Commenting.FileComment.MissingPackageTag"/>
+		<!-- クラス1ファイル構成のため WP のファイル名規約は適用しない -->
+		<exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
+		<!-- 配列の => 揃えは強制しない -->
+		<exclude name="WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned"/>
+	</rule>
+</ruleset>

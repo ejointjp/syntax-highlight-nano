@@ -1,5 +1,5 @@
 .wp-block-code {
-  padding: var(--space-16, 1rem);
-  border: var(--border-thin, 1px) solid var(--color-border, rgb(224 224 224));
-  border-radius: var(--radius-md, 0.5rem);
+	padding: var(--space-16, 1rem);
+	border: var(--border-thin, 1px) solid var(--color-border, rgb(224 224 224));
+	border-radius: var(--radius-md, 0.5rem);
 }
