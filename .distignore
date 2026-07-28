@@ -11,7 +11,7 @@ vendor/
 package.json
 pnpm-lock.yaml
 pnpm-workspace.yaml
-vite.config.js
+webpack.config.js
 .phpcs.xml.dist
 .phpcs-cache
 readme-ja.txt

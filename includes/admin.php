@@ -103,12 +103,15 @@ class Synano_Admin {
 			return;
 		}
 
+		// wp-scripts が生成する依存情報
+		$asset = require SYNANO_PATH . 'build/admin.asset.php';
+
 		// 管理画面用のJavaScript
 		wp_enqueue_script(
 			'synano-admin',
-			SYNANO_URL . 'dist/admin.js',
-			array(),
-			SYNANO_VERSION,
+			SYNANO_URL . 'build/admin.js',
+			$asset['dependencies'],
+			$asset['version'],
 			true
 		);
 

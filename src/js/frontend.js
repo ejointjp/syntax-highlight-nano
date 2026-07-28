@@ -6,6 +6,9 @@
  */
 import hljs from 'highlight.js/lib/core';
 
+// webpack が build/frontend.css として抽出する（実行時には注入されない）
+import '../css/frontend.css';
+
 // WordPress i18n グローバル変数を使用
 const { __ } = wp.i18n;
 

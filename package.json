@@ -2,12 +2,11 @@
   "name": "syntax-highlight-nano",
   "version": "1.0.0",
   "description": "モダンなシンタックスハイライト機能をWordPress標準のcodeブロックに追加します",
-  "type": "module",
   "scripts": {
-    "dev": "vite build --watch",
-    "build": "vite build",
+    "start": "wp-scripts start",
+    "build": "wp-scripts build",
     "format": "wp-scripts format src",
-    "lint:js": "wp-scripts lint-js src vite.config.js",
+    "lint:js": "wp-scripts lint-js src webpack.config.js",
     "lint:css": "wp-scripts lint-style \"src/css/*.css\"",
     "lint:php": "phpcs",
     "format:php": "phpcbf",
@@ -18,7 +17,7 @@
   },
   "devDependencies": {
     "@wordpress/scripts": "^33.0.0",
-    "vite": "^5.0.0"
+    "copy-webpack-plugin": "^10.2.0"
   },
   "keywords": [
     "wordpress",

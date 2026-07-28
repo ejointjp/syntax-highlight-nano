@@ -221,7 +221,8 @@ document.addEventListener( 'DOMContentLoaded', function () {
 		// 新しいテーマCSSを読み込み（ローカルファイルを使用）
 		const link = document.createElement( 'link' );
 		link.rel = 'stylesheet';
-		link.href = synanoAdmin.pluginUrl + 'dist/themes/' + themeName + '.css';
+		link.href =
+			synanoAdmin.pluginUrl + 'build/themes/' + themeName + '.css';
 		link.setAttribute( 'data-preview-theme', themeName );
 		document.head.appendChild( link );
 	}
