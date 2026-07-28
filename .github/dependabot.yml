@@ -1,0 +1,25 @@
+version: 2
+
+updates:
+  # GitHub Actions のバージョン追従。
+  # deploy.yml は タグ push でしか動かないため、action が古いことに
+  # リリース当日まで気づけない。ここで PR として可視化する。
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: ci
+    labels:
+      - dependencies
+    # 1件ずつ PR が立つとレビューが分散するのでまとめる
+    groups:
+      actions:
+        patterns:
+          - '*'
+
+# npm (pnpm) は意図的に対象外。
+# wp-scripts の依存ツリーが巨大で pnpm-lock.yaml の差分が毎回数万行になり、
+# レビューが成立しない。ビルド依存は必要なときに意図的に上げる。

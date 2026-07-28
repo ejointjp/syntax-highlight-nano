@@ -1,0 +1,70 @@
+name: CI
+
+# deploy.yml はタグ push でしか動かないため、そこだけに頼ると
+# workflow やビルドの不備がバージョンを1つ消費するまで発覚しない。
+# 通常の push / PR で lint とビルドを通し、タグを打つ前に検出する。
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+# 同じブランチで連続 push したときに古い実行を打ち切る（private リポジトリの実行時間の節約）
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-build:
+    name: Lint and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # ---- JS / CSS / ビルド ----
+      # バージョンは deploy.yml と必ず揃えること。ここがずれると
+      # CI は通るのにリリース時だけ落ちる、という最悪の状態になる。
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Lint JS
+        run: pnpm run lint:js
+
+      - name: Lint CSS
+        run: pnpm run lint:css
+
+      - name: Build
+        run: pnpm run build
+
+      # ---- PHP ----
+      # ローカルは phpcs をグローバル1本で運用している（プロジェクトに
+      # composer.json を置かない方針）ため、CI でも composer global で入れる。
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+
+      # composer のグローバル領域はワークスペース外に置く。
+      # .phpcs.xml.dist が <file>.</file> なので、ワークスペース内に入れると
+      # phpcs が WPCS 自身のソースまで走査対象に含めてしまう。
+      - name: Install PHP_CodeSniffer and WPCS
+        run: |
+          composer global config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction --no-progress \
+            squizlabs/php_codesniffer:^3.13 \
+            wp-coding-standards/wpcs:^3.4
+          echo "$(composer config --global home)/vendor/bin" >> "$GITHUB_PATH"
+
+      - name: Lint PHP
+        run: phpcs
