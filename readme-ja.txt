@@ -4,7 +4,7 @@ Tags: シンタックスハイライト, コードブロック, グーテンベ�
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,14 @@ JavaScript、TypeScript、PHP、Python、Ruby、Java、C#、C++、C、Go、Rust�
 4. 言語選択とカスタマイズオプション付きのブロック設定パネル
 
 == Changelog ==
+
+= 1.1.4 =
+* バグ修正：行番号・ヘッダー・コピーボタンの色を、サイトのテーマではなく設定画面で選んだ highlight.js テーマ基準に変更しました。「ライトなサイト + ダークなコードテーマ」の組み合わせで文字が背景に沈む問題が解消されます。
+* バグ修正：コピー成功時のチェックマークの色が反映されない問題を修正しました。
+* ビルド：ビルド環境を @wordpress/scripts に移行しました。
+
+= 1.1.3 =
+* スタイル：haku2 デザイントークンに準拠した CSS カスタムプロパティに移行しました。
 
 = 1.1.2 =
 * バグ修正：PHP 8.1以上の環境で、コードブロック保存時に発生する500エラー（未定義のオプションキーによるTypeError）を修正しました。
