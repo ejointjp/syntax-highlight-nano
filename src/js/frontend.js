@@ -278,26 +278,31 @@ function updateLineNumbersBackground(
 		lineNumber.style.backgroundColor = backgroundColor;
 	} );
 
-	// コピーボタンの色も更新
-	updateCopyButtonColors( preElement, backgroundColor );
+	// 枠まわり（行番号・ヘッダー・コピーボタン）の色も更新
+	updateChromeColors( preElement, backgroundColor );
 }
 
 /**
- * コピーボタンの色を背景色に応じて調整
+ * 枠まわり（行番号・ヘッダー・コピーボタン）の色を背景色に応じて調整
+ *
+ * コードブロックの明暗は設定画面で選んだhighlight.jsテーマで決まり、
+ * サイトの <html data-theme> とは独立している。そのため design-system の
+ * --color-* ではなく、実際のコード背景の輝度から色を決めて
+ * --synano-chrome-color としてCSSに渡す。
+ *
+ * 色の適用はすべてCSS側に任せ、ここではカスタムプロパティを渡すだけにする。
+ * インラインスタイルで直接色を塗ると .synano-copy-button.copied のような
+ * クラス指定に必ず勝ってしまい、コピー成功時の色が反映されなくなるため。
+ *
  * @param {Element} preElement      pre要素
  * @param {string}  backgroundColor 背景色
  */
-function updateCopyButtonColors( preElement, backgroundColor ) {
-	const copyButton = preElement.querySelector( '.synano-copy-button' );
-	if ( ! copyButton ) {
-		return;
-	}
-
-	const textColor = getContrastTextColor( backgroundColor );
-
-	// コピーボタンの色を設定
-	copyButton.style.color = textColor;
-	copyButton.style.borderColor = textColor + '20'; // 40%透明度
+function updateChromeColors( preElement, backgroundColor ) {
+	// pre に付けると子要素（行番号・ヘッダーの:before・コピーボタン）に継承される
+	preElement.style.setProperty(
+		'--synano-chrome-color',
+		getContrastTextColor( backgroundColor )
+	);
 }
 
 /**

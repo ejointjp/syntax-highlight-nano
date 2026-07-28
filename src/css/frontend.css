@@ -1,9 +1,15 @@
 /* =============================================================================
    Syntax Highlight Nano - Front-end styles
    -----------------------------------------------------------------------------
-   haku2 の design-system tokens.css のセマンティックトークンに準拠。
-   コード表示固有の色（行番号・コピーボタン等）はテーマ依存のため
-   haku2 トークンではなく固有値のまま維持する。
+   余白・角丸・タイポグラフィは haku2 の design-system tokens.css の
+   セマンティックトークンに準拠する。
+
+   ただし色は別扱い。コードブロックの明暗を決めるのは設定画面で選んだ
+   highlight.js テーマ（github-dark など）であって、サイトの
+   <html data-theme> ではない。design-system の --color-* を使うと
+   「ライトなサイト + ダークなコードテーマ」で文字が背景に沈むため、
+   行番号・ヘッダー・コピーボタンの色は --synano-chrome-color
+   （frontend.js がコードの背景輝度から算出して pre に付与）を使う。
    -------------------------------------------------------------------------- */
 
 :where(.synano) {
@@ -20,8 +26,13 @@
 	--_space-16: var(--space-16, 1rem);
 	--_space-24: var(--space-24, 1.5rem);
 	--_space-48: var(--space-48, 3rem);
-	--_color-text-muted: var(--color-text-muted, oklch(46% 0.01 232deg));
-	--_color-success: var(--color-success, oklch(67% 0.18 155deg));
+	--_chrome-color: var(--synano-chrome-color, #9f9fa9);
+
+	/* コピー成功時の緑。--_chrome-color と同じ理由で design-system の
+     --color-success には束ねない。この緑が乗るのはコードブロックの背景で、
+     その明暗はサイトの <html data-theme> ではなく highlight.js テーマが
+     決めるため。明度 67% はライト・ダークどちらのコード背景でも読める中間値。 */
+	--_color-success: oklch(67% 0.18 155deg);
 	--_text-xs: var(--text-xs, 0.75rem);
 	--_text-sm: var(--text-sm, 0.875rem);
 	--_leading-snug: var(--leading-snug, 1.5);
@@ -103,7 +114,7 @@
 	padding-left: var(--_space-12);
 
 	font-size: var(--_text-xs);
-	color: var(--_color-text-muted);
+	color: color-mix(in srgb, var(--_chrome-color) 60%, transparent);
 	text-align: right;
 	white-space: nowrap;
 	vertical-align: middle;
@@ -136,13 +147,11 @@
 
 	font-family: var(--_font-mono);
 	font-size: var(--_text-xs);
-	color: var(--_color-text-muted);
+	color: var(--_chrome-color);
 	letter-spacing: 0.02em;
 }
 
 .synano.has-header code {
-
-	/* padding-top: 2.5rem; */
 	padding-top: var(--_space-48);
 }
 
@@ -164,12 +173,14 @@
 	align-items: center;
 
 	padding: 0.375rem var(--_space-12);
-	border: var(--_border-thin) solid transparent;
+	border:
+		var(--_border-thin) solid
+		color-mix(in srgb, var(--_chrome-color) 12.5%, transparent);
 	border-radius: var(--_radius-md);
 
 	font-size: var(--_text-xs);
 	line-height: var(--_leading-none);
-	color: var(--_color-text-muted);
+	color: var(--_chrome-color);
 
 	appearance: none;
 	opacity: 0;
@@ -177,8 +188,6 @@
 	backdrop-filter: blur(5px);
 
 	transition: var(--_duration-base) var(--_ease-out);
-
-	/* 色はJavaScriptで動的に設定 */
 
 	svg {
 		display: block;
@@ -189,11 +198,13 @@
 		height: 14px;
 	}
 
-	/* テーマ側の svg { fill: currentColor; } などに上書きされないようガード */
+	/* テーマ側の svg { fill: currentColor; } などに上書きされないようガード。
+     stroke は currentColor にして、通常時はボタンの色（--_chrome-color）、
+     コピー成功時は .copied svg で上書きした緑に追従させる */
 	svg rect,
 	svg path {
 		fill: none !important;
-		stroke: var(--_color-text-muted) !important;
+		stroke: currentcolor !important;
 	}
 }
 
@@ -210,7 +221,11 @@
 	opacity: 1;
 }
 
-.synano-copy-button.copied {
+/* コピー成功時はチェックマークだけ緑にし、ラベルは通常色のまま残す。
+   stroke を直接塗らず svg の color を変えているのは、上の
+   stroke: currentcolor !important に追従させて !important の
+   上書き合戦を避けるため。 */
+.synano-copy-button.copied svg {
 	color: var(--_color-success);
 }
 
