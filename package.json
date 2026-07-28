@@ -1,6 +1,6 @@
 {
   "name": "syntax-highlight-nano",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "モダンなシンタックスハイライト機能をWordPress標準のcodeブロックに追加します",
   "scripts": {
     "start": "wp-scripts start",

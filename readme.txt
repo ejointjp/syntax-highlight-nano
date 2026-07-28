@@ -2,9 +2,9 @@
 Contributors: ejointjp
 Tags: syntax highlighting, code block, gutenberg, highlight.js, code
 Requires at least: 6.0
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,9 @@ Yes. You can override the default styles by adding custom CSS to your theme's `s
 4. Block settings panel with language selection and customization options.
 
 == Changelog ==
+
+= 1.1.5 =
+* Tested up to WordPress 7.0.
 
 = 1.1.4 =
 * Bug fix: Line numbers, header, and copy button now take their color from the selected highlight.js theme instead of the site theme, so they stay readable when a dark code theme is used on a light site (and vice versa).

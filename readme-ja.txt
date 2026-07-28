@@ -2,9 +2,9 @@
 Contributors: ejointjp
 Tags: シンタックスハイライト, コードブロック, グーテンベルク, highlight.js, コード
 Requires at least: 6.0
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,9 @@ JavaScript、TypeScript、PHP、Python、Ruby、Java、C#、C++、C、Go、Rust�
 4. 言語選択とカスタマイズオプション付きのブロック設定パネル
 
 == Changelog ==
+
+= 1.1.5 =
+* WordPress 7.0 で動作確認しました。
 
 = 1.1.4 =
 * バグ修正：行番号・ヘッダー・コピーボタンの色を、サイトのテーマではなく設定画面で選んだ highlight.js テーマ基準に変更しました。「ライトなサイト + ダークなコードテーマ」の組み合わせで文字が背景に沈む問題が解消されます。
