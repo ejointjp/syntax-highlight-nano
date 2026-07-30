@@ -1,6 +1,8 @@
 {
   "name": "syntax-highlight-nano",
   "version": "1.1.5",
+  "private": true,
+  "packageManager": "pnpm@11.17.0",
   "description": "モダンなシンタックスハイライト機能をWordPress標準のcodeブロックに追加します",
   "scripts": {
     "start": "wp-scripts start",
@@ -25,6 +27,6 @@
     "syntax-highlight",
     "code-block"
   ],
-  "author": "Your Name",
+  "author": "Takashi Fujisaki",
   "license": "GPL-2.0-or-later"
 }
