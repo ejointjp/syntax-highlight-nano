@@ -14,6 +14,9 @@ vendor/
 # phpcs cache
 .phpcs-cache
 
+# Claude Code worktrees
+.claude/worktrees/
+
 # IDE files
 .idea/
 *.swp

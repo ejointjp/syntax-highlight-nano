@@ -49,16 +49,22 @@ JS 側へ渡すグローバルも同じ接頭辞に揃える（`synanoDefaults` 
 - `src/js/` — `editor.jsx`（ブロック拡張）/ `frontend.js` / `admin.js`
 - `src/css/` — `editor.css` / `frontend.css` / `themes/*.css`（ハイライトテーマ）
 - `build/` — webpack の出力。**gitignore 済みで、CI が `pnpm build` で生成する**
-- `languages/` — `.pot` と ja の `.po` / `.mo` / `.json`
+- `languages/` — `.pot` と ja の `.po` / `.mo` / `.l10n.php` / `.json`
+- `bin/i18n.sh` — 翻訳カタログの再生成（`pnpm i18n`）。配布物には含めない
 - `readme.txt`（wordpress.org 用）/ `readme-ja.txt`（日本語版。配布物には含めない）
 - 仕様の詳細はコミット済みコードと readme.txt を正とする
 
 ## 開発ルール（プロジェクト固有）
 
 - i18n: **する**（表示文字列はすべて `__()` 系、テキストドメイン `syntax-highlight-nano`）。
-  JS 側の翻訳は `wp_set_script_translations()` 経由なので、文字列を足したら
-  `languages/*.json` の再生成まで行う
+  文字列を足したら **`pnpm i18n` で再生成する。`wp i18n make-pot` を直に叩かないこと。**
+  JS 側は `wp_set_script_translations()` が md5(`build/*.js` の相対パス) で JSON を
+  探すため、make-pot が出す `src/js/*` 参照のままだと丸ごと未翻訳になる。
+  加えて make-json は `admin.js` を `a.js` に化かす（WP-CLI の正規表現バグ）。
+  この 2 つの補正が `bin/i18n.sh` に入っていて、最後に md5 の一致を検証する
 - phpcs の ruleset ファイル名: `.phpcs.xml.dist`
+- **phpcs は `languages/` を除外している。** `.l10n.php` は `wp i18n make-php` の
+  生成物で、走査すると整形ルールだけで 139 件出る（`--fix` をかけないこと）
 - **`lint:css` の対象は `src/css/*.css` だけ。`src/css/themes/` は意図的に外している。**
   テーマ CSS は highlight.js 由来の圧縮済みファイルで、`src/css/**/*.css` に広げると
   整形ルールだけで 826 件出る。`--fix` をかけて上流との差分を作らないこと

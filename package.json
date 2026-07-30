@@ -8,6 +8,7 @@
     "start": "wp-scripts start",
     "build": "wp-scripts build",
     "format": "wp-scripts format src",
+    "i18n": "bash bin/i18n.sh",
     "lint:js": "wp-scripts lint-js src webpack.config.js",
     "lint:css": "wp-scripts lint-style \"src/css/*.css\"",
     "lint:php": "phpcs",

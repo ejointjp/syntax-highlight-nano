@@ -1,14 +1,18 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: syntax-highlight-nano 1.0.0\n"
+"Project-Id-Version: Syntax Highlight Nano 1.1.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/syntax-highlight-"
 "nano\n"
-"POT-Creation-Date: 2025-10-13T17:44:50+00:00\n"
+"POT-Creation-Date: 2026-07-30T04:23:22+00:00\n"
+"PO-Revision-Date: 2026-07-30 13:25+0900\n"
+"Last-Translator: Takashi Fujisaki <ejoint.jp@gmail.com>\n"
+"Language-Team: Japanese <ejoint.jp@gmail.com>\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: syntax-highlight-nano\n"
 
 #. Plugin Name of the plugin
 #: syntax-highlight-nano.php
@@ -25,6 +29,8 @@ msgstr ""
 msgid ""
 "Adds modern syntax highlighting to the core/code block with highlight.js"
 msgstr ""
+"highlight.js で core/code ブロックにモダンなシンタックスハイライトを追加しま"
+"す。"
 
 #. Author of the plugin
 #: syntax-highlight-nano.php
@@ -36,27 +42,27 @@ msgstr ""
 msgid "https://yuiami.jp"
 msgstr ""
 
-#: includes/admin.php:52
+#: includes/admin.php:50
 msgid "Default Settings"
 msgstr "デフォルト設定"
 
-#: includes/admin.php:60
+#: includes/admin.php:58
 msgid "Theme"
 msgstr "テーマ"
 
-#: includes/admin.php:69
+#: includes/admin.php:67
 msgid "Default Language"
 msgstr "デフォルト言語"
 
-#: includes/admin.php:78
+#: includes/admin.php:76
 msgid "Header Settings"
 msgstr "ヘッダー設定"
 
-#: includes/admin.php:87
+#: includes/admin.php:85
 msgid "Line Numbers Settings"
 msgstr "行番号設定"
 
-#: includes/admin.php:132
+#: includes/admin.php:134
 msgid ""
 "This will reset all settings to defaults. This action cannot be undone. "
 "Continue?"
@@ -64,28 +70,28 @@ msgstr ""
 "すべての設定をデフォルト値に戻します。この操作は取り消せません。続行します"
 "か？"
 
-#: includes/admin.php:133 includes/admin.php:360
+#: includes/admin.php:135 includes/admin.php:324
 msgid "Settings have been reset successfully."
 msgstr "設定が正常に初期化されました。"
 
-#: includes/admin.php:134
+#: includes/admin.php:136
 msgid "Failed to reset settings."
 msgstr "設定の初期化に失敗しました。"
 
-#: includes/admin.php:202 includes/admin.php:208 src/js/admin.js:60
+#: includes/admin.php:169 includes/admin.php:175 build/admin.js
 msgid "Reset Settings"
 msgstr "設定を初期化"
 
-#: includes/admin.php:204
+#: includes/admin.php:171
 msgid "Reset all settings to default values. This action cannot be undone."
 msgstr "すべての設定をデフォルト値に戻します。この操作は取り消せません。"
 
-#: includes/admin.php:224
+#: includes/admin.php:191
 msgid "Manage the default options used when creating new code blocks."
 msgstr ""
 "新しいコードブロックを作成する際に使用されるデフォルト設定を管理します。"
 
-#: includes/admin.php:249
+#: includes/admin.php:212
 msgid ""
 "Select the syntax highlighting theme applied to all code blocks. This cannot "
 "be changed per block."
@@ -93,7 +99,7 @@ msgstr ""
 "すべてのコードブロックに適用されるシンタックスハイライトのテーマを選択しま"
 "す。個別ブロックでは変更できません。"
 
-#: includes/admin.php:267
+#: includes/admin.php:230
 msgid ""
 "Select the default programming language for new code blocks. Choose \"Auto "
 "Detect\" to detect language from code automatically."
@@ -101,138 +107,90 @@ msgstr ""
 "新しいコードブロックのデフォルトプログラミング言語を選択します。「自動検出」"
 "を選択すると、コードの内容から自動的に言語を判定します。"
 
-#: includes/admin.php:280
+#: includes/admin.php:243
 msgid "Show header by Default"
 msgstr "デフォルトでヘッダーを表示"
 
-#: includes/admin.php:281
+#: includes/admin.php:244
 msgid "Display the filename or language name above the code block."
 msgstr "ファイル名または言語名をコードブロックの上部に表示します。"
 
-#: includes/admin.php:294
+#: includes/admin.php:257
 msgid "Show line numbers by Default"
 msgstr "デフォルトで行番号を表示"
 
-#: includes/admin.php:295
+#: includes/admin.php:258
 msgid "Display line numbers on the left side of the code block."
 msgstr "コードブロックの左側に行番号を表示します。"
 
-#: syntax-highlight-nano.php:363
-msgid "Settings"
-msgstr "設定"
-
-#: includes/admin.php:342
+#: includes/admin.php:305
 msgid "You do not have permission."
 msgstr "権限がありません。"
 
-#: includes/admin.php:347
+#: includes/admin.php:311
 msgid "Security check failed."
 msgstr "セキュリティチェックに失敗しました。"
 
-#: includes/admin.php:480
-msgid "Popular Themes"
-msgstr "人気のテーマ"
-
-#: includes/admin.php:484
-msgid "Other Themes"
-msgstr "その他のテーマ"
-
-#: includes/admin.php:513 src/js/editor.jsx:14 dist/editor.js:14
+#: includes/admin.php:410 build/editor.js
 msgid "Auto Detect"
 msgstr "自動検出"
 
-#: src/js/admin.js:24
-msgid "Resetting..."
-msgstr "初期化中..."
+#: syntax-highlight-nano.php:378
+msgid "Settings"
+msgstr "設定"
 
-#: src/js/admin.js:80
+#: build/admin.js
+msgid "Resetting…"
+msgstr "初期化中…"
+
+#: build/admin.js
 msgid "Dismiss this notice"
 msgstr "この通知を非表示"
 
-#: src/js/editor.jsx:101 dist/editor.js:101
+#: build/editor.js
 msgid "Syntax Highlight Settings"
 msgstr "シンタックスハイライト設定"
 
-#: src/js/editor.jsx:105 dist/editor.js:105
+#: build/editor.js
 msgid "Language"
 msgstr "言語"
 
-#: src/js/editor.jsx:109 dist/editor.js:109
+#: build/editor.js
 msgid "Select the language of your code. Auto will detect automatically."
 msgstr "コードの言語を選択します。autoの場合は自動検出されます。"
 
-#: src/js/editor.jsx:115 dist/editor.js:115
+#: build/editor.js
 msgid "Filename"
 msgstr "ファイル名"
 
-#: src/js/editor.jsx:118 dist/editor.js:118
+#: build/editor.js
 msgid "If set, the filename will be shown in the header."
 msgstr "ファイル名を入力すると、コードブロックのヘッダーに表示されます。"
 
-#: src/js/editor.jsx:125 dist/editor.js:125
+#: build/editor.js
 msgid "Show Header"
 msgstr "ヘッダーを表示"
 
-#: src/js/editor.jsx:128 dist/editor.js:128
+#: build/editor.js
 msgid "Display filename or language name."
 msgstr "ファイル名または言語名を表示します。"
 
-#: src/js/editor.jsx:134 dist/editor.js:134
+#: build/editor.js
 msgid "Show Line Numbers"
 msgstr "行番号を表示"
 
-#: src/js/frontend.js:127 src/js/frontend.js:157 src/js/frontend.js:164
+#: build/frontend.js
 msgid "Copy"
 msgstr "コピー"
 
-#: src/js/frontend.js:128
+#: build/frontend.js
 msgid "Copy code to clipboard"
 msgstr "コードをクリップボードにコピー"
 
-#: src/js/frontend.js:152
+#: build/frontend.js
 msgid "Copied!"
 msgstr "コピーしました!"
 
-#: src/js/frontend.js:162
+#: build/frontend.js
 msgid "Failed"
 msgstr "失敗"
-
-#~ msgid "Syntax Highlight Nano Settings"
-#~ msgstr "Syntax Highlight Nano 設定"
-
-#~ msgid "Default Theme"
-#~ msgstr "デフォルトテーマ"
-
-#~ msgid "Default Programming Language"
-#~ msgstr "デフォルトプログラミング言語"
-
-#~ msgid "Show Header by Default"
-#~ msgstr "デフォルトヘッダー表示"
-
-#~ msgid "Show Line Numbers by Default"
-#~ msgstr "デフォルト行番号表示"
-
-#~ msgid ""
-#~ "Change the default options when creating new code blocks. Theme can be "
-#~ "changed only on this settings page, not per block."
-#~ msgstr ""
-#~ "新しいコードブロックを作成する際のデフォルト設定を変更できます。テーマは設"
-#~ "定画面でのみ管理され、個別ブロックでは変更できません。"
-
-#~ msgid "Current Settings (for debug)"
-#~ msgstr "現在の設定値（デバッグ用）"
-
-#~ msgid "You can check the currently saved settings."
-#~ msgstr "現在保存されている設定値を確認できます。"
-
-#~ msgid "Show header"
-#~ msgstr "ヘッダーを表示する"
-
-#~ msgid "Show line numbers"
-#~ msgstr "行番号を表示する"
-
-#~ msgid "Settings saved successfully."
-#~ msgstr "設定が正常に保存されました。"
-
-#~ msgid "Programming Language"
-#~ msgstr "プログラミング言語"

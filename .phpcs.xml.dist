@@ -8,6 +8,8 @@
 	<exclude-pattern>*/vendor/*</exclude-pattern>
 	<!-- git worktree 内にプラグイン一式の複製があるため二重走査を避ける -->
 	<exclude-pattern>*/.claude/*</exclude-pattern>
+	<!-- wp i18n make-php の生成物。整形して上流と差分を作らない -->
+	<exclude-pattern>*/languages/*</exclude-pattern>
 
 	<arg name="extensions" value="php"/>
 	<arg name="parallel" value="8"/>
