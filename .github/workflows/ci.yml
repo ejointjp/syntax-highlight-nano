@@ -19,16 +19,16 @@ jobs:
     name: Lint and build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # ---- JS / CSS / ビルド ----
       # pnpm のバージョンは package.json の packageManager に解決させる
       # （ローカルと確実に揃い、deploy.yml との二重管理も無くなる）。
       # version: を併記すると "Multiple versions of pnpm specified" で必ず落ちる。
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: 'pnpm'
