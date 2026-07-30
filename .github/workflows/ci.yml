@@ -22,11 +22,10 @@ jobs:
       - uses: actions/checkout@v4
 
       # ---- JS / CSS / ビルド ----
-      # バージョンは deploy.yml と必ず揃えること。ここがずれると
-      # CI は通るのにリリース時だけ落ちる、という最悪の状態になる。
+      # pnpm のバージョンは package.json の packageManager に解決させる
+      # （ローカルと確実に揃い、deploy.yml との二重管理も無くなる）。
+      # version: を併記すると "Multiple versions of pnpm specified" で必ず落ちる。
       - uses: pnpm/action-setup@v4
-        with:
-          version: 11
 
       - name: Setup Node.js
         uses: actions/setup-node@v4

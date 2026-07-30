@@ -11,9 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # pnpm のバージョンは package.json の packageManager に解決させる。
+      # version: を併記すると "Multiple versions of pnpm specified" で必ず落ちる。
       - uses: pnpm/action-setup@v4
-        with:
-          version: 11
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
