@@ -4,7 +4,7 @@ Tags: シンタックスハイライト, コードブロック, グーテンベ�
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,11 @@ JavaScript、TypeScript、PHP、Python、Ruby、Java、C#、C++、C、Go、Rust�
 4. 言語選択とカスタマイズオプション付きのブロック設定パネル
 
 == Changelog ==
+
+= 1.1.6 =
+* バグ修正：翻訳カタログがビルド後のスクリプトと対応しておらず、ブロックエディターと設定画面の文字列が日本語環境でも英語のまま表示されていた問題を修正しました。
+* 改善：PHP 形式の翻訳ファイル（.l10n.php）を同梱し、WordPress 6.5 以降で翻訳の読み込みが速くなりました。
+* 改善：開発用ファイルとスクリーンショット画像を配布パッケージから除外し、ダウンロードサイズを約 500KB 削減しました。
 
 = 1.1.5 =
 * WordPress 7.0 で動作確認しました。

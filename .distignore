@@ -2,9 +2,13 @@
 .cursor/
 .vscode/
 .git
+.gitattributes
 .github/
 .gitignore
 .distignore
+.editorconfig
+.wordpress-org/
+CLAUDE.md
 bin/
 node_modules/
 src/
