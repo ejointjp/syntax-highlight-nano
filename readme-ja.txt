@@ -2,9 +2,9 @@
 Contributors: ejointjp
 Tags: シンタックスハイライト, コードブロック, グーテンベルク, highlight.js, コード
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.6
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,6 +69,10 @@ JavaScript、TypeScript、PHP、Python、Ruby、Java、C#、C++、C、Go、Rust�
 4. 言語選択とカスタマイズオプション付きのブロック設定パネル
 
 == Changelog ==
+
+= 1.2.0 =
+* 新機能：カラーテーマにSolarized Light・Solarized Dark・Catppuccin Latte・Catppuccin Mochaの4種類を追加しました。「設定」>「Syntax Highlight Nano」から選べます。
+* WordPress 7.1での動作を確認しました。
 
 = 1.1.6 =
 * バグ修正：翻訳カタログがビルド後のスクリプトと対応しておらず、ブロックエディターと設定画面の文字列が日本語環境でも英語のまま表示されていた問題を修正しました。

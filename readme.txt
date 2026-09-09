@@ -2,9 +2,9 @@
 Contributors: ejointjp
 Tags: syntax highlighting, code block, gutenberg, highlight.js, code
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.6
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,6 +69,10 @@ Yes. You can override the default styles by adding custom CSS to your theme's `s
 4. Block settings panel with language selection and customization options.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: Four color themes added: Solarized Light, Solarized Dark, Catppuccin Latte, and Catppuccin Mocha. Pick one under Settings > Syntax Highlight Nano.
+* Tested up to WordPress 7.1.
 
 = 1.1.6 =
 * Bug fix: Translations for the block editor and the settings screen were never applied on non-English sites, because the translation catalogs did not match the built scripts. Japanese now displays correctly.
