@@ -365,7 +365,7 @@ class Synano_Admin {
 	 */
 	private function get_available_themes() {
 		// キャッシュキー
-		$cache_key = 'synano_v1_themes_' . get_locale();
+		$cache_key = 'synano_v2_themes_' . get_locale();
 
 		// キャッシュから取得を試行
 		$cached_themes = get_transient( $cache_key );
@@ -373,14 +373,18 @@ class Synano_Admin {
 			return $cached_themes;
 		}
 
-		// 精選されたテーマ（6個）
+		// 精選されたテーマ（10個）。ライト5種・ダーク5種
 		$themes = array(
-			'default'       => 'Default',
-			'github'        => 'GitHub',
-			'github-dark'   => 'GitHub Dark',
-			'monokai'       => 'Monokai',
-			'vs'            => 'Visual Studio',
-			'atom-one-dark' => 'Atom One Dark',
+			'default'          => 'Default',
+			'github'           => 'GitHub',
+			'github-dark'      => 'GitHub Dark',
+			'monokai'          => 'Monokai',
+			'vs'               => 'Visual Studio',
+			'atom-one-dark'    => 'Atom One Dark',
+			'solarized-light'  => 'Solarized Light',
+			'solarized-dark'   => 'Solarized Dark',
+			'catppuccin-latte' => 'Catppuccin Latte',
+			'catppuccin-mocha' => 'Catppuccin Mocha',
 		);
 
 		// キャッシュに保存（24時間）
@@ -461,7 +465,7 @@ class Synano_Admin {
 		}
 
 		foreach ( $locales as $locale ) {
-			delete_transient( 'synano_v1_themes_' . $locale );
+			delete_transient( 'synano_v2_themes_' . $locale );
 			delete_transient( 'synano_v1_languages_' . $locale );
 		}
 	}

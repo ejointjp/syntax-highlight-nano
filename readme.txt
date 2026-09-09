@@ -22,6 +22,7 @@ This plugin is built on top of **highlight.js**, ensuring accurate and performan
 * **Customizable header**: Optionally display a header above the code block with a filename or language name.
 * **Line numbers**: Toggle line numbers on or off to improve code readability.
 * **Copy to clipboard button**: A convenient button appears on hover, allowing users to copy the code with a single click.
+* **10 color themes**: Choose from light and dark themes including GitHub, Monokai, Solarized, and Catppuccin.
 * **Lightweight and performant**: Uses highlight.js for efficient, optimized syntax highlighting.
 * **WordPress best practices**: Built following WordPress development standards.
 
@@ -138,6 +139,10 @@ This plugin does not collect any personal data. It does not set cookies or conne
 This plugin uses highlight.js (BSD 3‑Clause License).
 Copyright (c) 2006, Ivan Sagalaev
 https://github.com/highlightjs/highlight.js
+
+The Catppuccin themes are based on @catppuccin/highlightjs (MIT License).
+Copyright (c) 2021 Catppuccin
+https://github.com/catppuccin/highlightjs
 
 == Support ==
 

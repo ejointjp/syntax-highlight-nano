@@ -22,6 +22,7 @@ Gutenbergとシームレスに統合され、エディタとフロントエン�
 * **カスタマイズ可能なヘッダー**: コードブロックの上部にファイル名や言語名を表示できます。
 * **行番号**: コードの可読性を向上させる行番号の表示/非表示を簡単に切り替えできます。
 * **クリップボードにコピーボタン**: ホバー時に表示される便利なボタンでワンクリックでコードをコピーできます。
+* **10種類のカラーテーマ**: GitHub・Monokai・Solarized・Catppuccinなど、ライト・ダーク両方のテーマから選べます。
 * **軽量で高性能**: highlight.jsを使用した効率的なハイライトで最適化されています。
 * **WordPressベストプラクティス**: WordPress開発標準に従って構築されています。
 
@@ -139,6 +140,10 @@ JavaScript、TypeScript、PHP、Python、Ruby、Java、C#、C++、C、Go、Rust�
 このプラグインはhighlight.js（BSD 3-Clause License）を使用しています
 Copyright (c) 2006, Ivan Sagalaev
 https://github.com/highlightjs/highlight.js
+
+Catppuccinテーマは@catppuccin/highlightjs（MIT License）をもとにしています
+Copyright (c) 2021 Catppuccin
+https://github.com/catppuccin/highlightjs
 
 == Support ==
 
