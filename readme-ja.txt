@@ -4,7 +4,7 @@ Tags: シンタックスハイライト, コードブロック, グーテンベ�
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,6 +69,9 @@ JavaScript、TypeScript、PHP、Python、Ruby、Java、C#、C++、C、Go、Rust�
 4. 言語選択とカスタマイズオプション付きのブロック設定パネル
 
 == Changelog ==
+
+= 1.2.1 =
+* 存在しないリポジトリを指していたサポートリンクを修正しました。サポートはWordPress.orgのサポートフォーラムで受け付けます。
 
 = 1.2.0 =
 * 新機能：カラーテーマにSolarized Light・Solarized Dark・Catppuccin Latte・Catppuccin Mochaの4種類を追加しました。「設定」>「Syntax Highlight Nano」から選べます。
@@ -151,5 +154,4 @@ https://github.com/catppuccin/highlightjs
 
 == Support ==
 
-サポート、機能リクエスト、バグ報告については、以下をご覧ください：
-https://github.com/takashifujisaki/syntax-highlight-nano/issues
+サポート、機能リクエスト、バグ報告は、サポートフォーラムへお願いします： https://wordpress.org/support/plugin/syntax-highlight-nano/

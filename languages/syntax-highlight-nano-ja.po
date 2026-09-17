@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Syntax Highlight Nano 1.1.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/syntax-highlight-"
 "nano\n"
-"POT-Creation-Date: 2026-07-30T04:23:22+00:00\n"
+"POT-Creation-Date: 2026-09-17T05:26:27+00:00\n"
 "PO-Revision-Date: 2026-07-30 13:25+0900\n"
 "Last-Translator: Takashi Fujisaki <ejoint.jp@gmail.com>\n"
 "Language-Team: Japanese <ejoint.jp@gmail.com>\n"
@@ -22,7 +22,7 @@ msgstr "Syntax Highlight Nano"
 #. Plugin URI of the plugin
 #: syntax-highlight-nano.php
 msgid "https://wordpress.org/plugins/syntax-highlight-nano"
-msgstr ""
+msgstr "https://wordpress.org/plugins/syntax-highlight-nano"
 
 #. Description of the plugin
 #: syntax-highlight-nano.php
@@ -35,12 +35,12 @@ msgstr ""
 #. Author of the plugin
 #: syntax-highlight-nano.php
 msgid "Takashi Fujisaki"
-msgstr ""
+msgstr "Takashi Fujisaki"
 
 #. Author URI of the plugin
 #: syntax-highlight-nano.php
 msgid "https://yuiami.jp"
-msgstr ""
+msgstr "https://yuiami.jp"
 
 #: includes/admin.php:50
 msgid "Default Settings"
@@ -131,11 +131,11 @@ msgstr "権限がありません。"
 msgid "Security check failed."
 msgstr "セキュリティチェックに失敗しました。"
 
-#: includes/admin.php:410 build/editor.js
+#: includes/admin.php:414 build/editor.js
 msgid "Auto Detect"
 msgstr "自動検出"
 
-#: syntax-highlight-nano.php:378
+#: syntax-highlight-nano.php:381
 msgid "Settings"
 msgstr "設定"
 

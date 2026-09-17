@@ -4,7 +4,7 @@ Tags: syntax highlighting, code block, gutenberg, highlight.js, code
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,9 @@ Yes. You can override the default styles by adding custom CSS to your theme's `s
 
 == Changelog ==
 
+= 1.2.1 =
+* Fixed the support link, which pointed to a repository that does not exist. Support is now handled on the WordPress.org support forum.
+
 = 1.2.0 =
 * New: Four color themes added: Solarized Light, Solarized Dark, Catppuccin Latte, and Catppuccin Mocha. Pick one under Settings > Syntax Highlight Nano.
 * Tested up to WordPress 7.1.
@@ -88,7 +91,7 @@ Yes. You can override the default styles by adding custom CSS to your theme's `s
 * Build: Switched the build pipeline to @wordpress/scripts.
 
 = 1.1.3 =
-* style: haku2 デザイントークンに準拠した CSS カスタムプロパティに移行。
+* Style: Migrated to CSS custom properties based on design tokens.
 
 = 1.1.2 =
 * Bug fix: Resolved 500 fatal error on code block save caused by undefined settings array keys in PHP 8.1+.
@@ -150,5 +153,4 @@ https://github.com/catppuccin/highlightjs
 
 == Support ==
 
-For support, feature requests, and bug reports, please visit:
-https://github.com/takashifujisaki/syntax-highlight-nano/issues
+For support, feature requests, and bug reports, please use the support forum: https://wordpress.org/support/plugin/syntax-highlight-nano/
