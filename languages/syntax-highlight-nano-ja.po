@@ -68,7 +68,7 @@ msgid ""
 "Continue?"
 msgstr ""
 "すべての設定をデフォルト値に戻します。この操作は取り消せません。続行します"
-"か？"
+"か ?"
 
 #: includes/admin.php:135 includes/admin.php:324
 msgid "Settings have been reset successfully."
@@ -157,7 +157,7 @@ msgstr "言語"
 
 #: build/editor.js
 msgid "Select the language of your code. Auto will detect automatically."
-msgstr "コードの言語を選択します。autoの場合は自動検出されます。"
+msgstr "コードの言語を選択します。auto の場合は自動検出されます。"
 
 #: build/editor.js
 msgid "Filename"
@@ -189,7 +189,7 @@ msgstr "コードをクリップボードにコピー"
 
 #: build/frontend.js
 msgid "Copied!"
-msgstr "コピーしました!"
+msgstr "コピーしました !"
 
 #: build/frontend.js
 msgid "Failed"
