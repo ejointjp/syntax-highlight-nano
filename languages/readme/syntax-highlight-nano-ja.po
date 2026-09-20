@@ -1,0 +1,457 @@
+# Translation of Plugins - Syntax Highlight Nano - Stable Readme (latest release) in Japanese
+# This file is distributed under the same license as the Plugins - Syntax Highlight Nano - Stable Readme (latest release) package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Plugins - Syntax Highlight Nano - Stable Readme (latest "
+"release)\n"
+"PO-Revision-Date: +0000\n"
+"Language: ja_JP\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: GlotPress/4.1.0\n"
+
+#. Short description.
+msgid ""
+"Adds modern syntax highlighting to WordPress&#039;s standard code block "
+"using the robust highlight.js library."
+msgstr ""
+"堅牢な highlight.js ライブラリを使って、WordPress 標準のコードブロックにモダ"
+"ンなシンタックスハイライトを追加します。"
+
+#. Plugin name.
+msgid "Syntax Highlight Nano"
+msgstr "Syntax Highlight Nano"
+
+#. Found in description paragraph.
+msgid ""
+"For support, feature requests, and bug reports, please use the support "
+"forum: https://wordpress.org/support/plugin/syntax-highlight-nano/"
+msgstr ""
+"サポート、機能の要望、バグの報告は、サポートフォーラムからお願いします: "
+"https://wordpress.org/support/plugin/syntax-highlight-nano/"
+
+#. Found in description paragraph.
+msgid ""
+"The Catppuccin themes are based on @catppuccin/highlightjs (MIT License).\n"
+"Copyright (c) 2021 Catppuccin\n"
+"https://github.com/catppuccin/highlightjs"
+msgstr ""
+"Catppuccinテーマは@catppuccin/highlightjs（MITライセンス）を基にしていま"
+"す。\n"
+"Copyright (c) 2021 Catppuccin\n"
+"https://github.com/catppuccin/highlightjs"
+
+#. Found in description list item.
+msgid ""
+"<strong>10 color themes</strong>: Choose from light and dark themes "
+"including GitHub, Monokai, Solarized, and Catppuccin."
+msgstr ""
+"<strong>10種類のカラーテーマ</strong>: GitHub、Monokai、Solarized、"
+"Catppuccin など、ライトとダークのテーマから選べます。"
+
+#. Found in description paragraph.
+msgid ""
+"Syntax Highlight Nano adds beautiful, customizable syntax highlighting to "
+"WordPress's core code block.\n"
+"It integrates seamlessly with the Gutenberg editor, providing a consistent "
+"look and feel between the editor and the frontend.\n"
+"Because it extends the existing \"Code\" block, there is no need for a "
+"separate custom block or switching between different block types.\n"
+"This plugin is built on top of <strong>highlight.js</strong>, ensuring "
+"accurate and performant syntax highlighting for a wide variety of languages."
+msgstr ""
+"Syntax Highlight Nanoは、WordPressのコアのコードブロックに、美しくカスタマイ"
+"ズできるシンタックスハイライトを追加します。\n"
+"Gutenbergエディターとなめらかに統合され、エディターとフロント側で一貫した見た"
+"目になります。\n"
+"既存の「コード」ブロックを拡張するため、専用のカスタムブロックを用意したり、"
+"ブロックの種類を切り替えたりする必要はありません。\n"
+"このプラグインは<strong>highlight.js</strong>を土台にしており、幅広い言語で正"
+"確かつ高速なシンタックスハイライトを実現します。"
+
+#. Found in faq paragraph.
+msgid ""
+"Yes. You can override the default styles by adding custom CSS to your "
+"theme's <code>style.css</code> or via the WordPress Customizer. The plugin "
+"uses CSS variables to make theme adjustments easier."
+msgstr ""
+"はい。テーマの <code>style.css</code> や WordPress のカスタマイザーからカスタ"
+"ム CSS を追加すれば、初期のスタイルを上書きできます。テーマの調整をしやすくす"
+"るため、プラグインは CSS 変数を使っています。"
+
+#. Found in faq paragraph.
+msgid ""
+"The plugin is optimized for performance. Highlight.js is only loaded on "
+"pages that contain code blocks, and editor assets are only loaded in the "
+"WordPress admin."
+msgstr ""
+"このプラグインはパフォーマンスを考慮して作られています。highlight.js はコード"
+"ブロックを含むページでのみ読み込まれ、エディター用のアセットは管理画面でのみ"
+"読み込まれます。"
+
+#. Found in faq paragraph.
+msgid ""
+"The plugin uses its own scoped CSS to minimize conflicts with themes. It is "
+"designed to be as non‑intrusive as possible. If you encounter any styling "
+"issues, please report them."
+msgstr ""
+"テーマとの衝突を最小限に抑えるため、このプラグインは独自のスコープ付き CSS を"
+"使っています。できる限り干渉しない設計です。表示の問題が起きた場合は報告して"
+"ください。"
+
+#. Found in faq paragraph.
+msgid ""
+"Yes. This plugin enhances all standard WordPress <code>core/code</code> "
+"blocks. Existing code blocks are automatically highlighted based on your "
+"settings."
+msgstr ""
+"はい。このプラグインは WordPress 標準の <code>core/code</code> ブロックすべて"
+"を拡張します。既存のコードブロックも設定に応じて自動的にハイライトされます。"
+
+#. Found in faq paragraph.
+msgid ""
+"Syntax Highlight Nano supports a wide range of languages including "
+"JavaScript, TypeScript, PHP, Python, Ruby, Java, C#, C++, C, Go, Rust, "
+"Swift, Kotlin, HTML, CSS, SCSS, Less, JSON, XML, YAML, Markdown, SQL, Bash, "
+"Shell, PowerShell, and AppleScript."
+msgstr ""
+"Syntax Highlight Nano は、JavaScript、TypeScript、PHP、Python、Ruby、Java、"
+"C#、C++、C、Go、Rust、Swift、Kotlin、HTML、CSS、SCSS、Less、JSON、XML、YAML、"
+"Markdown、SQL、Bash、Shell、PowerShell、AppleScript など、幅広い言語に対応し"
+"ています。"
+
+#. Found in faq header.
+msgid "Can I customize the styling?"
+msgstr "スタイルをカスタマイズできますか ?"
+
+#. Found in faq header.
+msgid "Does it impact website performance?"
+msgstr "サイトのパフォーマンスに影響しますか ?"
+
+#. Found in faq header.
+msgid "Is it compatible with my theme?"
+msgstr "使っているテーマと干渉しませんか ?"
+
+#. Found in faq header.
+msgid "Will this affect my existing code blocks?"
+msgstr "既存のコードブロックにも影響しますか ?"
+
+#. Found in faq header.
+msgid "What programming languages are supported?"
+msgstr "対応しているプログラミング言語は ?"
+
+#. Found in installation list item.
+msgid ""
+"Click <strong>Install Now</strong>, then click <strong>Activate</strong>."
+msgstr ""
+"<strong>今すぐインストール</strong>をクリックし、続いて<strong>有効化</"
+"strong>をクリックします。"
+
+#. Found in installation list item.
+msgid "Search for \"Syntax Highlight Nano\"."
+msgstr "「Syntax Highlight Nano」を検索します。"
+
+#. Found in installation list item.
+msgid "Go to <strong>Plugins &gt; Add New</strong>."
+msgstr "<strong>プラグイン &gt; 新規追加</strong>を開きます。"
+
+#. Found in installation list item.
+msgid "Log in to your WordPress admin dashboard."
+msgstr "WordPress の管理画面にログインします。"
+
+#. Found in description paragraph.
+msgid ""
+"This plugin uses highlight.js (BSD 3‑Clause License).\n"
+"Copyright (c) 2006, Ivan Sagalaev\n"
+"https://github.com/highlightjs/highlight.js"
+msgstr ""
+"このプラグインはhighlight.js（BSD 3-Clauseライセンス）を使用しています。\n"
+"Copyright (c) 2006, Ivan Sagalaev\n"
+"https://github.com/highlightjs/highlight.js"
+
+#. Found in description paragraph.
+msgid ""
+"This plugin does not collect any personal data. It does not set cookies or "
+"connect to external services. All processing happens locally on your server "
+"and in the user's browser."
+msgstr ""
+"このプラグインは個人データを一切収集しません。Cookie を設定することも、外部"
+"サービスに接続することもありません。処理はすべて、お使いのサーバー内とユー"
+"ザーのブラウザー内で完結します。"
+
+#. Found in description list item.
+msgid "The code block will be automatically highlighted on the frontend."
+msgstr "コードブロックはフロント側で自動的にハイライトされます。"
+
+#. Found in description list item.
+msgid "Toggle line number visibility."
+msgstr "行番号の表示を切り替える。"
+
+#. Found in description list item.
+msgid "Toggle header visibility."
+msgstr "ヘッダーの表示を切り替える。"
+
+#. Found in description list item.
+msgid "Add a filename."
+msgstr "ファイル名を追加する。"
+
+#. Found in description list item.
+msgid "Select a programming language (or leave it for automatic detection)."
+msgstr ""
+"プログラミング言語を選択する (自動検出に任せる場合は未選択のままにします)。"
+
+#. Found in description list item.
+msgid "In the block settings sidebar, you can:"
+msgstr "ブロック設定のサイドバーでは次の操作ができます。"
+
+#. Found in description list item.
+msgid "Enter your code."
+msgstr "コードを入力します。"
+
+#. Found in description list item.
+msgid "In the WordPress editor, add a standard \"Code\" block."
+msgstr "WordPress のエディターで標準の「コード」ブロックを追加します。"
+
+#. Found in description list item.
+msgid "Install and activate the plugin."
+msgstr "プラグインをインストールして有効化します。"
+
+#. Found in description list item.
+msgid ""
+"<strong>WordPress best practices</strong>: Built following WordPress "
+"development standards."
+msgstr ""
+"<strong>WordPress のベストプラクティス</strong>: WordPress の開発標準に沿って"
+"作られています。"
+
+#. Found in description list item.
+msgid ""
+"<strong>Lightweight and performant</strong>: Uses highlight.js for "
+"efficient, optimized syntax highlighting."
+msgstr ""
+"<strong>軽量で高速</strong>: highlight.js を使い、効率よく最適化されたシン"
+"タックスハイライトを実現しています。"
+
+#. Found in description list item.
+msgid ""
+"<strong>Copy to clipboard button</strong>: A convenient button appears on "
+"hover, allowing users to copy the code with a single click."
+msgstr ""
+"<strong>クリップボードへコピーするボタン</strong>: マウスを乗せると現れるボタ"
+"ンで、ワンクリックでコードをコピーできます。"
+
+#. Found in description list item.
+msgid ""
+"<strong>Line numbers</strong>: Toggle line numbers on or off to improve code "
+"readability."
+msgstr ""
+"<strong>行番号</strong>: 行番号の表示・非表示を切り替えて、コードを読みやすく"
+"できます。"
+
+#. Found in description list item.
+msgid ""
+"<strong>Customizable header</strong>: Optionally display a header above the "
+"code block with a filename or language name."
+msgstr ""
+"<strong>カスタマイズできるヘッダー</strong>: コードブロックの上に、ファイル名"
+"や言語名を表示するヘッダーを任意で表示できます。"
+
+#. Found in description list item.
+msgid ""
+"<strong>Automatic language detection</strong>: Intelligently detects the "
+"programming language of your code."
+msgstr ""
+"<strong>言語の自動検出</strong>: コードのプログラミング言語を賢く判別します。"
+
+#. Found in description header.
+msgid "Support"
+msgstr "サポート"
+
+#. Found in description header.
+msgid "Credits"
+msgstr "クレジット"
+
+#. Found in description header.
+msgid "Privacy"
+msgstr "プライバシー"
+
+#. Found in description header.
+msgid "How to Use"
+msgstr "使い方"
+
+#. Found in description header.
+msgid "Features"
+msgstr "機能"
+
+#. Screenshot description.
+msgid "Block settings panel with language selection and customization options."
+msgstr "言語選択とカスタマイズ項目を備えたブロック設定パネル。"
+
+#. Screenshot description.
+msgid "Copy‑to‑clipboard button appearing on hover."
+msgstr "マウスを乗せると現れるクリップボードへコピーするボタン。"
+
+#. Screenshot description.
+msgid "Frontend display with syntax highlighting, header, and line numbers."
+msgstr "シンタックスハイライト、ヘッダー、行番号を適用したフロント側の表示。"
+
+#. Screenshot description.
+msgid "Code block in the WordPress editor with syntax highlight settings."
+msgstr ""
+"シンタックスハイライトの設定を表示した、WordPress エディター内のコードブロッ"
+"ク。"
+
+#. Found in changelog list item.
+msgid "Style: Migrated to CSS custom properties based on design tokens."
+msgstr ""
+"スタイル: デザイントークンに準拠した CSS カスタムプロパティに移行しました。"
+
+#. Found in changelog list item.
+msgid ""
+"Fixed the support link, which pointed to a repository that does not exist. "
+"Support is now handled on the WordPress.org support forum."
+msgstr ""
+"存在しないリポジトリを指していたサポートリンクを修正しました。サポートは "
+"WordPress.org のサポートフォーラムで受け付けます。"
+
+#. Found in changelog list item.
+msgid "Tested up to WordPress 7.1."
+msgstr "WordPress 7.1で動作確認しました。"
+
+#. Found in changelog list item.
+msgid ""
+"New: Four color themes added: Solarized Light, Solarized Dark, Catppuccin "
+"Latte, and Catppuccin Mocha. Pick one under Settings &gt; Syntax Highlight "
+"Nano."
+msgstr ""
+"新機能: Solarized Light、Solarized Dark、Catppuccin Latte、Catppuccin Mocha "
+"の4つのカラーテーマを追加しました。設定 &gt; Syntax Highlight Nano から選べま"
+"す。"
+
+#. Found in changelog list item.
+msgid ""
+"Improvement: Removed development files and screenshot assets from the plugin "
+"package, reducing the download size by about 500 KB."
+msgstr ""
+"改善: 開発用ファイルとスクリーンショット素材をプラグインのパッケージから除外"
+"し、ダウンロードサイズを約500KB 削減しました。"
+
+#. Found in changelog list item.
+msgid ""
+"Improvement: Bundled PHP translation files (.l10n.php) so translations load "
+"faster on WordPress 6.5 and above."
+msgstr ""
+"改善: PHP 形式の翻訳ファイル (.l10n.php) を同梱し、WordPress 6.5以降で翻訳の"
+"読み込みが速くなりました。"
+
+#. Found in changelog list item.
+msgid ""
+"Bug fix: Translations for the block editor and the settings screen were "
+"never applied on non-English sites, because the translation catalogs did not "
+"match the built scripts. Japanese now displays correctly."
+msgstr ""
+"バグ修正: 翻訳カタログがビルド後のスクリプトと一致していなかったため、英語以"
+"外のサイトでブロックエディターと設定画面の翻訳が適用されていませんでした。日"
+"本語が正しく表示されるようになりました。"
+
+#. Found in changelog list item.
+msgid "Build: Switched the build pipeline to @wordpress/scripts."
+msgstr "ビルド: ビルドパイプラインを @wordpress/scripts に切り替えました。"
+
+#. Found in changelog list item.
+msgid ""
+"Bug fix: The checkmark shown after a successful copy is now colored "
+"correctly."
+msgstr ""
+"バグ修正: コピー成功後に表示されるチェックマークの色が正しくなりました。"
+
+#. Found in changelog list item.
+msgid ""
+"Bug fix: Line numbers, header, and copy button now take their color from the "
+"selected highlight.js theme instead of the site theme, so they stay readable "
+"when a dark code theme is used on a light site (and vice versa)."
+msgstr ""
+"バグ修正: 行番号・ヘッダー・コピーボタンの色を、サイトのテーマではなく選択中"
+"の highlight.js テーマから取るようにしました。明るいサイトで暗いコードテーマ"
+"を使った場合 (およびその逆) でも読みやすさが保たれます。"
+
+#. Found in changelog list item.
+msgid "Tested up to WordPress 7.0."
+msgstr "WordPress 7.0で動作確認しました。"
+
+#. Found in changelog list item.
+msgid ""
+"Bug fix: Resolved 500 fatal error on code block save caused by undefined "
+"settings array keys in PHP 8.1+."
+msgstr ""
+"バグ修正: PHP 8.1以降で設定配列のキーが未定義になり、コードブロックの保存時に"
+"500エラーが発生する問題を修正しました。"
+
+#. Found in changelog list item.
+msgid "Update CSS."
+msgstr "CSS を更新しました。"
+
+#. Found in changelog list item.
+msgid "Added support for AppleScript."
+msgstr "AppleScript に対応しました。"
+
+#. Found in changelog list item.
+msgid ""
+"Added syntax highlighting, custom headers, and line numbers to WordPress "
+"code blocks."
+msgstr ""
+"WordPress のコードブロックに、シンタックスハイライト、カスタムヘッダー、行番"
+"号を追加しました。"
+
+#. Found in changelog list item.
+msgid "Initial release of Syntax Highlight Nano."
+msgstr "Syntax Highlight Nano の初回リリース。"
+
+#. Found in changelog list item.
+msgid "Switched to client-side language auto-detection using highlight.js."
+msgstr "highlight.js を使ったクライアント側での言語自動検出に切り替えました。"
+
+#. Found in changelog list item.
+msgid "Improved CSS for better integration and responsive behavior."
+msgstr ""
+"テーマとの馴染みとレスポンシブな挙動を改善するため、CSS を改良しました。"
+
+#. Found in changelog list item.
+msgid ""
+"Optimized the frontend HTML structure to use the <code>&lt;pre&gt;</code> "
+"tag directly for styling."
+msgstr ""
+"フロント側の HTML 構造を最適化し、スタイル指定に <code>&lt;pre&gt;</code> タ"
+"グを直接使うようにしました。"
+
+#. Found in changelog list item.
+msgid ""
+"Added <code>has-filename</code> CSS class to support filename-based headers."
+msgstr ""
+"ファイル名ベースのヘッダーに対応するため、<code>has-filename</code>CSS クラス"
+"を追加しました。"
+
+#. Found in changelog list item.
+msgid ""
+"Implemented a \"Copy to clipboard\" button that appears when hovering over "
+"code blocks."
+msgstr ""
+"コードブロックにマウスを乗せると現れる「クリップボードへコピー」ボタンを実装"
+"しました。"
+
+#. Found in changelog list item.
+msgid "Improved language detection accuracy with proper language name mapping."
+msgstr "言語名の対応表を整備し、言語検出の精度を改善しました。"
+
+#. Found in changelog list item.
+msgid ""
+"Added copy and checkmark icons to the copy button for better visual feedback."
+msgstr ""
+"視覚的なフィードバックを高めるため、コピーボタンにコピーアイコンとチェック"
+"マークアイコンを追加しました。"
+
+#. Found in changelog list item.
+msgid "Bug Fix."
+msgstr "バグ修正。"

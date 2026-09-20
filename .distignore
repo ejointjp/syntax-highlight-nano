@@ -20,6 +20,6 @@ pnpm-workspace.yaml
 webpack.config.js
 .phpcs.xml.dist
 .phpcs-cache
-readme-ja.txt
 test/
 tests/
+languages/readme/
