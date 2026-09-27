@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Syntax Highlight Nano 1.1.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/syntax-highlight-"
 "nano\n"
-"POT-Creation-Date: 2026-09-17T05:26:27+00:00\n"
+"POT-Creation-Date: 2026-09-27T16:30:32+00:00\n"
 "PO-Revision-Date: 2026-07-30 13:25+0900\n"
 "Last-Translator: Takashi Fujisaki <ejoint.jp@gmail.com>\n"
 "Language-Team: Japanese <ejoint.jp@gmail.com>\n"
@@ -62,7 +62,7 @@ msgstr "ヘッダー設定"
 msgid "Line Numbers Settings"
 msgstr "行番号設定"
 
-#: includes/admin.php:134
+#: includes/admin.php:135
 msgid ""
 "This will reset all settings to defaults. This action cannot be undone. "
 "Continue?"
@@ -70,28 +70,30 @@ msgstr ""
 "すべての設定をデフォルト値に戻します。この操作は取り消せません。続行します"
 "か ?"
 
-#: includes/admin.php:135 includes/admin.php:324
+#: includes/admin.php:136 includes/admin.php:334
 msgid "Settings have been reset successfully."
 msgstr "設定が正常に初期化されました。"
 
-#: includes/admin.php:136
-msgid "Failed to reset settings."
-msgstr "設定の初期化に失敗しました。"
+#: includes/admin.php:137
+msgid "Could not reset the settings. Reload the page and try again."
+msgstr ""
+"設定を初期化できませんでした。ページを再読み込みして、もう一度お試しくださ"
+"い。"
 
-#: includes/admin.php:169 includes/admin.php:175 build/admin.js
+#: includes/admin.php:172 includes/admin.php:178 build/admin.js
 msgid "Reset Settings"
 msgstr "設定を初期化"
 
-#: includes/admin.php:171
+#: includes/admin.php:174
 msgid "Reset all settings to default values. This action cannot be undone."
 msgstr "すべての設定をデフォルト値に戻します。この操作は取り消せません。"
 
-#: includes/admin.php:191
+#: includes/admin.php:194
 msgid "Manage the default options used when creating new code blocks."
 msgstr ""
 "新しいコードブロックを作成する際に使用されるデフォルト設定を管理します。"
 
-#: includes/admin.php:212
+#: includes/admin.php:215
 msgid ""
 "Select the syntax highlighting theme applied to all code blocks. This cannot "
 "be changed per block."
@@ -99,7 +101,7 @@ msgstr ""
 "すべてのコードブロックに適用されるシンタックスハイライトのテーマを選択しま"
 "す。個別ブロックでは変更できません。"
 
-#: includes/admin.php:230
+#: includes/admin.php:233
 msgid ""
 "Select the default programming language for new code blocks. Choose \"Auto "
 "Detect\" to detect language from code automatically."
@@ -107,31 +109,33 @@ msgstr ""
 "新しいコードブロックのデフォルトプログラミング言語を選択します。「自動検出」"
 "を選択すると、コードの内容から自動的に言語を判定します。"
 
-#: includes/admin.php:243
+#: includes/admin.php:246
 msgid "Show header by Default"
 msgstr "デフォルトでヘッダーを表示"
 
-#: includes/admin.php:244
+#: includes/admin.php:247
 msgid "Display the filename or language name above the code block."
 msgstr "ファイル名または言語名をコードブロックの上部に表示します。"
 
-#: includes/admin.php:257
+#: includes/admin.php:260
 msgid "Show line numbers by Default"
 msgstr "デフォルトで行番号を表示"
 
-#: includes/admin.php:258
+#: includes/admin.php:261
 msgid "Display line numbers on the left side of the code block."
 msgstr "コードブロックの左側に行番号を表示します。"
 
-#: includes/admin.php:305
-msgid "You do not have permission."
-msgstr "権限がありません。"
+#: includes/admin.php:310
+msgid "You do not have permission to reset the settings."
+msgstr "設定を初期化する権限がありません。"
 
-#: includes/admin.php:311
-msgid "Security check failed."
-msgstr "セキュリティチェックに失敗しました。"
+#: includes/admin.php:319
+msgid "The security check failed. Reload the page and try again."
+msgstr ""
+"セキュリティチェックに失敗しました。ページを再読み込みして、もう一度お試しく"
+"ださい。"
 
-#: includes/admin.php:414 build/editor.js
+#: includes/admin.php:424 build/editor.js
 msgid "Auto Detect"
 msgstr "自動検出"
 
@@ -143,9 +147,28 @@ msgstr "設定"
 msgid "Resetting…"
 msgstr "初期化中…"
 
+#. translators: %s: HTTP status code.
 #: build/admin.js
-msgid "Dismiss this notice"
-msgstr "この通知を非表示"
+msgid "Could not reset the settings (HTTP %s). Reload the page and try again."
+msgstr ""
+"設定を初期化できませんでした (HTTP %s)。ページを再読み込みして、もう一度お試"
+"しください。"
+
+#: build/admin.js
+msgid ""
+"Could not read the server response. Reload the page to check whether the "
+"settings were reset."
+msgstr ""
+"サーバーの応答を読み取れませんでした。ページを再読み込みして、設定が初期化さ"
+"れたか確認してください。"
+
+#: build/admin.js
+msgid ""
+"Could not reset the settings because the server could not be reached. Check "
+"your network connection and try again."
+msgstr ""
+"サーバーに接続できなかったため、設定を初期化できませんでした。ネットワーク接"
+"続を確認して、もう一度お試しください。"
 
 #: build/editor.js
 msgid "Syntax Highlight Settings"

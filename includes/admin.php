@@ -107,10 +107,11 @@ class Synano_Admin {
 		$asset = require SYNANO_PATH . 'build/admin.asset.php';
 
 		// 管理画面用のJavaScript
+		// 通知の読み上げに使う wp.a11y はグローバル経由で参照するため、webpack が依存を検出できない。
 		wp_enqueue_script(
 			'synano-admin',
 			SYNANO_URL . 'build/admin.js',
-			$asset['dependencies'],
+			array_merge( $asset['dependencies'], array( 'wp-a11y' ) ),
 			$asset['version'],
 			true
 		);
@@ -133,7 +134,7 @@ class Synano_Admin {
 				'strings'   => array(
 					'confirmReset' => __( 'This will reset all settings to defaults. This action cannot be undone. Continue?', 'syntax-highlight-nano' ),
 					'resetSuccess' => __( 'Settings have been reset successfully.', 'syntax-highlight-nano' ),
-					'resetError'   => __( 'Failed to reset settings.', 'syntax-highlight-nano' ),
+					'resetError'   => __( 'Could not reset the settings. Reload the page and try again.', 'syntax-highlight-nano' ),
 				),
 			)
 		);
@@ -148,12 +149,14 @@ class Synano_Admin {
 	public function admin_page() {
 		// 設定を取得
 		$options = $this->get_options();
+
+		// 「設定」メニュー配下のページなので、保存結果の通知はコアが options-head.php で出す。
+		// ここでも settings_errors を呼ぶと同じ通知が2回出る。
 		?>
 		<div class="wrap">
 			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
-			
-			<?php settings_errors( 'synano_settings' ); ?>
-			
+			<hr class="wp-header-end">
+
 			<div class="synano-admin">
 
 
@@ -301,14 +304,21 @@ class Synano_Admin {
 	 */
 	public function ajax_reset_settings() {
 		// 管理者権限をチェック
+		// 失敗も JSON で返し、画面の通知にそのまま出せる文言を渡す（wp_die() の文字列は JS で読めない）。
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html( __( 'You do not have permission.', 'syntax-highlight-nano' ) ) );
+			wp_send_json_error(
+				array( 'message' => __( 'You do not have permission to reset the settings.', 'syntax-highlight-nano' ) ),
+				403
+			);
 		}
 
 		// Verify nonce
 		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 		if ( ! wp_verify_nonce( $nonce, 'synano_reset_settings' ) ) {
-			wp_die( esc_html( __( 'Security check failed.', 'syntax-highlight-nano' ) ) );
+			wp_send_json_error(
+				array( 'message' => __( 'The security check failed. Reload the page and try again.', 'syntax-highlight-nano' ) ),
+				403
+			);
 		}
 
 		// 設定をデフォルト値にリセット

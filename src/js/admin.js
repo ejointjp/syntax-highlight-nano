@@ -6,7 +6,7 @@
 // synanoAdmin は PHP 側の wp_localize_script が定義するグローバル
 
 // WordPress i18n グローバル変数を使用
-const { __ } = wp.i18n;
+const { __, sprintf } = wp.i18n;
 
 document.addEventListener( 'DOMContentLoaded', function () {
 	const resetButton = document.getElementById( 'reset-settings' );
@@ -39,9 +39,15 @@ document.addEventListener( 'DOMContentLoaded', function () {
 			method: 'POST',
 			body: formData,
 		} )
-			.then( ( response ) => response.json() )
-			.then( ( data ) => {
-				if ( data.success ) {
+			// 権限・nonce の失敗も 403 の JSON で返るので、ステータスに関係なく本文を読む。
+			.then( ( response ) =>
+				response.json().then(
+					( data ) => ( { response, data } ),
+					() => ( { response, data: null } )
+				)
+			)
+			.then( ( { response, data } ) => {
+				if ( data?.success ) {
 					// 成功メッセージを表示
 					showNotice( 'success', data.data.message );
 
@@ -53,14 +59,50 @@ document.addEventListener( 'DOMContentLoaded', function () {
 
 					// デバッグ情報を更新
 					updateDebugInfo( data.data.options );
-				} else {
-					showNotice( 'error', synanoAdmin.strings.resetError );
+					return;
 				}
+
+				// サーバーが返した文言を優先する。
+				if ( data?.data?.message ) {
+					showNotice( 'error', data.data.message );
+					return;
+				}
+
+				if ( ! response.ok ) {
+					showNotice(
+						'error',
+						sprintf(
+							/* translators: %s: HTTP status code. */
+							__(
+								'Could not reset the settings (HTTP %s). Reload the page and try again.',
+								'syntax-highlight-nano'
+							),
+							response.status
+						)
+					);
+					return;
+				}
+
+				// 200 なのに JSON として読めない応答は、処理が済んだかどうか分からない。
+				showNotice(
+					'error',
+					data
+						? synanoAdmin.strings.resetError
+						: __(
+								'Could not read the server response. Reload the page to check whether the settings were reset.',
+								'syntax-highlight-nano'
+						  )
+				);
 			} )
 			.catch( () => {
-				// エラーが発生した場合の処理
-				showNotice( 'error', synanoAdmin.strings.resetError );
-				showNotice( 'error', synanoAdmin.strings.resetError );
+				// サーバーに届かなかった場合の処理
+				showNotice(
+					'error',
+					__(
+						'Could not reset the settings because the server could not be reached. Check your network connection and try again.',
+						'syntax-highlight-nano'
+					)
+				);
 			} )
 			.finally( () => {
 				// ボタンを有効化
@@ -73,40 +115,37 @@ document.addEventListener( 'DOMContentLoaded', function () {
 	} );
 
 	/**
-	 * 通知メッセージを表示
+	 * 管理画面標準の通知を見出しの下に出す
+	 *
+	 * 自動では消さない（閉じるボタンで消す）。前に出した通知は消してから出す。
+	 *
 	 * @param {string} type    通知の種類（success / error）
-	 * @param {string} message 表示するメッセージ
+	 * @param {string} message 表示するメッセージ。textContent で入れる（HTML として解釈させない）
 	 */
 	function showNotice( type, message ) {
-		// 既存の通知を削除
-		const existingNotice = document.querySelector( '.synano-notice' );
-		if ( existingNotice ) {
-			existingNotice.remove();
+		document.getElementById( 'synano-admin-notice' )?.remove();
+
+		const anchor =
+			document.querySelector( '.wrap .wp-header-end' ) ??
+			document.querySelector( '.wrap h1' );
+
+		if ( ! anchor ) {
+			return;
 		}
 
-		// 新しい通知を作成
 		const notice = document.createElement( 'div' );
-		notice.className = `notice notice-${ type } synano-notice is-dismissible`;
-		notice.innerHTML = `
-            <p>${ message }</p>
-            <button type="button" class="notice-dismiss">
-                <span class="screen-reader-text">${ __(
-					'Dismiss this notice',
-					'syntax-highlight-nano'
-				) }</span>
-            </button>
-        `;
+		notice.id = 'synano-admin-notice';
+		notice.className = `notice notice-${ type } is-dismissible`;
+		const text = document.createElement( 'p' );
+		text.textContent = message;
+		notice.append( text );
 
-		// ページの上部に挿入
-		const wrap = document.querySelector( '.wrap' );
-		wrap.insertBefore( notice, wrap.firstChild );
+		anchor.after( notice );
 
-		// 自動で非表示にする（5秒後）
-		setTimeout( () => {
-			if ( notice.parentNode ) {
-				notice.remove();
-			}
-		}, 5000 );
+		// 閉じるボタンはコアの common.js が付ける。
+		window.jQuery( document ).trigger( 'wp-notice-added' );
+		// 画面の上端に出るので、スクリーンリーダーにも読み上げさせる。
+		wp.a11y.speak( message, 'error' === type ? 'assertive' : 'polite' );
 	}
 
 	/**
