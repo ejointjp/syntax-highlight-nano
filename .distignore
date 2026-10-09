@@ -11,13 +11,11 @@
 .wordpress-org/
 CLAUDE.md
 bin/
+# src/・package.json・webpack.config.jsは配布物に含める（wordpress.orgのGuideline 4。リポジトリがprivateなので同梱する）
 node_modules/
-src/
 vendor/
-package.json
 pnpm-lock.yaml
 pnpm-workspace.yaml
-webpack.config.js
 .phpcs.xml.dist
 .phpcs-cache
 test/
