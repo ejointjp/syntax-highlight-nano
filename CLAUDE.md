@@ -52,7 +52,8 @@ JS 側へ渡すグローバルも同じ接頭辞に揃える（`synanoDefaults` 
 - `languages/` — `.pot` と ja の `.po` / `.mo` / `.l10n.php` / `.json`
 - `bin/i18n.sh` — 翻訳カタログの再生成（`pnpm i18n`）。配布物には含めない
 - `.wordpress-org/` — wordpress.orgのプラグインページ用のアイコンとバナー。原本は`bin/wordpress-org-assets/`のSVGで、
-  `render.sh`がPNGを作る（`bash bin/wordpress-org-assets/render.sh`）。配布物には含めない
+  `render.sh`がPNGを作る（`bash bin/wordpress-org-assets/render.sh`）。配布物には含めない。
+  リリースせずに画像だけwordpress.orgへ反映するときは`gh workflow run assets.yml`（手動実行のworkflow）
 - `readme.txt`（wordpress.org 用）/ `readme-ja.txt`（日本語版。配布物には含めない）
 - 仕様の詳細はコミット済みコードと readme.txt を正とする
 
