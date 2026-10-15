@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- 地（作者のほかのプラグインのアイコンと同じ色） -->
+  <rect width="256" height="256" fill="#f4f4f5"/>
+  <!-- コードブロック。枠線は引かず、白い面だけで形を作る -->
+  <rect x="36" y="56" width="184" height="144" rx="20" fill="#fff"/>
+  <!-- コードの行（4行、2行目と3行目は字下げ）。色は灰色の濃淡と、差し色（yuiami.jpの#0094bc）1色だけ -->
+  <g stroke-width="14" stroke-linecap="round">
+    <path d="M64 86h32" stroke="#0094bc"/>
+    <path d="M116 86h56" stroke="#52525b"/>
+    <path d="M88 114h40" stroke="#a1a1aa"/>
+    <path d="M148 114h44" stroke="#d4d4d8"/>
+    <path d="M88 142h64" stroke="#0094bc"/>
+    <path d="M64 170h24" stroke="#52525b"/>
+  </g>
+</svg>
