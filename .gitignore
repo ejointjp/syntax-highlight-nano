@@ -17,6 +17,9 @@ vendor/
 # Claude Code worktrees
 .claude/worktrees/
 
+# Internal docs (this repository is public)
+/docs
+
 # IDE files
 .idea/
 *.swp
