@@ -10,6 +10,7 @@
 .editorconfig
 .wordpress-org/
 CLAUDE.md
+/README.md
 bin/
 # src/・package.json・webpack.config.jsは配布物に含める（wordpress.orgのGuideline 4。リポジトリがprivateなので同梱する）
 node_modules/
