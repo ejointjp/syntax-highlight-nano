@@ -93,13 +93,14 @@ function addLineNumbers( codeElement ) {
 	const lines = originalHTML.split( '\n' );
 
 	// テーブル形式で再構築
+	// 空行は<br>で高さを保つ。&nbsp;を入れると、コピーしたコードに混ざる。
 	let tableHTML = '<table class="hljs-ln"><tbody>';
 	lines.forEach( ( lineHTML, index ) => {
 		const lineNum = index + 1;
 		tableHTML += `<tr>
       <td class="hljs-ln-numbers"><div class="hljs-ln-line" data-line-number="${ lineNum }">${ lineNum }</div></td>
       <td class="hljs-ln-code"><div class="hljs-ln-line">${
-			lineHTML || '&nbsp;'
+			lineHTML || '<br>'
 		}</div></td>
     </tr>`;
 	} );
