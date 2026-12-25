@@ -71,6 +71,34 @@ hljs.registerLanguage( 'jsx', javascript );
 hljs.registerLanguage( 'tsx', typescript );
 
 /**
+ * ハイライト済みのHTMLを行ごとに分ける
+ *
+ * 複数行のコメントや文字列では、1つのspanが行をまたぐ。そのまま分けると
+ * 2行目以降の色が消えるため、行末で閉じて、次の行の先頭で開き直す。
+ *
+ * @param {string} html highlight.jsが出力したHTML
+ * @return {Array<string>} 行ごとのHTML（空行は空文字列）
+ */
+function splitHighlightedLines( html ) {
+	// 開いたままのspanの開始タグ（外側から順）
+	const openTags = [];
+
+	return html.split( '\n' ).map( ( line ) => {
+		const reopenTags = openTags.join( '' );
+
+		( line.match( /<span[^>]*>|<\/span>/g ) || [] ).forEach( ( tag ) => {
+			if ( tag === '</span>' ) {
+				openTags.pop();
+			} else {
+				openTags.push( tag );
+			}
+		} );
+
+		return line && reopenTags + line + '</span>'.repeat( openTags.length );
+	} );
+}
+
+/**
  * 行番号を追加
  * @param {Element} codeElement code要素
  */
@@ -90,7 +118,7 @@ function addLineNumbers( codeElement ) {
 
 	// ハイライト済みのHTMLを保持
 	const originalHTML = codeElement.innerHTML;
-	const lines = originalHTML.split( '\n' );
+	const lines = splitHighlightedLines( originalHTML );
 
 	// テーブル形式で再構築
 	// 空行は<br>で高さを保つ。&nbsp;を入れると、コピーしたコードに混ざる。
