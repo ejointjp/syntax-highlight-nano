@@ -304,6 +304,34 @@ msgstr ""
 "ク。"
 
 #. Found in changelog list item.
+msgid "Fixed a duplicate notice when resetting the settings fails."
+msgstr "設定の初期化に失敗したときに、通知が2回表示される問題を修正しました。"
+
+#. Found in changelog list item.
+msgid ""
+"Fixed unwanted characters in blank lines when copying code with line numbers."
+msgstr ""
+"行番号を表示しているコードをコピーすると、空行に余計な文字が入る問題を修正し"
+"ました。"
+
+#. Found in changelog list item.
+msgid "Fixed shortcodes in code being run instead of shown as they are."
+msgstr ""
+"コード内のショートコードが、そのまま表示されずに実行される問題を修正しまし"
+"た。"
+
+#. Found in changelog list item.
+msgid ""
+"Fixed HTML entities in code being shown as the characters they stand for."
+msgstr ""
+"コード内の HTML 実体参照が、対応する文字に置き換わって表示される問題を修正し"
+"ました。"
+
+#. Found in changelog list item.
+msgid "Compatible with WordPress 7.2."
+msgstr "WordPress 7.2に対応しました。"
+
+#. Found in changelog list item.
 msgid "Style: Migrated to CSS custom properties based on design tokens."
 msgstr ""
 "スタイル: デザイントークンに準拠した CSS カスタムプロパティに移行しました。"
