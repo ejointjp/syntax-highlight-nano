@@ -304,6 +304,14 @@ msgstr ""
 "ク。"
 
 #. Found in changelog list item.
+msgid ""
+"Fixed multi-line comments and strings losing their colors after the first "
+"line when line numbers are shown."
+msgstr ""
+"行番号を表示すると、複数行のコメントや文字列の色が2行目以降で消える問題を修正"
+"しました。"
+
+#. Found in changelog list item.
 msgid "Fixed a duplicate notice when resetting the settings fails."
 msgstr "設定の初期化に失敗したときに、通知が2回表示される問題を修正しました。"
 
