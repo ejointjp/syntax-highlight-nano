@@ -2,9 +2,9 @@
 Contributors: ejointjp
 Tags: syntax highlighting, code block, gutenberg, highlight.js, code
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,6 +69,13 @@ Yes. You can override the default styles by adding custom CSS to your theme's `s
 4. Block settings panel with language selection and customization options.
 
 == Changelog ==
+
+= 1.2.2 =
+* Compatible with WordPress 7.2.
+* Fixed HTML entities in code being shown as the characters they stand for.
+* Fixed shortcodes in code being run instead of shown as they are.
+* Fixed unwanted characters in blank lines when copying code with line numbers.
+* Fixed a duplicate notice when resetting the settings fails.
 
 = 1.2.1 =
 * Fixed the support link, which pointed to a repository that does not exist. Support is now handled on the WordPress.org support forum.
