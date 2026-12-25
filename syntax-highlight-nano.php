@@ -361,7 +361,9 @@ class Synano {
 		}
 		$output .= '>';
 		$output .= '<code class="language-' . esc_attr( $language ) . '">';
-		$output .= esc_html( $code );
+		// esc_html()は既にある実体参照をそのまま残すため、「&lt;」と書いたコードが「<」に化ける。
+		// 「[」は、あとで走るショートコードの処理に拾われないよう、エディタの保存形式と同じ実体参照に戻す。
+		$output .= str_replace( '[', '&#91;', htmlspecialchars( $code, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' ) );
 		$output .= '</code></pre>';
 
 		return $output;
